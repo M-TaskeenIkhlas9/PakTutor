@@ -14,7 +14,11 @@ export function useSpeech() {
   const [supported, setSupported] = useState(false);
   const [speakingId, setSpeakingId] = useState(null);
   const [voices, setVoices] = useState([]);
+  const [error, setError] = useState(null);
   const utteranceRef = useRef(null);
+  const keepAliveRef = useRef(null);
+  const silenceRef = useRef(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
@@ -62,12 +66,36 @@ export function useSpeech() {
     } catch {
       // nothing to cancel
     }
+    window.clearInterval(keepAliveRef.current);
+    window.clearTimeout(silenceRef.current);
     setSpeakingId(null);
   }, []);
 
   // Written and spoken are different languages: toSpeech turns headings, LaTeX, symbols
   // and citation lines into words a teacher would actually say.
   const speakableText = useCallback((raw) => toSpeech(raw), []);
+
+  // Chrome will not speak one long utterance: it cuts out after roughly fifteen seconds,
+  // and calling cancel() immediately before speak() often leaves it silent altogether.
+  // Both are worked around by speaking the answer as a queue of short pieces, with a
+  // keep-alive nudge while it runs.
+  const chunk = useCallback((content) => {
+    const sentences = content.match(/[^.!?۔]+[.!?۔]*\s*/g) || [content];
+    const pieces = [];
+    let current = "";
+    sentences.forEach((sentence) => {
+      if ((current + sentence).length > 180 && current) {
+        pieces.push(current.trim());
+        current = sentence;
+      } else {
+        current += sentence;
+      }
+    });
+    if (current.trim()) {
+      pieces.push(current.trim());
+    }
+    return pieces;
+  }, []);
 
   const speak = useCallback(
     (id, text) => {
@@ -79,32 +107,82 @@ export function useSpeech() {
         stop();
         return;
       }
-      synth.cancel();
 
       const content = speakableText(text);
       if (!content) {
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(content);
+      const pieces = chunk(content);
       const voice = pickVoice(text);
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-      } else if (isUrdu(text)) {
-        utterance.lang = "ur-PK";
-      } else if (isRomanUrdu(text)) {
-        utterance.lang = "en-IN";
-      }
-      utterance.rate = 0.95;
-      utterance.pitch = 1;
-      utterance.onend = () => setSpeakingId(null);
-      utterance.onerror = () => setSpeakingId(null);
-      utteranceRef.current = utterance;
+
+      synth.cancel();
+      setError(null);
       setSpeakingId(id);
-      synth.speak(utterance);
+
+      // Chrome pauses itself on long reads; this nudge keeps it going.
+      window.clearInterval(keepAliveRef.current);
+      keepAliveRef.current = window.setInterval(() => {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+        }
+      }, 9000);
+
+      const finish = () => {
+        window.clearInterval(keepAliveRef.current);
+        window.clearTimeout(silenceRef.current);
+        setSpeakingId(null);
+      };
+
+      const say = (index) => {
+        if (index >= pieces.length) {
+          finish();
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(pieces[index]);
+        if (index === 0) {
+          // Chrome on Linux often accepts speak() and then plays nothing at all. Without
+          // this the button just goes quiet and the student thinks the app is broken.
+          startedRef.current = false;
+          window.clearTimeout(silenceRef.current);
+          silenceRef.current = window.setTimeout(() => {
+            if (!startedRef.current) {
+              setError("silent");
+              finish();
+            }
+          }, 2000);
+          utterance.onstart = () => {
+            startedRef.current = true;
+            window.clearTimeout(silenceRef.current);
+          };
+        }
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+        } else if (isUrdu(text)) {
+          utterance.lang = "ur-PK";
+        } else if (isRomanUrdu(text)) {
+          utterance.lang = "en-IN";
+        }
+        utterance.rate = 0.95;
+        utterance.pitch = 1;
+        utterance.onend = () => say(index + 1);
+        utterance.onerror = (event) => {
+          // "interrupted" is what stopping looks like, and is not a failure.
+          if (event?.error && event.error !== "interrupted" && event.error !== "canceled") {
+            setError(event.error);
+          }
+          finish();
+        };
+        utteranceRef.current = utterance;
+        window.speechSynthesis.speak(utterance);
+      };
+
+      // A tick after cancel(): speaking in the same breath is what leaves Chrome silent.
+      window.setTimeout(() => say(0), 60);
     },
-    [pickVoice, speakableText, speakingId, stop],
+    [chunk, pickVoice, speakableText, speakingId, stop],
   );
 
-  return { supported, speakingId, speak, stop, missingUrduVoice };
+  return { supported, speakingId, speak, stop, missingUrduVoice, error };
 }

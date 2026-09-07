@@ -139,6 +139,25 @@ export function ChatWindow({
 
           <SpeakingBar speaking={Boolean(speech?.speakingId)} onStop={speech?.stop} />
 
+          {speech?.error && (
+            <div className="mt-4 rounded-xl border border-marker bg-marker-tint px-4 py-3">
+              <p className="font-sans text-[15px] font-semibold text-ink">
+                {speech.error === "not-allowed"
+                  ? "Your browser would not play the audio"
+                  : "Your browser accepted the request but played nothing"}
+              </p>
+              <p className="mt-1 font-sans text-[14px] leading-[1.55] text-ink-soft">
+                This is a browser problem, not your answer — the text is fine. Reading aloud
+                works on a phone. On a Linux desktop, Chrome often lists voices it cannot
+                actually play; Firefox usually works, or install a local voice with{" "}
+                <code className="rounded bg-paper px-1 py-0.5 font-mono text-[13px]">
+                  sudo apt install speech-dispatcher espeak-ng
+                </code>{" "}
+                and restart the browser.
+              </p>
+            </div>
+          )}
+
           {error && (
             <p
               className="mb-6 max-w-measure rounded-xl border border-pen/25 bg-pen-tint px-4 py-3 text-sm text-pen"
