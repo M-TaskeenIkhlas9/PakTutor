@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isUrdu } from "../lib/text.js";
+import { isRomanUrdu, isUrdu, toSpeech } from "../lib/text.js";
 
 /**
  * What it does: Reads an answer aloud using the voice built into the student's device.
@@ -34,14 +34,25 @@ export function useSpeech() {
 
   const pickVoice = useCallback(
     (text) => {
-      const wantUrdu = isUrdu(text);
       const byLang = (prefix) => voices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
-      if (wantUrdu) {
+      if (isUrdu(text)) {
         // Urdu first; Hindi shares the phonology closely enough to be understood.
-        return byLang("ur") || byLang("hi") || byLang("en-in") || byLang("en") || null;
+        return byLang("ur") || byLang("hi") || null;
+      }
+      if (isRomanUrdu(text)) {
+        // Urdu in English letters: an Indian English voice reads it far closer to right
+        // than an American one, and a Hindi voice usually cannot read Latin script.
+        return byLang("en-in") || byLang("en-gb") || byLang("en") || null;
       }
       return byLang("en-in") || byLang("en-gb") || byLang("en") || null;
     },
+    [voices],
+  );
+
+  // Reading Urdu script aloud with an English voice produces nonsense, so it is worth
+  // telling the student rather than letting them think the app is broken.
+  const missingUrduVoice = useCallback(
+    (text) => isUrdu(text) && !voices.some((v) => /^(ur|hi)/i.test(v.lang || "")),
     [voices],
   );
 
@@ -54,20 +65,9 @@ export function useSpeech() {
     setSpeakingId(null);
   }, []);
 
-  /**
-   * Strips the parts of an answer that should not be read out: markdown marks, LaTeX
-   * delimiters and page tags, which sound like noise when spoken.
-   */
-  const speakableText = useCallback((raw) => {
-    return String(raw || "")
-      .replace(/```[\s\S]*?```/g, " ")
-      .replace(/\$\$([\s\S]*?)\$\$/g, " $1 ")
-      .replace(/\$([^$]*)\$/g, " $1 ")
-      .replace(/[#*_`>|]/g, " ")
-      .replace(/\\[a-zA-Z]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }, []);
+  // Written and spoken are different languages: toSpeech turns headings, LaTeX, symbols
+  // and citation lines into words a teacher would actually say.
+  const speakableText = useCallback((raw) => toSpeech(raw), []);
 
   const speak = useCallback(
     (id, text) => {
@@ -92,6 +92,8 @@ export function useSpeech() {
         utterance.lang = voice.lang;
       } else if (isUrdu(text)) {
         utterance.lang = "ur-PK";
+      } else if (isRomanUrdu(text)) {
+        utterance.lang = "en-IN";
       }
       utterance.rate = 0.95;
       utterance.pitch = 1;
@@ -104,5 +106,5 @@ export function useSpeech() {
     [pickVoice, speakableText, speakingId, stop],
   );
 
-  return { supported, speakingId, speak, stop };
+  return { supported, speakingId, speak, stop, missingUrduVoice };
 }

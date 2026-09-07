@@ -9,6 +9,33 @@ import { MessageBubble } from "./MessageBubble.jsx";
  *   voiceMode (boolean), onToggleVoiceMode (function).
  * Returns: JSX chat area that fills the height it is given.
  */
+/**
+ * What it does: A bar that appears while an answer is being read out, so the student can
+ *   stop it from anywhere. The button on the message itself is only reachable if she has
+ *   not scrolled away from it.
+ * Parameters: speaking (boolean), onStop (function).
+ * Returns: JSX bar, or nothing when nothing is being read.
+ */
+function SpeakingBar({ speaking, onStop }) {
+  if (!speaking) {
+    return null;
+  }
+  return (
+    <div className="pointer-events-none sticky bottom-2 z-10 flex justify-center px-4 print:hidden">
+      <button
+        type="button"
+        onClick={onStop}
+        className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-board px-4 py-2 text-sm font-semibold text-white shadow-lift"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+        </svg>
+        Stop reading
+      </button>
+    </div>
+  );
+}
+
 export function ChatWindow({
   sessionId,
   messages,
@@ -92,6 +119,7 @@ export function ChatWindow({
                   canSpeak={Boolean(speech?.supported) && m.role === "assistant"}
                   speaking={speech?.speakingId === m.id}
                   onSpeak={speech?.speak}
+                  noVoiceFor={speech?.missingUrduVoice}
                 />
               ))}
               {loading && (
@@ -108,6 +136,8 @@ export function ChatWindow({
               )}
             </>
           )}
+
+          <SpeakingBar speaking={Boolean(speech?.speakingId)} onStop={speech?.stop} />
 
           {error && (
             <p

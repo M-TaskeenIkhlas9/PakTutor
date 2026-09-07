@@ -12,7 +12,8 @@ import { normalizeMath, scriptProps } from "../lib/text.js";
 /**
  * What it does: Renders one turn of the conversation, with its textbook pages in the margin.
  * Parameters: id (string), role ('user'|'assistant'), content (string), sources (array),
- *   onSpeak (function), speaking (boolean), canSpeak (boolean).
+ *   onSpeak (function), speaking (boolean), canSpeak (boolean),
+ *   noVoiceFor (function) - whether this device can actually say this text.
  * Returns: JSX message block.
  *
  * A textbook keeps its figures and references in the margin beside the text, so on a wide
@@ -69,7 +70,7 @@ const markdown = {
   ),
 };
 
-export function MessageBubble({ id, role, content, sources, onSpeak, speaking, canSpeak }) {
+export function MessageBubble({ id, role, content, sources, onSpeak, speaking, canSpeak, noVoiceFor }) {
   const text = normalizeMath(content ?? "");
   const script = scriptProps(text);
 
@@ -176,6 +177,13 @@ export function MessageBubble({ id, role, content, sources, onSpeak, speaking, c
               ))}
             </div>
           </>
+        )}
+
+        {canSpeak && noVoiceFor?.(text) && (
+          <p className="mt-2 font-sans text-[13px] text-ink-mute">
+            This device has no Urdu voice, so reading aloud would not sound like Urdu. Install
+            an Urdu or Hindi voice in your phone's language settings, or ask in Roman Urdu.
+          </p>
         )}
 
         <PageFigures sources={sources || []} />
