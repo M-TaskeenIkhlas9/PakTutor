@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backend/.venv/
+venv/
+**/.env
+
+# Chroma / local data (regenerate via ingest)
+backend/data/chroma_db/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# OCR page-text cache (regenerate from the PDFs)
+backend/data/ocr_cache/
+
+# Textbook PDFs (240MB, re-downloadable; see README for sources)
+backend/data/textbooks/*.pdf
+
+# Board model papers (122MB; re-download with scripts/fetch_model_papers.py)
+backend/data/model_papers/*.pdf
+
+# The question bank is built from the textbooks, so it carries their wording. It is
+# rebuilt in a minute by scripts/build_question_bank.py and is not published here.
+backend/data/question_bank/
+
+# The probe transcript quotes textbook passages at length; the scripts that produce it
+# are in the repository, the transcript is not.
+docs/prompt-probe.json
+
+# Student progress database (created at runtime)
+backend/data/paktutor.db*
+
+# Rendered textbook page images (cache)
+backend/data/page_images/

@@ -1,0 +1,146 @@
+[
+  {
+    "subject": "biology",
+    "grade": 9,
+    "year": "2025",
+    "kind": "framework",
+    "file": "biology_9_2025_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/SSC-I/Final%20Assessment%20Framework%20Model%20Question%20Paper%20Biology%20SSC-I.pdf"
+  },
+  {
+    "subject": "biology",
+    "grade": 9,
+    "year": "2024",
+    "kind": "framework",
+    "file": "biology_9_2024_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/bio/Final_Assessment_Framework_Model_Question_Paper_Biology_SSC-I.pdf"
+  },
+  {
+    "subject": "biology",
+    "grade": 10,
+    "year": "2024",
+    "kind": "paper",
+    "file": "biology_10_2024_paper.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/bio/Final%20SSC-II%20Biology%20Model%20paper.pdf"
+  },
+  {
+    "subject": "biology",
+    "grade": 10,
+    "year": "2025",
+    "kind": "framework",
+    "file": "biology_10_2025_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/SSC-II/Final%20Assessment%20Framework%20%2B%20Model%20Question%20Paper%20Biology%20SSC-II.pdf"
+  },
+  {
+    "subject": "biology",
+    "grade": 10,
+    "year": "2024",
+    "kind": "paper",
+    "file": "biology_10_2024_paper-2.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/bio/Model_Question_Paper_Biology%20SSC-II.pdf"
+  },
+  {
+    "subject": "chemistry",
+    "grade": 9,
+    "year": "2025",
+    "kind": "framework",
+    "file": "chemistry_9_2025_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/SSC-I/Final%20Assessment%20Framework%20Model%20Question%20Paper%20Chemistry%20SSC-I.pdf"
+  },
+  {
+    "subject": "chemistry",
+    "grade": 9,
+    "year": "2024",
+    "kind": "framework",
+    "file": "chemistry_9_2024_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/chemistry/Final_Assessment_Framework_Model_Question_Paper_Chemistry_SSC-I%20Latest.pdf"
+  },
+  {
+    "subject": "chemistry",
+    "grade": 10,
+    "year": "2024",
+    "kind": "paper",
+    "file": "chemistry_10_2024_paper.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/chemistry/Final%20SSC-II%20Chemistry%20Model%20Paper.pdf"
+  },
+  {
+    "subject": "chemistry",
+    "grade": 10,
+    "year": "2025",
+    "kind": "framework",
+    "file": "chemistry_10_2025_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/SSC-II/Final%20Assessment%20Framework%20%2B%20Model%20Question%20Paper%20Chemistry%20SSC-II.pdf"
+  },
+  {
+    "subject": "chemistry",
+    "grade": 10,
+    "year": "2024",
+    "kind": "paper",
+    "file": "chemistry_10_2024_paper-2.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/chemistry/Model_Question_Paper_Chemistry_SSC_II_2024.pdf"
+  },
+  {
+    "subject": "mathematics",
+    "grade": 9,
+    "year": "2024",
+    "kind": "framework",
+    "file": "mathematics_9_2024_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/maths/Final_Assessment_Framework_Model_Question_Paper_Mathematics_SSC-I.pdf"
+  },
+  {
+    "subject": "mathematics",
+    "grade": 10,
+    "year": "2024",
+    "kind": "paper",
+    "file": "mathematics_10_2024_paper.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/maths/Final%20SSC-II%20Mathematics%20Science%20Model%20Paper.pdf"
+  },
+  {
+    "subject": "mathematics",
+    "grade": 10,
+    "year": "2025",
+    "kind": "framework",
+    "file": "mathematics_10_2025_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/SSC-II/Final%20Assessment%20Framework%20%2B%20Model%20Question%20Paper%20Mathematics%20SSC-II.pdf"
+  },
+  {
+    "subject": "physics",
+    "grade": 9,
+    "year": "2025",
+    "kind": "framework",
+    "file": "physics_9_2025_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/SSC-I/Final%20Assessment%20Framework%20Model%20Question%20Paper%20Physics%20SSC-I.pdf"
+  },
+  {
+    "subject": "physics",
+    "grade": 9,
+    "year": "2024",
+    "kind": "framework",
+    "file": "physics_9_2024_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/physics/Final_Assessment_Framework_Model_Question_Paper_Physics_SSC-I.pdf"
+  },
+  {
+    "subject": "physics",
+    "grade": 10,
+    "year": "2024",
+    "kind": "paper",
+    "file": "physics_10_2024_paper.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/physics/Final%20Model%20Paper%20Physics%20SSC-II%20revised.pdf"
+  },
+  {
+    "subject": "physics",
+    "grade": 10,
+    "year": "2025",
+    "kind": "framework",
+    "file": "physics_10_2025_framework.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2025/Assessment%20Frameworks/SSC-II/Final%20Assessment%20Framework%20%2B%20Model%20Question%20Paper%20Physics%20SSC-II.pdf"
+  },
+  {
+    "subject": "physics",
+    "grade": 10,
+    "year": "2024",
+    "kind": "paper",
+    "file": "physics_10_2024_paper-2.pdf",
+    "source_url": "https://fbise.edu.pk/ModelPaper/2024New/physics/Model_Question_Paper_Physics_SSC_II_2024.pdf"
+  }
+]

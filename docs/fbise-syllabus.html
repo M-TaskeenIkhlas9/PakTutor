@@ -1,0 +1,872 @@
+
+<title>FBISE SSC Syllabus Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root {
+    --paper: #f6f5f0;
+    --surface: #fffefb;
+    --surface-sunk: #eeece4;
+    --ink: #16211d;
+    --ink-soft: #4a5751;
+    --ink-faint: #78847d;
+    --rule: #d8d6cc;
+    --rule-strong: #b9b8ac;
+    --accent: #16624a;
+    --accent-soft: #dfeae4;
+    --slate: #33566e;
+    --ochre: #8a6516;
+
+    --step-0: 1rem;
+    --step-1: 1.13rem;
+    --step-2: 1.4rem;
+    --step-3: 1.85rem;
+    --step-4: 2.6rem;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #101613;
+      --surface: #171f1b;
+      --surface-sunk: #0c1210;
+      --ink: #eef1ec;
+      --ink-soft: #b3beb7;
+      --ink-faint: #83908a;
+      --rule: #2c3733;
+      --rule-strong: #3f4c47;
+      --accent: #6ec3a1;
+      --accent-soft: #1c2f28;
+      --slate: #8fb4cd;
+      --ochre: #d6ac4e;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #101613;
+    --surface: #171f1b;
+    --surface-sunk: #0c1210;
+    --ink: #eef1ec;
+    --ink-soft: #b3beb7;
+    --ink-faint: #83908a;
+    --rule: #2c3733;
+    --rule-strong: #3f4c47;
+    --accent: #6ec3a1;
+    --accent-soft: #1c2f28;
+    --slate: #8fb4cd;
+    --ochre: #d6ac4e;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 56px 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: var(--step-4);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    margin: 0;
+    max-width: 62ch;
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+  }
+
+  .meta-row span b {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ---------- sections ---------- */
+
+  section { padding-top: 54px; }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: var(--step-3);
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: var(--step-2);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .section-note {
+    margin: 0 0 26px;
+    color: var(--ink-soft);
+    max-width: 66ch;
+  }
+
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- exam mechanics ---------- */
+
+  .mechanics {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .paper-split {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    padding: 22px 24px 24px;
+  }
+
+  .paper-split h3 { font-size: var(--step-1); }
+
+  .split-bar {
+    display: flex;
+    height: 34px;
+    margin: 18px 0 14px;
+    border: 1px solid var(--rule-strong);
+  }
+
+  .split-bar div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--surface);
+  }
+
+  .seg-a { flex: 20; background: var(--accent); }
+  .seg-b { flex: 50; background: var(--slate); }
+  .seg-c { flex: 30; background: var(--ochre); }
+
+  .split-key {
+    display: grid;
+    gap: 7px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .split-key div {
+    display: grid;
+    grid-template-columns: 12px 1fr;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    margin-top: 5px;
+  }
+  .swatch.a { background: var(--accent); }
+  .swatch.b { background: var(--slate); }
+  .swatch.c { background: var(--ochre); }
+
+  /* ---------- tables ---------- */
+
+  .table-scroll { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  caption {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-bottom: 10px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 9px 14px 9px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  thead th {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  td.num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tfoot td {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: none;
+    padding-top: 10px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- subject blocks ---------- */
+
+  .subject {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 26px;
+    margin-top: 34px;
+  }
+
+  .subject:first-of-type { margin-top: 8px; }
+
+  .subject-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 16px;
+    margin-bottom: 4px;
+  }
+
+  .subject-head .code {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+  }
+
+  .subject-blurb {
+    color: var(--ink-soft);
+    max-width: 66ch;
+    margin: 0 0 20px;
+    font-size: 0.97rem;
+  }
+
+  .grades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .grade h4 {
+    font-family: var(--display);
+    font-size: 0.82rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .grade h4 em {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  ul.topics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+  }
+
+  ul.topics li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  ul.topics li .dom {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    padding-top: 3px;
+  }
+
+  ul.topics li.sub {
+    grid-template-columns: 22px 1fr;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    padding-left: 22px;
+  }
+
+  /* ---------- source list ---------- */
+
+  .sources {
+    display: grid;
+    gap: 2px;
+  }
+
+  .source-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 18px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .source-row span {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .source-row a { word-break: break-word; }
+
+  /* ---------- callout ---------- */
+
+  .callout {
+    background: var(--surface-sunk);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+
+  .callout h3 { font-size: var(--step-1); margin-bottom: 8px; }
+
+  .callout ol {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 9px;
+    color: var(--ink-soft);
+  }
+
+  .callout code, .inline-code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 1px 5px;
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+
+  @media (max-width: 760px) {
+    .mechanics, .grades { grid-template-columns: 1fr; }
+    .source-row { grid-template-columns: 1fr; gap: 4px; }
+    h1 { font-size: 2.1rem; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Federal Board of Intermediate and Secondary Education</p>
+    <h1>SSC Syllabus Map, Grades 9 and 10</h1>
+    <p class="standfirst">What Federal Board actually examines at SSC-I and SSC-II under the National Curriculum of Pakistan 2022-23, compiled from the board's own scheme of studies and subject assessment frameworks.</p>
+    <div class="meta-row">
+      <span><b>Curriculum</b> NCP 2022-23</span>
+      <span><b>SSC-I</b> Grade 9</span>
+      <span><b>SSC-II</b> Grade 10</span>
+      <span><b>Compiled</b> September 2026</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Exams follow the outcomes, not the textbook</h2>
+    <p class="section-note">FBISE states it plainly in its 2024 notification: papers are set from the Student Learning Outcomes in the assessment frameworks, not from any one publisher's book. Institutions may use any reliable material that covers the outcomes.</p>
+
+    <div class="mechanics">
+      <div>
+        <p>Each outcome carries a code that identifies subject, grade, domain and sequence. <span class="inline-code">P-09-A-01</span> is the first outcome of Physics, grade 9, domain A. Chemistry uses <span class="inline-code">C-</span>, biology <span class="inline-code">B-</span>. Every outcome is also marked as one of two kinds.</p>
+        <p><b>Summative</b> outcomes appear in the annual board examination. <b>Formative</b> outcomes are taught and practised in class but are never examined. Each is additionally tagged with a cognitive level: knowledge, understanding or application.</p>
+        <p>Science subjects carry a separate Practical Based Assessment. Outcomes marked for practical work are assessed in the lab rather than on the theory paper, and FBISE publishes a distinct PBA model paper for each science subject.</p>
+        <p>Frameworks also budget teaching time in periods, where one period is 40 minutes, which is the closest thing the board publishes to a per-topic weighting.</p>
+      </div>
+
+      <div class="paper-split">
+        <h3>How a paper is divided</h3>
+        <div class="split-bar" role="img" aria-label="Paper structure: Section A 20 percent, Section B 50 percent, Section C 30 percent">
+          <div class="seg-a">20%</div>
+          <div class="seg-b">50%</div>
+          <div class="seg-c">30%</div>
+        </div>
+        <div class="split-key">
+          <div><i class="swatch a"></i><span><b>Section A</b> Multiple choice. Compulsory, collected after a fixed time, typically 12 marks in the sciences and 15 in mathematics.</span></div>
+          <div><i class="swatch b"></i><span><b>Section B</b> Short answer questions, the largest share of the paper.</span></div>
+          <div><i class="swatch c"></i><span><b>Section C</b> Long or essay type questions.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scheme of studies</h2>
+    <p class="section-note">Compulsory subjects run to 500 marks across both years. Every student then takes one optional group worth 600 marks, giving 1,100 marks over SSC-I and SSC-II combined.</p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Compulsory for all students</caption>
+        <thead>
+          <tr><th scope="col">Subject</th><th scope="col">Papers</th><th scope="col">Marks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>English (Compulsory)</td><td class="num">2</td><td class="num">150</td></tr>
+          <tr><td>Urdu (Compulsory), or Geography of Pakistan for foreign students</td><td class="num">2</td><td class="num">150</td></tr>
+          <tr><td>Islamic Education, or Ethics for non-Muslims</td><td class="num">2</td><td class="num">100</td></tr>
+          <tr><td>Pakistan Studies</td><td class="num">2</td><td class="num">100</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>Total compulsory</td><td class="num">8</td><td class="num">500</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="table-scroll" style="margin-top:34px">
+      <table>
+        <caption>Optional groups, choose one</caption>
+        <thead>
+          <tr><th scope="col">Group</th><th scope="col">Subjects</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>A. Science</b></td><td>Physics, Chemistry, Mathematics, and one of Biology, Computer Science or a technical subject</td></tr>
+          <tr><td><b>B. Humanities</b></td><td>General Science, General Mathematics, and two social science subjects, or one social science plus one technical subject</td></tr>
+          <tr><td><b>C. Technical</b></td><td>General Science, General Mathematics, two technical subjects</td></tr>
+          <tr><td><b>D. Matric Tech</b></td><td>General Science, General Mathematics, two subjects from a single trade such as Industrial Electrician, Graphic Designing or Internet of Things</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Science and mathematics content</h2>
+    <p class="section-note">Letters are the curriculum's own domain identifiers, which continue across grades: physics domain D, waves, appears only in grade 10, and biology domains G through K belong entirely to grade 10. Topic names below are taken from the content-area column of each subject's assessment framework.</p>
+
+    <article class="subject">
+      <div class="subject-head">
+        <h3>Physics</h3>
+        <span class="code">P-09 / P-10</span>
+      </div>
+      <p class="subject-blurb">Grade 9 covers domains A, B, C, E, F, G and H. The grade 9 outcomes map onto the nine units of the National Book Foundation model textbook, listed here with the unit numbers a student would recognise.</p>
+      <div class="grades">
+        <div class="grade">
+          <h4>Grade 9 <em>SSC-I</em></h4>
+          <ul class="topics">
+            <li><span class="dom">A</span><span>Unit 1. Physical Quantities and Measurement</span></li>
+            <li><span class="dom">B</span><span>Unit 2. Kinematics</span></li>
+            <li><span class="dom">B</span><span>Unit 3. Dynamics I</span></li>
+            <li><span class="dom">B</span><span>Unit 4. Dynamics II</span></li>
+            <li><span class="dom">B</span><span>Unit 5. Pressure and Deformation in Solids</span></li>
+            <li><span class="dom">B</span><span>Unit 6. Work and Energy</span></li>
+            <li><span class="dom">C</span><span>Unit 7. Density and Temperature</span></li>
+            <li><span class="dom">E</span><span>Unit 8. Magnetism</span></li>
+            <li><span class="dom">G</span><span>Unit 9. Nature of Science and Physics</span></li>
+            <li><span class="dom">H</span><span>Experimentation skills, assessed as practical work</span></li>
+          </ul>
+        </div>
+        <div class="grade">
+          <h4>Grade 10 <em>SSC-II</em></h4>
+          <ul class="topics">
+            <li><span class="dom">C</span><span>Heat capacity</span></li>
+            <li><span class="dom">C</span><span>Thermal expansion and kinetic theory of matter</span></li>
+            <li><span class="dom">C</span><span>Gases, pressure and thermal expansion</span></li>
+            <li><span class="dom">C</span><span>Changes in state</span></li>
+            <li><span class="dom">C</span><span>Modes of heat transfer</span></li>
+            <li><span class="dom">D</span><span>Wave theory</span></li>
+            <li><span class="dom">D</span><span>Sound</span></li>
+            <li><span class="dom">D</span><span>Geometrical optics</span></li>
+            <li><span class="dom">E</span><span>Electric current and Ohm's law</span></li>
+            <li><span class="dom">E</span><span>Circuit diagrams</span></li>
+            <li><span class="dom">E</span><span>Electric appliances and transmission</span></li>
+            <li><span class="dom">E</span><span>Electronics</span></li>
+            <li><span class="dom">E</span><span>Electromagnetism</span></li>
+            <li><span class="dom">F</span><span>Electromagnetic waves</span></li>
+            <li><span class="dom">H</span><span>Practical Based Assessment, including graph work</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="subject">
+      <div class="subject-head">
+        <h3>Chemistry</h3>
+        <span class="code">C-09 / C-10</span>
+      </div>
+      <p class="subject-blurb">The grade 9 framework names its content areas directly, and several carry named sub-areas for laboratory technique.</p>
+      <div class="grades">
+        <div class="grade">
+          <h4>Grade 9 <em>SSC-I</em></h4>
+          <ul class="topics">
+            <li><span class="dom">A</span><span>Nature of science in chemistry</span></li>
+            <li><span class="dom">A</span><span>Scientific notation and standard form</span></li>
+            <li><span class="dom">B</span><span>Matter</span></li>
+            <li><span class="dom">B</span><span>Atomic structure</span></li>
+            <li><span class="dom">B</span><span>Chemical bonding</span></li>
+            <li><span class="dom">B</span><span>Stoichiometry</span></li>
+            <li><span class="dom">C</span><span>Electrochemistry</span></li>
+            <li><span class="dom">C</span><span>Energetics</span></li>
+            <li><span class="dom">C</span><span>Chemical equilibrium</span></li>
+            <li><span class="dom">C</span><span>Acids, bases and pH</span></li>
+            <li><span class="dom">D</span><span>Group properties and elements</span></li>
+            <li><span class="dom">E</span><span>Atmosphere</span></li>
+            <li><span class="dom">E</span><span>Environmental chemistry, water</span></li>
+            <li><span class="dom">F</span><span>Organic chemistry</span></li>
+            <li><span class="dom">F</span><span>Hydrocarbons</span></li>
+            <li><span class="dom">F</span><span>Biochemistry</span></li>
+            <li class="sub"><span>Separation techniques, qualitative analysis and chromatography</span></li>
+          </ul>
+        </div>
+        <div class="grade">
+          <h4>Grade 10 <em>SSC-II</em></h4>
+          <ul class="topics">
+            <li><span class="dom">A</span><span>History of chemistry</span></li>
+            <li><span class="dom">B</span><span>Matter</span></li>
+            <li><span class="dom">B</span><span>Stoichiometry</span></li>
+            <li><span class="dom">C</span><span>Electrochemistry</span></li>
+            <li><span class="dom">C</span><span>Kinetics</span></li>
+            <li><span class="dom">C</span><span>Energy</span></li>
+            <li><span class="dom">D</span><span>Salts</span></li>
+            <li><span class="dom">D</span><span>Nitrogen and sulfur</span></li>
+            <li><span class="dom">D</span><span>Oxides</span></li>
+            <li><span class="dom">F</span><span>Basics of organic chemistry</span></li>
+            <li><span class="dom">F</span><span>Hydrocarbons</span></li>
+            <li><span class="dom">F</span><span>Hydroxy compounds</span></li>
+            <li><span class="dom">F</span><span>Carbonyl compounds</span></li>
+            <li><span class="dom">F</span><span>Polymers</span></li>
+            <li><span class="dom">F</span><span>Biochemistry</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="subject">
+      <div class="subject-head">
+        <h3>Biology</h3>
+        <span class="code">B-09 / B-10</span>
+      </div>
+      <p class="subject-blurb">Biology splits cleanly by domain letter. Grade 9 holds domains A to F, and grade 10 picks up at G with human systems, inheritance and applied biology.</p>
+      <div class="grades">
+        <div class="grade">
+          <h4>Grade 9 <em>SSC-I</em></h4>
+          <ul class="topics">
+            <li><span class="dom">A</span><span>Nature of science in biology</span></li>
+            <li><span class="dom">B</span><span>Evolution, biodiversity and classification</span></li>
+            <li><span class="dom">C</span><span>Molecular biology</span></li>
+            <li><span class="dom">D</span><span>Cells and sub-cells</span></li>
+            <li><span class="dom">E</span><span>Tissues, organs and systems</span></li>
+            <li><span class="dom">F</span><span>Metabolism</span></li>
+          </ul>
+        </div>
+        <div class="grade">
+          <h4>Grade 10 <em>SSC-II</em></h4>
+          <ul class="topics">
+            <li><span class="dom">G</span><span>Nervous system and coordination</span></li>
+            <li><span class="dom">H</span><span>Reproduction</span></li>
+            <li><span class="dom">H</span><span>Inheritance</span></li>
+            <li><span class="dom">I</span><span>Disease and immunity</span></li>
+            <li><span class="dom">J</span><span>Biotechnology</span></li>
+            <li><span class="dom">K</span><span>Biostatistics and data handling</span></li>
+            <li><span class="dom">R</span><span>Human physiology: digestion</span></li>
+            <li><span class="dom">R</span><span>Human physiology: circulation</span></li>
+            <li><span class="dom">R</span><span>Human physiology: respiratory system</span></li>
+            <li><span class="dom">R</span><span>Human physiology: urinary system</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="subject">
+      <div class="subject-head">
+        <h3>Mathematics</h3>
+        <span class="code">M-09 / M-10</span>
+      </div>
+      <p class="subject-blurb">Three domains carry both grades: A numbers and algebra, B geometry, C information handling.</p>
+      <div class="grades">
+        <div class="grade">
+          <h4>Grade 9 <em>SSC-I</em></h4>
+          <ul class="topics">
+            <li><span class="dom">A</span><span>Sets and functions</span></li>
+            <li><span class="dom">A</span><span>Factorization</span></li>
+            <li><span class="dom">A</span><span>Linear equations and inequalities in one variable</span></li>
+            <li><span class="dom">A</span><span>Logic</span></li>
+            <li><span class="dom">B</span><span>Angle between lines</span></li>
+            <li><span class="dom">B</span><span>Similar figures</span></li>
+            <li><span class="dom">B</span><span>Geometrical properties of polygons, triangles and parallelograms</span></li>
+            <li><span class="dom">B</span><span>Loci</span></li>
+            <li><span class="dom">B</span><span>Construction of triangles</span></li>
+            <li><span class="dom">B</span><span>Trigonometry and trigonometric identities</span></li>
+            <li><span class="dom">B</span><span>Bearing</span></li>
+            <li><span class="dom">C</span><span>Relative and expected frequencies</span></li>
+          </ul>
+        </div>
+        <div class="grade">
+          <h4>Grade 10 <em>SSC-II</em></h4>
+          <ul class="topics">
+            <li><span class="dom">A</span><span>Complex numbers</span></li>
+            <li><span class="dom">A</span><span>Quadratic equations I and II</span></li>
+            <li><span class="dom">A</span><span>Matrices and determinants</span></li>
+            <li><span class="dom">A</span><span>Functions and graphs</span></li>
+            <li><span class="dom">A</span><span>Graphs of basic functions</span></li>
+            <li><span class="dom">A</span><span>Algebraic fractions</span></li>
+            <li><span class="dom">A</span><span>Linear inequalities in two variables</span></li>
+            <li><span class="dom">A</span><span>Plotting and interpreting graphs</span></li>
+            <li><span class="dom">A</span><span>Curve sketching</span></li>
+            <li><span class="dom">B</span><span>Vectors in a plane</span></li>
+            <li><span class="dom">B</span><span>Applications of trigonometry</span></li>
+            <li><span class="dom">B</span><span>Chords and arcs of a circle</span></li>
+            <li><span class="dom">B</span><span>Tangents and angles of a circle</span></li>
+            <li><span class="dom">B</span><span>Practical geometry of circles</span></li>
+            <li><span class="dom">C</span><span>Cumulative frequency distribution</span></li>
+            <li><span class="dom">C</span><span>Measures of dispersion</span></li>
+            <li><span class="dom">C</span><span>Probability of combined events</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+
+  <section>
+    <h2>Which books for session 2026</h2>
+    <p class="section-note">Because papers follow the outcomes, FBISE issues a suggested rather than a prescriptive list. Its chairman put it plainly when the list was notified: it is "a suggested list of books which is not prescriptive in nature". Any book reviewed by the National Curriculum Council that covers the outcomes is acceptable, and schools including the Fazaia system choose from it.</p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Curriculum 2022-23 subjects, publishers named by FBISE</caption>
+        <thead>
+          <tr><th scope="col">Subject</th><th scope="col">Publishers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Physics</td><td>National Book Foundation, Cantab Publisher</td></tr>
+          <tr><td>Chemistry</td><td>National Book Foundation, Cantab Publisher</td></tr>
+          <tr><td>Biology</td><td>National Book Foundation, Cantab Publisher</td></tr>
+          <tr><td>Mathematics</td><td>National Book Foundation, Cantab Publisher</td></tr>
+          <tr><td>Computer Science</td><td>National Book Foundation</td></tr>
+          <tr><td>English (Compulsory)</td><td>National Book Foundation, Cantab Publisher</td></tr>
+          <tr><td>Urdu (Compulsory)</td><td>National Book Foundation, Kitabistan Paper Products, Cantab Publisher</td></tr>
+          <tr><td>Pakistan Studies</td><td>Gohar Publisher, Cantab Publisher, Kitabistan Paper Products</td></tr>
+          <tr><td>Islamiyat (Compulsory)</td><td>National Book Foundation, Punjab Textbook Board</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">The National Curriculum Council's own model-textbook annexure widens this for some subjects and grades, adding New College Publisher, AZ International, Educating Youth Publication, Gohar Publisher and Kitabistan Paper Products.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="table-scroll" style="margin-top:34px">
+      <table>
+        <caption>Subjects still on older curricula, books fixed by notification</caption>
+        <thead>
+          <tr><th scope="col">Subject</th><th scope="col">Syllabus</th><th scope="col">Book for both classes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>General Mathematics</td><td class="num">2006</td><td>Ali Brotheran, Lahore</td></tr>
+          <tr><td>General Science</td><td class="num">2022</td><td>National Book Foundation</td></tr>
+          <tr><td>Islamic Studies</td><td class="num">1986</td><td>Punjab Textbook Board</td></tr>
+          <tr><td>Geography, Education, Civics, Ethics</td><td class="num">2002</td><td>Punjab Textbook Board</td></tr>
+          <tr><td>Economics</td><td class="num">2022</td><td>National Book Foundation for class 9, Sindh Textbook Board for class 10</td></tr>
+          <tr><td>Islamic History</td><td class="num">2002</td><td>Standard Book House, Lahore</td></tr>
+          <tr><td>Home Economics, Food and Nutrition, Textile and Clothing, Physiology and Hygiene, Health and Physical Education</td><td class="num">2006-07</td><td>Punjab Textbook Board or National Book Foundation by subject</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">From the FBISE notification of 27 March 2025 for academic year 2025-26, the current one at the time of writing. Trade subjects for the Matric Tech group are published by FBISE itself and downloadable from its List of Books page.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:34px">
+      <h3>Fazaia and the other affiliated systems</h3>
+      <p>Fazaia Schools and Colleges are run by the Pakistan Air Force and affiliated with Federal Board, so they follow these same notifications. The board's textbook circular is addressed to the Director Education (Schools and Colleges) at PAF Rear Air Headquarters, alongside the Army Public Schools secretariat, the Naval Educational Services directorate, Fauji Foundation and the Federal Directorate of Education. Individual campuses then issue their own book and stationery list each session, choosing among the approved publishers, which is why one Fazaia campus may set Cantab where another sets National Book Foundation. The fazaia.edu.pk site did not resolve while this page was compiled, so confirm the campus list with the school office.</p>
+    </div>
+
+    <div style="margin-top:26px">
+      <h3 style="font-size:var(--step-1);margin-bottom:10px">Getting the PDFs</h3>
+      <div class="sources">
+        <div class="source-row"><span>NBF books, 2026-27</span><a href="https://studyplusplus.com/fbise/books/9/biology">studyplusplus.com/fbise/books, one page per class and subject</a></div>
+        <div class="source-row"><span>Federal textbooks</span><a href="https://www.taleem360.com/categories/9th-text-books-federal">taleem360.com, class 9 and class 10 federal categories</a></div>
+        <div class="source-row"><span>Cantab samples</span><a href="https://cantabpublisher.com/fbise-sample-chapters/">cantabpublisher.com/fbise-sample-chapters</a></div>
+        <div class="source-row"><span>Trade subject books</span><a href="https://fbise.edu.pk/technical_books.php">fbise.edu.pk/technical_books.php</a></div>
+      </div>
+      <p style="margin-top:14px;color:var(--ink-soft);font-size:0.95rem">These are scans. Expect the same optical character recognition step the physics book needed, roughly twenty minutes per book, cached afterwards.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Building a tutor on this syllabus</h2>
+    <div class="callout">
+      <h3>Four things the frameworks change</h3>
+      <ol>
+        <li><b>The grade 9 physics book already in the index is the right edition.</b> Its pages carry outcome codes in the <span class="inline-code">P-09-A-01</span> form, which is the National Curriculum 2022-23 numbering FBISE examines against.</li>
+        <li><b>Store the outcome code as chunk metadata.</b> Opening pages of every unit list their outcomes explicitly, so a regular expression over ingested pages can tag chunks by domain and outcome. That turns "quiz me on domain B" and "which outcomes am I weak on" into metadata filters rather than guesses.</li>
+        <li><b>Skip formative outcomes when generating practice papers.</b> Only summative outcomes appear in the board exam, and the frameworks label every one.</li>
+        <li><b>Match the paper shape.</b> Twenty percent multiple choice, fifty percent short answers, thirty percent long questions is the published split, so a mock paper generator should follow those proportions rather than five multiple choice questions per topic.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Official sources</h2>
+    <p class="section-note">Every document below was downloaded from fbise.edu.pk while compiling this page. The frameworks index carries the current version of each subject and is the page to re-check each year.</p>
+    <div class="sources">
+      <div class="source-row"><span>Scheme of studies</span><a href="https://www.fbise.edu.pk/Syllabus/SSC-I/Scheme-of-Studies-SSC.PDF">fbise.edu.pk/Syllabus/SSC-I/Scheme-of-Studies-SSC.PDF</a></div>
+      <div class="source-row"><span>Frameworks index</span><a href="https://fbise.edu.pk/curriculum_model_paper.php">fbise.edu.pk/curriculum_model_paper.php</a></div>
+      <div class="source-row"><span>Physics curriculum 9-12</span><a href="https://fbise.edu.pk/Curriculum/22-23/15_%20NCP%20Physics%20PG%209-%2012.pdf">Curriculum/22-23, NCP Physics grades 9 to 12</a></div>
+      <div class="source-row"><span>Chemistry curriculum 9-12</span><a href="https://fbise.edu.pk/Curriculum/22-23/14_%20NCP%20Chemistry%20PG%209%20-%2012.pdf">Curriculum/22-23, NCP Chemistry grades 9 to 12</a></div>
+      <div class="source-row"><span>Biology curriculum 9-12</span><a href="https://fbise.edu.pk/Curriculum/22-23/13_NCP%20Biology%20PG%209-%2012.pdf">Curriculum/22-23, NCP Biology grades 9 to 12</a></div>
+      <div class="source-row"><span>Mathematics curriculum</span><a href="https://fbise.edu.pk/Curriculum/22-23/NCP%20Mathematics%20PG%209-12.pdf">Curriculum/22-23, NCP Mathematics grades 9 to 12</a></div>
+      <div class="source-row"><span>Grade 9 frameworks</span><a href="https://fbise.edu.pk/curriculum_model_paper.php">ModelPaper/2025/Assessment Frameworks/SSC-I, one PDF per subject</a></div>
+      <div class="source-row"><span>Grade 10 frameworks</span><a href="https://fbise.edu.pk/curriculum_model_paper.php">ModelPaper/2025/Assessment Frameworks/SSC-II, one PDF per subject</a></div>
+      <div class="source-row"><span>Textbook notification</span><a href="https://fbise.edu.pk/notifications/ssc/Detail_Text_Book_SSC_Level_New.pdf">notifications/ssc, Detail of Textbooks at SSC Level, 27 March 2025</a></div>
+      <div class="source-row"><span>Approved publishers</span><a href="https://ncc.gov.pk/SiteImage/Misc/files/Annexures.pdf">ncc.gov.pk, model textbooks and publishers annexure</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Compiled from FBISE and National Curriculum Council documents</span>
+    <span>Curriculum 2022-23</span>
+    <span>Verify against the frameworks index before each session</span>
+  </footer>
+
+</div>
+
+<style>
+  /* Print rules: the page is screen-first; these turn it into an A4 document. */
+  @page { size: A4; margin: 15mm 14mm 14mm; }
+
+  @media print {
+    /* Pin the light palette so a dark OS setting cannot leak into the PDF. */
+    :root, :root:not([data-theme="light"]) {
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --surface-sunk: #f2f1ea;
+      --ink: #16211d;
+      --ink-soft: #46534d;
+      --ink-faint: #6d7a73;
+      --rule: #d3d1c6;
+      --rule-strong: #a9a89c;
+      --accent: #135742;
+      --accent-soft: #e4ede8;
+      --slate: #2e4f66;
+      --ochre: #7d5c12;
+    }
+
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body { font-size: 10.2pt; line-height: 1.5; background: #fff; }
+    .wrap { max-width: none; padding: 0 0 6mm; }
+
+    .masthead { padding-top: 0; break-after: avoid; }
+    h1 { font-size: 25pt; }
+    .standfirst { font-size: 10.8pt; }
+
+    section { padding-top: 8mm; }
+    h2 { font-size: 14.5pt; break-after: avoid; }
+    h3 { font-size: 11.5pt; break-after: avoid; }
+
+    .subject { break-inside: avoid; page-break-inside: avoid; }
+    .paper-split, .callout, .grade, table, .mechanics > div { break-inside: avoid; }
+    .mechanics { gap: 8mm; }
+    .grades { gap: 7mm; }
+
+    ul.topics li { font-size: 9.5pt; }
+    .subject-blurb, .section-note { font-size: 9.8pt; }
+
+    /* The A4 content box is ~684px, which trips the 760px mobile breakpoint above.
+       Restore the two-column layouts so each subject fits on one page. */
+    .mechanics { grid-template-columns: 1.1fr 1fr; }
+    .grades { grid-template-columns: 1fr 1fr; }
+    .source-row { grid-template-columns: 170px 1fr; gap: 14px; }
+    h1 { font-size: 23pt; }
+
+    a { color: var(--accent); text-decoration: none; }
+    .source-row { padding: 6px 0; }
+    footer { margin-top: 9mm; break-inside: avoid; }
+  }
+</style>
+

@@ -1,0 +1,1807 @@
+[
+  {
+    "code": "C-09-A-01",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define chemistry as the study of matter, its properties, composition and interactions with other matter and energy or study of Earth (solids), Air (gases), Sea (liquids) and sky (plasma) and their interaction with each other.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-A-02",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ".Explain with examples that chemistry has many sub-fields and example, and interdisciplinary fields. (Some examples includes). Biochemistry. Medicinal Chemistry. Polymer Chemistry. Geochemistry. Environmental Chemistry. Analytical Chemistry. Physical Chemistry. Organic Chemistry. Inorganic Chemistry. Nuclear Chemistry. Astrochemistry). SECTION – C (Marks 18) Note: Attempt the following questions. ",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-A-03",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Formulate examples of essential question(s) that are important for the branches of Chemistry. e.g. for Analytical Chemistry a question would be 'how can we accurately determine the chemical composition of a sample?’)",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-A-04",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Differentiate between 'science’, ‘technology' and ‘engineering’ by making reference to examples from the physical sciences. (Science is a process of exploring new knowledge methodically through observation and experiments, technology refers to the process of applying scientific knowledge in practical applications, for various purposes. Engineering is the application of knowledge in order to design",
+    "form": "formative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-01",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define matter as a substance having mass and occupying space.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-02",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State the distinguishing macroscopic properties of commonly observed states of solids, liquids and gasses in particular density, compressibility and fluidity.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-03",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ": Identify that state is a distinct form of matter (examples could include familiarity with plasma, intermediate states and exotic states e.g. BEC or liquid crystals). SLO: C-09-B-54 Identify oxidizing and reducing agents in a redox reaction. (iv)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-04",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the allotropic forms of solids(some examples may include diamond, graphite, and fullerenes)",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-05",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the differences between elements, compounds and mixtures.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-06",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify solutions, colloids, and suspensions as mixtures and give an example of each.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-07",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the effect of temperature on solubility and formation of unsaturated and saturated solutions. SECTION – B (Marks 30) Sr No Marks Domain Cognitive level Marks Domain Cognitive level",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-08",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the structure of the atom as a central nucleus containing neutrons and protons surrounded by electrons in shells.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-09",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that, orbits (shells) are energy levels of electrons and a larger shell implies higher energy and greater average distance from nucleus.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-10",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that electrons are quantum particles with probabilistic paths whose exact paths and locations cannot be mapped (with reference to the uncertainty principle).",
+    "form": "formative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-11",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that a nucleus is made up of protons and neutrons held together by strong nuclear force.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-12",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that an atomic model is an aid to understand the structure of an atom.",
+    "form": "formative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-13",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State the relative charge and relative masses of a subatomic particles (an electron, proton and neutron).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-14",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Interpret the relationship between a subatomic particle, their mass and charge",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-15",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Illustrate the path that positively and negatively charged particles would take under the influence of a uniform electric field.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-16",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define proton number/atomic number as the number of protons in the nucleus of an atom.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-17",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that the proton number is unique to each element and used to arrange elements in periodic table. (vii)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-18",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that radioactivity can change the proton number and alter an atom's identity.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-19",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define nucleon number/atomic mass as sum of number of protons and neutrons in the nucleus of an atom.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-20",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that Define isotopes as different atoms of the same element that have same number of protons and different neutrons.",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-21",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that isotopes can affect molecular mass but not chemical properties of an atom.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-22",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ". Determine the number of protons and neutrons of different isotopes. (iii)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-23",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define relative atomic mass as the average mass of isotopes of an element compared to 1/12th of mass of an atom of Carbon-12.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-24",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that isotopes can exhibit radioactivity.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-25",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Discuss the importance of isotopes using carbon dating and medical imaging as examples.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-26",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the formation of positive (cation) and negative (anion) ions from atoms.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-27",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Interpret and use the symbols for atoms and ions.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-28",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ": Calculate relative atomic mass of an element from relative masses and abundance of isotopes,",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-29",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Calculate relative atomic mass of an element from relative masses and abundance of all stable isotopes.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-30",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe that noble gas electronic configuration, octet and duplet rules help predict chemical properties of main group elements.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-31",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Compare between the formation of cations and anions.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-32",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Account for the electropositive and electronegative nature of metals and non- metals.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-33",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define ionic, covalent, coordinate covalent and metallic bonds.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-34",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Differentiate between ionic compounds and covalent compounds.(The following points need to be included in the respective, a, ionic bond as strong electrostatic attraction between oppositely charged ions b. Covalent bond as strong electrostatic attraction between shared electrons and two nuclei. C. Metallic bond as strong electrostatic attraction between cloud/sea of delocalized electrons and posit",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-35",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the properties of compounds in terms of bonding and structure.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-36",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Compare uses and properties of materials such as strength and conductivity as determined by the type of chemical bond present between their atoms.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-37",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Interpret the strength of forces of attraction and their impact on melting and boiling points of ionic and covalent compounds.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-38",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Justify the availability of free charged particles (electrons or ions) for conduction of electricity in ionic compounds (solid in molten) covalent compounds and metallic bonds.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-39",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that some substances can ionize when dissolved in water.(e.g. acids dissolves in water and conduct electricity).",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-40",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Justify the suitability of usage of graphite, diamond and metals for industrial purposes. Some examples may include : a.graphite as lubricant or an electrode. b. Diamond in cutting tools. c. Metals for wires, and sheets).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-41",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Draw the structure of ionic and covalent compounds along with their formation. (some examples can include: a. ionic bonds in binary compounds such as NaBr, NaF, CaCl2 using dot-and cross diagrams and Lewis dot structures b. simple molecules including H2, Cl2, O2, N2, H2O, CH4, NH3, HCI, CH3OH, C2H4, CO2, HCN, and similar molecules using dot-and- cross diagrams and Lewis dot structures).",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-42",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State the formulae of common elements and compounds.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-43",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define molecular formula of a compound as the number and type of different atoms in one molecule.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-44",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define empirical formula of a compound as the simplest whole number ratio of different atoms in a molecule.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-45",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Deduce the formula and name of a binary ionic compounds from ions given relevant information.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-46",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Deduce the formula of a molecular substance from the given structure of molecules.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-47",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Use the relationship amount of substance = mass / molar mass to calculate number of moles, mass, molar mass, relative mass (atomic/molecular/formula) and number of particles. (viii)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-48",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define mole as amount of substance containing Avogadro’s number (6.02x10^23) of particles.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-49",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the relationship between a mole and Avogadro's constant.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-50",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Construct chemical equations and ionic equations to show reactants forming products, including state symbols.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-51",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Deduce the symbol equation with state symbols for a chemical reaction given relevant information.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-52",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define redox reactions as simultaneous oxidation and reduction in terms of oxygen, hydrogen, electrons and changes in oxidation state.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-53",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Use roman numerals to indicate oxidation number of an element in a compound.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-54",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify oxidizing and reducing agents in a redox reaction.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-55",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that the oxidation number of elements in their free state is zero.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-56",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Derive the formula of ionic compounds from ionic charges and oxidation numbers.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-57",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify that the oxidation number of monatomic ion is the same as the charge on the ion. (vi)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-58",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that the sum of the oxidation numbers in a neutral compound is zero.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-59",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that the sum of the oxidation numbers in an ion is equal to the charge on the ion.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-60",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify redox reactions by the colour changes involved when using acidified aqueous potassium manganate (VIl) to (II) or aqueous potassium iodide.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-61",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define corrosion and discuss methods to prevent it. (Some examples may include barrier method such as using paint galvanizing, electroplating; sacrificial protection such as using magnesium blocks in ships).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-62",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ". Explain the idea of a chemical system and its connection with its surroundings influences energy transfer during chemical reaction. (ix)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-63",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Differentiate between exothermic and endothermic reactions by giving examples.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-64",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that thermal energy is called enthalpy change and recognize its sign as negative for exothermic and positive for endothermic reactions.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-65",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define activation energy as the minimum energy that colliding particles must have for a successful collision.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-66",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that activation energy depends on reaction pathway which can be changed using catalysts or enzyme (detailed pathways not required).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-67",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Draw, label and interpret reaction pathway diagram for exothermic and endothermic reaction which includes enthalpy change, activation energy (un- catalyzed and catalyzed), reactants and products.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-68",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that bond breaking is endothermic and bond making is exothermic processes.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-69",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that enthalpy change is sum of energies absorbed and released in bond breaking and bond forming.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-70",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Calculate enthalpy change of a reaction given bond energy values.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-71",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain how respiration (aerobic and anaerobic), an exothermic process, provides energy for biological systems and lipids as reserve stores of energy.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-72",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that reversible reaction are shown by symbol ) and may not go to completion.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-73",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ": Describe how changing the physical conditions SLO: C-09-E-17 Identify carbohydrates as a source of energy. of a chemical equilibrium system can redirect reversible reactions. a. effect of heat on hydrated equilibrium b. addition of water to anhydrous substances particular copper(ll) sulfate and cobalt (11) chloride (viii) SLO: C-09-B-74 State that reversible reaction can achieve equilibrium in a",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-74",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that reversible reaction can achieve equilibrium in a closed system when rate of forward and backward reactions are equal.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-75",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define Bronsted-Lowry acids as proton donors and Bronsted-Lowry bases as proton acceptors.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-76",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that aqueous solutions of acids contain H+ ions and aqueous solutions of alkalis contain OH- ions.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-77",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define a strong acid and bases as an acid or base that completely dissociates in aqueous solution and weak acid and base that partially dissociates in aqueous solution. (Some examples include: Student writing symbol equations to show these for hydrochloric acid, sulphuric acid, nitric acid, and ethanoic acid.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-78",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Formulate dissociation equations for an acid or base in aqueous solution.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-79",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that bases are oxides or hydroxides of metals and that alkalis are water-soluble bases.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-80",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the characteristic properties of acids in terms of their reactions with metals, bases and carbonates. 2+2+",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-81",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify the characteristic properties of bases in terms of their reactions with acids and ammonium salts.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-82",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define acid rain.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-B-83",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Discuss effects of acid rain and relate them with properties of acids.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-01",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define the periodic table as an arrangement of elements in periods and groups in order of increasing proton number / atomic number.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-02",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify the group or period or block of an element using its electronic configuration (only the idea of subshells related to the blocks can be introduced).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-03",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the relationship between group number and the charge of ions formed from elements in the group in terms of their outermost shells.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-04",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain similarities in the chemical properties of elements in the same group in terms of their electronic configuration.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-05",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify trends in group and periods, given information about the elements, including trends for atomic radius, electron affinity, electronegativity, ionization energy, metallic character, reactivity and density.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-06",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Use terms alkali metals, alkaline earth metals, halogens, noble gases, transition metals, lanthanides and actinides in reference to the periodic table.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-07",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Predict the characteristic properties of an element in a given group by using knowledge of chemical periodicity 2+2+",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-08",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Deduce the nature, possible position in the Periodic Table and the identity of unknown elements from given information about their physical and chemical properties.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-09",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Group I Properties Define Group 1, Alkali metals as relatively soft metals with general trends down the group limited to decreasing melting point, increasing density and increasing reactivity.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-10",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Predict properties of other elements in group I, given information about the elements.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-11",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Predict properties of elements in group I in order of reactivity given relevant information.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-12",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Group VII Properties Define Group-VIl, halogens as diatomic non-metals with general trends limited to increasing density, and decreasing reactivity.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-13",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify the appearance of halogens as fluorine as pale yellow gas, chlorine as yellow-green gas, bromine as red-brown liquid, iodine as grey black solid.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-14",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the displacement reactions of halogens with other halide ions and also as reducing agents.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-15",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Predict the properties of elements in group VII, given information about the elements.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-16",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Analyze the relative thermal stabilities of the hydrogen halides and explain these in terms of bond strengths.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-17",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Transition elements Describe Transition elements as metals that: have high densities, high melting points, variable oxidation numbers, form colored compounds and act as catalysts for industrial purposes. (some examples include catalysts being used are the Haber process, catalytic converters, Contact process and manufacturing of margarine).",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-18",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Noble gases Define the Group 18 noble gases as unreactive, monatomic gases.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-19",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain this (Nobel gases) in terms of electronic configuration.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-C-20",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Properties of metals Compare the general physical properties of metals and non-metals. (Specifically in terms of, a. thermal conductivity, b. electrical conductivity, c. malleability and ductility. d. melting points and boiling points)",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-01",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that composition of clean, dry air is approximately 78% Nitrogen N2, 21% Oxygen O2, and the remainder as a mixture of noble gases and carbon dioxide CO2.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-02",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State the major sources of air pollutants. (Some examples include: a. Carbon dioxide from the complete combustion of carbon-containing fuels, b. Carbon monoxide and particulates from the incomplete combustion of carbon-containing fuels, c. methane from the decomposition of vegetation and waste gasses from digestion in animals. d, Oxides of nitrogen from car engines, e. Sulfur dioxide from the comb",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-03",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State the adverse effects of air pollutants (Some examples include: a. carbon dioxide: higher levels of carbon dioxide leading to increased global warming, which leads to climate change b. carbon monoxide: toxic gas c. particulates: increased risk of respiratory problems and cancer d. methane: higher levels of methane leading to increased global warming, which leads to climate change e. oxides of ",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-04",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain how the greenhouse gasses carbon dioxide and methane cause global warming? (Some examples include : a. The absorption, reflection and emission of thermal energy, b. Reducing thermal energy loss to space).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-05",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ". Describe the role of sulfur in the formation of acid rain and its impact on the environment. (xii)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-06",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the strategies to reduce the effects of major environmental issues. (Some examples include: a. climate change: planting trees, reduction in livestock farming, decreasing use of fossil fuels, increasing use of hydrogen and renewable energy, e.g. wind, solar. b. acid rain: use of catalytic converters in vehicles, reducing emissions of sulfur dioxide by using low sulfur fuels and flue gas de",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-07",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the role of NO and NO2 in the formation of acid rain, both directly and through their catalytic role in the oxidation of atmospheric sulfur dioxide.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-08",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain how oxides of nitrogen form in car engines and describe their removal by catalytic converters, e.g. CO + 2NO 2 C0 + N2",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-09",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define photosynthesis as the reaction between carbon dioxide and water to produce glucose and oxygen in the presence of chlorophyll and using, energy from light.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-10",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Analyze how to use tools to reduce personal exposure to harmful pollutants. (Some examples include the usage of masks, air quality indices and CO detectors).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-11",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify high risk situations in life including those where long-term exposure to these pollutants can lead to respiratory issues and reduction in quality and longevity of life.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-12",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Investigate chemical tests for the presence of water using anhydrous copper (II) sulfate.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-D-13",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain how to test the purity of water using melting point and boiling point.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-D-14",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Distinguish between Distilled water and tap water with their applications in practical chemistry.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-D-15",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that water from natural sources may contain useful and harmful substances. (Some examples include: a. dissolved oxygen b. metal compounds. c. plastics d. sewage. e. harmful microbes. f. nitrates from fertilizers. g. phosphates from fertilizers and detergents)",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-16",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that some naturally occurring substances in water are beneficial. (Some examples include, : a. Dissolved oxygen for aquatic life. b. Some metal compounds provide essential minerals for life.)",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-17",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize that some naturally occurring substances water potentially harmful. (Some examples include: a. some metal compounds that are toxic, b. some plastics that harm aquatic life. c. sewage that contains harmful microbes which cause diseases. d. nitrates and phosphates that lead to deoxygenation of water and damage to aquatic life. Details of the eutrophication process are not required).",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-18",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the treatment of the domestic water supply. (Some examples of this includes. a. Sedimentation and filtration to remove solids. b. Use of carbon to remove tastes and odors. c. chlorination to kill microbes).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-19",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe various water-borne diseases and the steps that can be taken to avoid them.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-20",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify the negative effects of water pollutants on life and the ways to avoid them.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-21",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain water scarcity as an important issue faced by Pakistan and the ways in which it can be resolved.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-22",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that urea, ammonium salts and nitrates are used as fertilizer. (vi) SLO: C-09-E-05: Define structural isomers as compounds with the same molecular formula, but different structural formulae, including C4H10 as CH3-CH2- CH2-CH3 and CH-CH(CH3)-CH; and C4H8 as CH3-CH,CH=CH2 and CH3-CH=CH-CH3",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-D-23",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the use of NPK fertilizers to provide the elements nitrogen, phosphorus and potassium for improved plant growth.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-01",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe organic molecules as either straight-chained, branched or cyclic.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-02",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that a structural formula is an unambiguous description of the way the atoms in a molecule are arranged, including CH2=CH2, CH3CH2OH, CH3COOCH3.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-03",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify and draw structural formulae for molecules.",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-04",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Interpret general formulae of compounds in the same homologous series including alkanes, alkenes, alkynes, alcohols and carboxylic acids.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-05",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define structural isomers as compounds with the same molecular formula, but different structural formulae, including C4H10 as CH3CH2CH2CH3 and CH3CH(CH3)CH3 ; and C4H8 as CH3CH2CH=CH2 and CH3CH=CHCH3",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-06",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": ": Identify a functional group as an atom or group of atoms that determine the chemical properties homologous series including that for alcohols, aldehydes, ketones, phenols, carboxylic acids, amine, esters, and amide. (ii)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-07",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the general characteristics of a homologous series (These can include: a Having the same functional group. b. Having the same general formula. c. Differing from one member to the next by a—CH2— unit. d. displaying a trend in physical properties. e. Sharing similar chemical properties).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-08",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that a saturated compound has molecules in which all carbon-carbon bonds are single bonds.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-09",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that an unsaturated compound has molecules in which one or more carbon-—carbon bonds are not single bonds.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-10",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that the bonding in alkanes is single covalent and that alkanes are saturated hydrocarbons.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-11",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the properties of alkanes as being generally unreactive, except in terms of combustion and substitution by chlorine.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-12",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State that in a substitution reaction one atom or group of atoms is replaced by another atom or group of atoms.",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-13",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the substitution reaction of alkanes with chlorine as a photochemical reaction, and draw the structural or displayed formulae of the products, limited mono substitution SLO: C-09-C-17: Describe Transition elements as metals that: have high densities, high melting points, variable oxidation numbers, form colored compounds and act as catalysts for industrial purposes. (some examples include",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-14",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe, using symbol equations, preparation of alkanes from cracking of larger hydrocarbons, hydrogenation of alkenes and alkynes, and reduction of alkyl halides.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-15",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the importance and basics of nutrition and healthy eating.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-16",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Recognize the main biomolecules; carbohydrates, proteins, lipids and nucleic acids. their sources, along with the required daily intake for young adults Table of Specification of the Model Paper Chemistry ---- Grade – IX (SSC-I) Scheme of Studies 2024 Content Domains Nature of Science in Chemistry Matter Atomic Structure Chemical Bonding Stoichiome Electro chemistry Energetics Chemical Equilibriu ",
+    "form": "formative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-E-17",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify carbohydrates as a source of energy.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-01",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain that units are standardized for better communication and collaboration. (Some examples may include: In the field of chemistry, the International System of Units (SI) is used to measure physical quantities such as mass, volume, and temperature. This standardized system ensures that chemists worldwide can use the same units to measure and communicate their results, facilitating communication",
+    "form": "formative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-02",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify SI units for abstract and physical quantities. (Some examples include mass, time and amount of matter.)",
+    "form": "formative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-03",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Apply the concept that units can be combined with terms for magnitude, especially kilo, deci, and milli.",
+    "form": "formative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-04",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Justify why chemists use cm3, g and s as more practical units when working with small amounts in lab.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-05",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain with examples how different tools and techniques can be used to manage accuracy and precision for inherent errors that arise during measurement.",
+    "form": "formative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-06",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Use the standard form A x 10n where n s a positive or negative integer, and 1 <=A< 10.",
+    "form": "formative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-07",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Convert quantitative values into and out of the scientific notation form.",
+    "form": "formative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-08",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Calculate with values in standard form.",
+    "form": "formative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "C-09-F-09",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify appropriate apparatus for the measurement of time, temperature, mass and volume, including: a. stop watches. b. thermometers. c. balances, d. burettes, e. volumetric pipettes, f. measuring cylinders. g, gas syringes.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-10",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Suggest advantages and disadvantages of experimental methods and apparatus.",
+    "form": "formative",
+    "levels": [
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-11",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Define important terms associated with creating chemical solutions.(Some examples include: a. Solvent as a substance that dissolves a solute. b. Solute as a substance that is dissolved in a solvent. c. Solution as a mixture of one or more solutes dissolved in a solvent. d. Saturated solution as a solution containing the maximum concentration of a solute dissolved in the solvent at a specified temp",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-12",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain methods of separation and purification (some example include: a. Using a suitable solvent. b. Filtration. c. Crystallization. d. simple distillation & fractional distillation).",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-13",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Suggest suitable separation and purification techniques, given information about the substances involved, and their usage in daily life.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-14",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Identify substances and assess their purity using melting point and boiling point information.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-15",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe tests to identify important gasses (Some examples include a. Ammonia, NH3, using damp red litmus paper. b. Carbon dioxide, CO2, using limewater. c. Chlorine, Cl2, using damp litmus paper. d. . Hydrogen, H2, using a lighter, splint. e. Oxygen, O2, using a glowing splint. f. Sulfur dioxide, SO2, using acidified aqueous potassium manganite (VIl)).",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-16",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Explain the use of a flame test to identify important cations:(Some examples include: a) lithium, Li+ b) sodium, Na+ c) potassium, K+ d) calcium, Ca2+ e) copper (ll), Cu2+ f) barium, Ba2+",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-17",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe how paper chromatography is used to separate mixtures of soluble substances, using a suitable solvent.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-18",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Describe the use of locating agents when separating mixtures in Chromatography containing colorless substances.(For context, knowledge of specific locating agents is not required)",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-19",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "Interpret simple chromatograms (For context, students should identify: a) unknown substances by comparison with known substances, b) pure and impure substances)",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "C-09-F-20",
+    "subject": "chemistry",
+    "grade": 9,
+    "text": "State and use the equation for Rf.",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Knowledge",
+      "Application"
+    ],
+    "practical": true
+  }
+]

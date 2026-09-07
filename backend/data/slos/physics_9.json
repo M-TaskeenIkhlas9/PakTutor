@@ -1,0 +1,1598 @@
+[
+  {
+    "code": "P-09-A-01",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate Between physical and non-physical quantities",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-02",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain with examples that physics is based on physical quantities [Including that these consist of a magnitude and a unit]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-03",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between base and derived physical quantities and units.",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-04",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Apply the seven units of System International (SI) [along with their symbols and physical quantities (standard definitions of SI units are not required]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-05",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze and express numerical data using scientific notation [In measurements and calculations]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-06",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze and express numerical data, using prefixes. [including use of their symbol to indicate decimal submultiples or multiples of both base and derived units. Specially: Pico (p), nano (n) micro (𝜇), milli (m), centi (c) deci (d), kilo (k), mega (M), giga (G), tera (T). This also includes: interconverting the prefixes and their symbol to indicate multiples and sub-multiples for both base and dri",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-07",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between scalar and vector quantities. [scalar is magnitude (size) only and that a vector quantity has magnitude and direction. students should be able to represent vectors graphically] B: Q2(v) Domain B (Pressure and deformation in solids) Domain C",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-08",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify that distance, speed, time, mass, energy, and temperature are scalar quantities.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-09",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify that displacement, force; weight, velocity, acceleration, momentum, electric field strength and gravitational field strength are vector quantities.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-10",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Determine, by calculation or graphically, the resultant of two vectors at right angles",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-11",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Make reasonable estimates of physical quantities [of those that are discussed in the topics of this grade level]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-12",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify and illustrate the use of common lab instruments to measure length [including how to measure a variety of lengths with appropriate precision using tapes, rulers, micrometers, and Vernier calipers (including reading the scales on analogue calipers and micrometers)]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-A-13",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify and illustrate the use of measuring cylinders to measure volume [including both measurement of volume of liquid and determining the volume of a solid by displacement]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-A-14",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify and illustrate how to measure time intervals using lab instruments [including clocks and digital timers]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-A-15",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Determine an average value for an empirical reading [including small distance and for a short interval of time by measuring multiples (including the period of oscillations of a pendulum)]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-A-16",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Round off and justify calculational estimates [Based on empirical data to an appropriate number of significant figures]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-A-17",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Critique and analyze experiments for sources of error [including identifying sources of systematic and random error in measurements and suggesting steps to correct them]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-18",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between precision and accuracy",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-A-19",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Determine the least count of a data collection instrument (analog) from its scale",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-B-01",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between different types of motion [i.e. translatory (linear, random and circular), rotatory and vibratory motions and distinguish among them]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-02",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between distance and displacement, speed and velocity",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-03",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and Calculate Speed [using the equation speed = distance/time, v = ∆s/∆t (this should include an understanding of term instantaneous) speed]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-04",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and Calculate average speed B: Q2(ix) Domain B (Pressure and deformation in solids) Domain F",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-05",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between average and instantaneous speed",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-06",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between uniform velocity and non- uniform velocity",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-07",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate acceleration [includes deriving the units of acceleration as m/s2 from the formula a = ∆v/∆t and using the formula to solve problems. This also includes knowing that deceleration is negative acceleration and using fact in calculations.]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-08",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between uniform acceleration and non-uniform acceleration",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-09",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Sketch, plot and interpret distance— time and Speed-time graphs. This includes determining from the shape of a distance-time graph when an object is: [(a) at rest, (b) moving with constant speed, (c) accelerating, (d) decelerating, Students are Also required to know how to calculate speed from gradient of a distance- time graph. It also includes determining from the shape of a speed time graph whe",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-10",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Use the approximate value 9.8m/s2 for free fall acceleration near Earth to solve problems A: Q1(5) Domain B",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-11",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify how the gradient of a distance Vs. time graph gives the speed",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-12",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze the Distance travelled in speed vs time graphs [by determining the area under the graph for cases of motion with constant speed or constant acceleration]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-13",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Derive how the area beneath a speed Vs. time graph gives the distance traveled (without calculus)",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-14",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Calculate acceleration from the gradient of a speed—time graph",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-15",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify how the gradient of the speed vs time graph gives the acceleration [Without using calculus]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-16",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State that there is a universal speed limit for any object in the universe that is approximately 3 x 108m/s [Students should just be aware that this phenomenon is true; they do not need to study relativity in any depth. The purpose is that students appreciate that there is a universal speed limit.]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-17",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Illustrate that mass is a measure of the quantity of matter in an object",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-18",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain that the mass of an object resists change from its state of rest or motion (inertia)",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-19",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate weight [weight is the force exerted on an object with mass by a planet’s gravity, and use W=mg] A: Q1(6) Domain E",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-20",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate gravitational field strength [this includes being able to state that a gravitational field is a region in which a mass experiences a force due to gravitational attraction. Student should be able to define gravitational field strength (g) as force per unit mass. Use the equation gravitational field strength = weight/mass g = W/m [and know that this is equivalent to the accelera",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-21",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify and illustrate the use of electronic balances to measure mass [Understand the internal workings of the electronic balance is not required: just how to practically used instrument in appropriate situations]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-B-22",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify and illustrate the use of a force meter to measure weight",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-B-23",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between contact and noncontact forces",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-24",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between different types of forces [Including weight (gravitational force), friction, drag, air resistance, tension (elastic force), electrostatic force, magnetic force, trust (driving force) and contact force]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-25",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State that there are three fundamental forces and describe them in terms of their relative strengths [These are gravitational strong and electro weak forces. Student should know that Pakistani scientist won the prize Nobel Prize for helping prove that the week force and electromagnetic force are actually unified]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-26",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Represent the forces acting on a body using free body diagrams",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-27",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State and apply Newton’s first law",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-28",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Identify the effect of force on velocity [It may change the velocity of an object by changing its direction of motion or its speed]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-29",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Determine the resultant of two or more forces acting along the same straight line",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-30",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State and apply Newton's second law in terms of acceleration",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-31",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State and apply Newton’s third law",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-32",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain with examples how Newton’s third law describes pairs of forces of the same type acting on different objects",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-33",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State the limitations of Newton’s laws of motion. [That they are not exact but provide a good approximation, unless and object is moving close to the speed of light or is small enough that quantum effects becomes significant (for example, in the case of high speed bodies, the theory of relativistic mechanics is used. In the case of very small objects at the subatomic level, quantum mechanics is us",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-34",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe and identify states of equilibrium [This include the types, conditions, and states of equilibrium and identifying examples of them in our daily life ]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-35",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze the dissipative effect of friction [this include identifying where dissipation may occur and giving example such as rubbing hands together produces heat, asteroids that enter the Earth’s atmosphere disintegrate due to high temperature generated from air resistance]",
+    "form": "summative",
+    "levels": [
+      "Application",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-36",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze the dynamics of an object reaching terminal velocity",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-37",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate qualitatively between rolling and sliding friction [no need for coefficient of friction]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-38",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify methods to reduce friction.",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-39",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate momentum",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-40",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate impulse [use the equation impulse = F∆t = m∆v]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-41",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Apply the principle of the conservation of momentum to solve simple problems in one dimension",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-42",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define resultant force in terms of momentum [As the change in momentum per unit time; recall and use the equation resultant force = change in momentum/time taken F = ∆p/∆𝑡]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-43",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between like and unlike Parallel forces.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-44",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze problems involving turning effects of forces [Students should know that moment of a force = force x perpendicular distance from the pivot and be able to use this in simple problems and be able to give examples and applications of turning effects in real life]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-45",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze objects in equilibrium using the principle of moments",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-46",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify experiment to verify the principle of moments",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-47",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State what is meant by center of mass and center of gravity B: Q2(ii) Domain B (Kinematics) Domain B (Dynamics)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-48",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe how to determine the position of the center of gravity of a plane lamina using a plumb Line",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-B-49",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze, qualitatively, the effect of the position of the center of gravity on the stability of simple objects",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-50",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Propose how the stability of an object can be improved [by lowering the centre of mass and increasing the base area of the object]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-51",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Illustrate the applications of stability physics in real life [such as this concept is Central to Engineering Technology such as balancing toys and racing cars]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-52",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Predict qualitatively the motion of rotating bodies [describe qualitatively that analogous to Newton's first law for translational motion, an object that is rotating will continue to do so at the same rate unless acted upon by resultant moment (in which case it would begin to accelerate or decelerate its rotational motion]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-53",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe qualitatively motion in a circular path due to a centripetal force A: Q1(2) Domain B",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-54",
+    "subject": "physics",
+    "grade": 9,
+    "text": "identify the sources of centripetal force in real life examples [e.g. tension in a string for a stone being swirled around, gravity for the Moon orbiting the Earth]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-55",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Illustrate that forces may produce a change in size and shape of an object",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-56",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate the spring constant [Apply the equation, Spring Constant = force/extension k= F/x to solve problem involving simple Springs] B: Q2(iii) Domain B (Dynamics) Domain G",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-57",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Sketch, plot and interpret load—extension graphs for an elastic solid and describe the associated experimental procedures",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-B-58",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and use the term ‘limit of proportionality’ for a load—extension Summative NCP SLOs Description Form of Assessment Cognitive Level Remarks Number of PeriodsRequired (1 period=40 minutes) graph [Including identifying this point on the graph (an understanding of the elastic limit is not required) for PBA (Practical Based Assessment) be asked in PBA",
+    "form": null,
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": true
+  },
+  {
+    "code": "P-09-B-59",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Illustrate the applications of Hooke's Law [such as that it is the fundamental principle behind engineering many measurement instruments such as the spring scale, the Galvanometer and the balance wheel of the mechanical clock",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-60",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define work done. A: Q1(9) Domain B",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-61",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Use the equation work done = force x distance moved in the direction of the force W = F x d to solve problems",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-62",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define energy as the ability to do work",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-63",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain that energy may be stored [Such as gravitational potential, chemical, elastic (strain), nuclear, electrostatic and internal (thermal) energies]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-64",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Prove that Kinetic Energy Ek = 1/2 mv^2 [use of equations of motion not `needed; proof through kinematic graphs will suffice]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-65",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Prove and use the formula for Gravitational potential energy",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-66",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Use the formulas for kinetic and Gravitational potential energy to solve problems involving simple energy conversions [Make use of the conversion of energy from one form to the other, including case involving loss of energy to the surroundings]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-67",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe how energy is transferred and stored during events and processes [e.g. work done during transfer by mechanical work done, electrical work done and heat]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-68",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State and apply the principle of the conservation of energy",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-69",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify why perpetual energy machines do not work",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-70",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between and list renewable and non- renewable energy",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-71",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe how useful energy may be obtained from natural resources [including the cases of (chemical energy stored in fossil fuels, chemical energy stored in biofuels, hydroelectric resources, solar radiation, nuclear fuel, geothermal resources, wind, tides, waves in the seas [while including references to a boiler, turbine and generator where they are used]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-72",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe advantages and disadvantages of methods of energy generation [Limited to whether it is renewable, when and whether it is available, and its impact on the environment]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-73",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate power [as work done per unit time and also as energy transferred per unit time. This also include applying the equations: (a) power = work done/time taken, P = W/t. Power = energy transferred/time taken, P = W/t to solve simple problems]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-74",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate efficiency [Including: (a) percentage efficiency = (useful energy output) /(Total energy input)(x100%) (b) percentage efficiency = (useful power output) /(Total power input)(x100%)]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-75",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Apply the concept of efficiency to simple problems involving energy transfer",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-76",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State that a system cannot have an efficiency of 100% due to unavoidable energy losses",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-77",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate pressure [As force per unit area. Use equation pressure = force/area P = F/A to solve simple problem]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-78",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe how pressure varies with force and area in the context of everyday examples",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-79",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze in situations how pressure at surface produces a force in a direction at right angles to the surface [Can make reference to experiments to verify this principle]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-80",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify that the atmosphere exerts a pressure.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-81",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe that atmospheric pressure decreases with the increase in height above the Earth’s surface.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-82",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain that changes in atmospheric pressure in a region may indicate a , change in the weather.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-83",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze the workings and applications of a liquid barometer",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-84",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify why and analyze quantitatively how pressure varies with depth in a liquid.",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-85",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze the workings and applications of a manometer",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-B-86",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and apply Pascal’s law [Apply Pascal's law to systems such as the transmission of pressure in hydraulic system with particular reference to hydraulic press and Hydraulic brakes on vehicles.] *Cognitive Level Table of Specification Model Paper Physics SSC-I Cognitive Level Measurements Mechanics Heat and Thermod ynamics Electricity Magnetism Modern Physics Nature of Science Assessment Object",
+    "form": null,
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-01",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate density",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-02",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify and illustrate how to determine the density of a substance [Including for a liquid of regular shaped solid and of an irregularly shaped solids which sinks in a liquid (volume by a displacement), including appropriate calculations]",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-03",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe, qualitatively, the particle structure of solids, liquids and gasses. [including relating their properties to the forces and distance between particles and to the motion of the particles (atoms, molecules, ions and electrons)",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-04",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe plasma as a fourth state of matter [in which a significant portion of the material is made up of ions or electrons e.g. in stars neon lights and lighting streamers]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-05",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe the relationship between the motion of particles and temperature [Including the idea that there is lowest possible temperature (approximately -273 oC), known as absolute zero, where the particles have least kinetic energy]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-06",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State that an increase in the temperature of an object increases its internal energy",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-07",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain, with examples, how a physical property which varies with temperature may be used for the measurement of temperature",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-08",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Justify the need for fixed points in the calibration of thermometers [Including what is meant by the ice point and steam point.]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-09",
+    "subject": "physics",
+    "grade": 9,
+    "text": "illustrate what is meant by the sensitivity, range and linearity of thermometers B: Q2(vi) Domain E Domain C",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-10",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between the structure and function of liquid-in-glass and of thermocouple thermometers",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-C-11",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze how the structure of a liquid in-glass thermometer affects its sensitivity, range and linearity",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-01",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe the forces between magnetic poles and between magnets and magnetic materials [including the use of the terms north pole (N pole), South Pole (S pole), attraction and repulsion, magnetized and un-magnetized]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-02",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe induced magnetism",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-03",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State the difference between magnetic and non- magnetic materials",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-04",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate Between Temporary and Permanent Magnets",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-05",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe magnetic fields [As a region in which a magnetic pole experiences a force]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-06",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Illustrate the plotting of magnetic field lines with a compass or iron filings",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-07",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Draw the pattern and direction of the magnetic field lines around a bar magnet",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-08",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State that the direction of the magnetic field at a point is the direction of the force on the N pole of a magnet at that point",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-09",
+    "subject": "physics",
+    "grade": 9,
+    "text": "state that the relative strength of a magnetic field is represented by the spacing of the magnetic field lines A: Q1(11) Domain G",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-10",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe uses of permanent magnets and electromagnets A: Q1(7) Domain A",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-11",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain qualitatively in terms of the domain theory of magnetism how materials can be magnetized and demagnetized [Stroking method, heating, orienting in north-south direction and striking, use of a solenoid]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-12",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate between ferromagnetic, paramagnetic and diamagnetic materials [by making reference to the domain theory of magnetism and effect of external magnetic fields on these materials]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-13",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe the nature of the Earth’s magnetic field [Specifically that: - is opposite to its geographical north-south orientation - protects life on the planet from cosmic radiation - allows animals that make use of biomagnetism (e.g. many birds and turtles) to navigate during migration)]",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-14",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Analyze applications of magnets in recording technology. [and illustrate how electronic devices need to be kept safe from strong magnetic field]",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-E-15",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State that soft magnetic materials such as soft iron) can be used to provide shielding from magnetic fields C: Q4 Domain B (Dynamics) Domain B (Work, Energy)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-F-01",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Define and calculate average orbital speed [from the equation v = 2𝜋r/T Where r is the average radius of the orbit and T is the orbital period; apply this equation to solve numerical problems]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-F-02",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Interpret and compare given planetary data [about orbital distance, orbital period, density, surface temperature and uniform gravitational field strength at the planet’s surface]",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-01",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Describe physics as the study of matter, energy, space, time and their mutual connections and interactions",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-02",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain with examples that physics has many sub- fields, and in today’s world involves interdisciplinary fields. (Students should be able to distinguish in terms of the broad subject matter that is studied between the fields: Biophysics, Astronomy, Astrophysics, Cosmology, Thermal Physics, Optics, Classical Mechanics, Quantum Mechanics, Relativistic Mechanics, Nuclear Physics, Particle Physics, El",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-03",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain with examples how Physics is a subset of the Physical Sciences and of the natural sciences",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-04",
+    "subject": "physics",
+    "grade": 9,
+    "text": "State that scientists who specialize in the research of physics are called Physicists",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-05",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Brief with examples that science is a collaborative field that requires interdisciplinary researchers working together to share knowledge and critique ideas",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-06",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Understand the terms 'hypothesis’, theory' and 'law' in the context of research in the physics B: Q2(i) Domain A Domain B (Dynamics)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-07",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Explain, with examples in Physics, falsifiability as the idea that a theory is scientific only if it makes assertions that can be disproven",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "P-09-G-08",
+    "subject": "physics",
+    "grade": 9,
+    "text": "Differentiate the terms 'science’, ‘technology' and 'engineering' with suitable examples",
+    "form": "summative",
+    "levels": [
+      "Application",
+      "Understanding",
+      "Knowledge"
+    ],
+    "practical": true
+  }
+]

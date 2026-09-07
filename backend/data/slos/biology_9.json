@@ -1,0 +1,904 @@
+[
+  {
+    "code": "B-09-A-01",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define biology",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-02",
+    "subject": "biology",
+    "grade": 9,
+    "text": "State Quran instructs to reveal the study of Life",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-03",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define major fields of biology as Botany, zoology and Microbiology",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-04",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define with examples that biology has many sub- fields. (Cytology) (Embryology) (Genetics) (Molecular Biology) (Pathology) (Ecology) (Marine Biology) (Immunology) (Morphology) (Anatomy) (Histology) (Physiology) (Taxonomy) (Palaeontology) (Pharmacology)",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-05",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Relate that biology connects with other natural sciences. Students should be able to distinguish in terms of the broad subject matter the below fields: (Biophysics) (Biochemistry) (Computational Biology) (Biogeography) (Biostatistics) (Biotechnology) (Bio economics)",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-06",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Identify the careers in Biology and Explain with examples how biology is a subset of the natural sciences and of the life sciences.",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-07",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Justify with examples that science is a collaborative field that requires interdisciplinary researchers working together to share knowledge and critique ideas",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-08",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the steps of the scientific method that is: Recognition Observation Hypothesis Deduction Experiments Results A: Q1(3)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-A-09",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Evaluate the terms 'hypothesis', 'theory' and 'law' in the context of research in the natural sciences",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-01",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain the theory of evolution by natural selection with example 17. B: Q 2 (v) SLO: B-09- A-05] Relate that biology connects with other natural sciences. Students should be able to distinguish in terms of the broad subject matter the below fields: (Biophysics) (Biochemistry) (Computational Biology) (Biogeography) (Biostatistics) (Biotechnology) (Bio economics)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-02",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define Species",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-03",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe speciation",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-04",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Discuss briefly the observations Darwin made during his voyage on HMS Beagle",
+    "form": "formative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-05",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe sources of variation which can lead to speciation and evolution",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-06",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe evidence of evolution with regards to the following - Paleontology (fossil record) - Comparative anatomy (homologous structures, vestigial structures) - Selective breeding 12. A: Q1(12)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-07",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define biodiversity and classification",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-08",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe advantages of classification",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-09",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Discuss the history of classification schemes",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-10",
+    "subject": "biology",
+    "grade": 9,
+    "text": "List the three distinct domains into which living organisms are broadly classified into 23. C: Q3 [SLO: B-09- A-08] Describe the steps of the scientific method that is: Recognition Observation Hypothesis Deduction Experiments Results [SLO: B-09- D-0]} Explain meiosis, mitosis and stages of mitosis, meiosis (by use of sketch of diagrams) [SLO: B-09- D-012] outline the significance of mitosis and me",
+    "form": null,
+    "levels": [
+      "Knowledge",
+      "Understanding",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-11",
+    "subject": "biology",
+    "grade": 9,
+    "text": "List the taxonomic ranks of classification 14. B: Q 2 (ii) [SLO: B-09- F -08] Explain aerobic respiration and anaerobic respiration",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-12",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline the binomial nomenclature system",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-B-13",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the complications of classifying viruses",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-03",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline the structure and function and sources of proteins with structure of amino acids 16. B: Q 2 (iv) [SLO: B-09- F -06] Discuss the role of ATP as energy currency",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-05",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define Carbohydrates and Outline the structure, function and sources of Carbohydrates",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-06",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Identify carbohydrates as monosaccharides, disaccharides and polysaccharides",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-07",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe briefly the structure of DNA as a double helix macromolecule made of nucleotides with base pairing in between the two helices through complementary base pairing & Describe briefly the structure of RNA as single stranded macromolecule made of nucleotides with nitrogenous base overhangs",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-08",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline function of DNA as carrier of, hereditary information",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-09",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe briefly the structure of RNA as single stranded macromolecule made of nucleotides with nitrogenous base overhangs",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-1",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define Biochemistry/molecular biology",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-10",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline the function of RNA as aid in converting hereditary information into useful proteins",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-11",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline how information in the DNA is converted to information on RNA and then into proteins",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-2",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline the various types of common biomolecules (DNA, RNA, Proteins, Lipids, Carbohydrates) including their locations inside the cell and main roles",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-3",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline the structure and function and sources of proteins with structure of amino acids",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-C-4",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline the structure, function and sources of lipids A: Q1(9)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-03",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Sketch different sub-cellular organelles (nucleus, mitochondria, cell membranes, etc.) and outline their roles 18. B: Q 2 (vi) [SLO: B-09- Q-10] Explain the mechanism of food translocation by, the theory of Pressure Flow Mechanism [SLO: B-09- F-07] Describe photosynthesis in plants. 19. B: Q 2 (vii) [SLO: B-09- E-02] Describe the concept of emergent properties as gain in functionalities and how it",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-05",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Identify different types of cells (mesophyll cell, epidermal cell, neurons, muscle, red blood cell, liver cell) and sketch their structures",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-06",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the concept of division of labour and how it applies to - within cells (across subcellular organelles) - multicellular organisms (across cells)",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-07",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe Cell Specialization.",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-08",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe Cell cycle A: Q1(4) SLO: B-09-B-07] Define biodiversity classification A: Q1(5)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-09",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain mitosis, meiosis and stages of mitosis, meiosis (by use of sketch and diagrams)",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-1",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe cell as the basic unit of life A: Q1(2)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-11",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Compare the processes of mitosis and meiosis",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-12",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline the significance of mitosis and meiosis",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-13",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define stem cells as unspecialized cell",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-2",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Compare with diagrams the structure of animal and plant cells",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-3",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Sketch different sub-cellular organelles (nucleus, mitochondria, cell membranes, etc.) and outline their roles",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-D-4",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Outline structural advantages of plant and animal cells",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-06",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the advantages of homeostasis",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-07",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Discuss the various organs and systems of the human body work to maintain homeostasis",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-08",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain plant physiology in terms of structures and roles of various plant organs A: Q1(6)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-1",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Distinguish between tissues, organs and system with examples from animals and plants A: Q1(8)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-2",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the concept of emergent properties as gain in functionalities and how it applies to the following going from sub- cellular organelles to cells - going from cells to tissues - going from tissues to organs - going from organs to systems - going from systems to living organisms",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-3",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Enlist the different types of tissue come together to form the stomach organ in the human body",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-4",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Discuss the different types of tissue come together to form the leaf",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-E-5",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Discuss the organ system come together to form the human body",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-F-01",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define metabolism, catabolism and anabolism with examples",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-F-02",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define Enzymes and describe their characteristics",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-F-04",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Assess the factors which could influence enzyme activity",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-F-05",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe competitive, and non- competitive inhibition A: Q1(7)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-F-06",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Discuss the role of ATP as energy currency",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-F-07",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe photosynthesis in plants",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-F-08",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain aerobic respiration and anaerobic respiration 11. A: Q1(11)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-01",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define mineral nutrition in plants",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-02",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Categorize minerals nutrients of plants into macronutrients and micronutrients",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-03",
+    "subject": "biology",
+    "grade": 9,
+    "text": "State that nitrogen is important in protein synthesis and magnesium for chlorophyll formation",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-04",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Conceptualize transport and its needs",
+    "form": "summative",
+    "levels": [
+      "Application",
+      "Knowledge",
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-05",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain the internal structure of root and root hair",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-06",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe how roots take up water and mineral salts by active and passive absorption",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-07",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe transpiration and relate this process with cell surface and stomatal opening and closing",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-08",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe temperature, wind and humidity as the factors affecting the rate of transpiration",
+    "form": "summative",
+    "levels": [
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-09",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the mechanism of transport of water and salt in plants",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-10",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain the mechanism of food translocation by, the theory of Pressure Flow Mechanism",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-11",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the process of gaseous exchange in plants",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-12",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define homeostasis and describe its importance",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-13",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the mechanism and adaptations in plants for the excretion",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-14",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain osmotic adjustments in plants",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-15",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe different types of asexual reproduction i.e. binary fission, budding, spore formation and vegetative propagation",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-16",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Distinguish between vegetative propagation and artificial propagation",
+    "form": "summative",
+    "levels": [
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-17",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain vegetative propagation in plants (through stem, suckers and leaves)",
+    "form": "summative",
+    "levels": [
+      "Understanding",
+      "Knowledge",
+      "Application"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-18",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Describe the two methods of artificial vegetative propagation (stem cuttings and grafting) 15. B: Q 2 (iii)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-19",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Rationalize how parthenogenesis is a type of asexual reproduction",
+    "form": "summative",
+    "levels": [
+      "Understanding"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-20",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Define cloning",
+    "form": "summative",
+    "levels": [
+      "Knowledge"
+    ],
+    "practical": false
+  },
+  {
+    "code": "B-09-Q-21",
+    "subject": "biology",
+    "grade": 9,
+    "text": "Explain sexual reproduction in plants 10. A: Q1(10)",
+    "form": null,
+    "levels": [],
+    "practical": false
+  }
+]

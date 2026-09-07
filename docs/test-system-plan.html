@@ -1,0 +1,422 @@
+<title>The Exam Engine Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #ffffff; --sunk: #f4f1ea; --ink: #141a17; --soft: #46534d; --mute: #6d7a73;
+    --board: #0a5540; --tint: #e9f1ed; --line: #ddd9cd; --rule: #a9a89c; --pen: #b3402f;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Newsreader", Georgia, serif; font-size: 10.4pt; line-height: 1.55; color: var(--ink); background: var(--paper); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+  h1, h2, h3, h4 { font-family: "Schibsted Grotesk", system-ui, sans-serif; }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--board); margin: 0; }
+  header.masthead { border-bottom: 2px solid var(--ink); padding: 46px 0 20px; }
+  h1 { font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.025em; margin: 10px 0 0; font-weight: 700; }
+  .standfirst { margin: 12px 0 0; max-width: 62ch; font-size: 1.12rem; color: var(--soft); }
+  .meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--mute); }
+  section { padding-top: 40px; }
+  h2 { font-size: 1.5rem; letter-spacing: -0.015em; margin: 0 0 4px; font-weight: 600; }
+  h3 { font-size: 1rem; font-weight: 600; margin: 20px 0 4px; }
+  .note { margin: 0 0 18px; color: var(--soft); max-width: 68ch; }
+  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .table-scroll { overflow-x: auto; }
+  caption { text-align: left; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding-bottom: 8px; }
+  th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: "Schibsted Grotesk", sans-serif; font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--rule); font-weight: 600; }
+  td.num, .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tfoot td { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; border-top: 1px solid var(--rule); border-bottom: none; padding-top: 8px; color: var(--soft); }
+  .callout { background: var(--sunk); border-left: 3px solid var(--board); padding: 15px 18px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { border: 1px solid var(--line); padding: 14px 16px; }
+  .card h3 { margin-top: 0; }
+  ol.plan { margin: 0; padding-left: 0; list-style: none; counter-reset: step; }
+  ol.plan > li { counter-increment: step; position: relative; padding-left: 40px; margin-bottom: 15px; break-inside: avoid; }
+  ol.plan > li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 6px; background: var(--board); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
+  ol.plan h4 { font-size: 0.96rem; margin: 0 0 3px; font-weight: 600; }
+  .schema { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; background: var(--sunk); padding: 12px 14px; overflow-x: auto; white-space: pre; line-height: 1.5; }
+  .pill { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; background: var(--tint); color: var(--board); }
+  footer { margin-top: 48px; padding-top: 14px; border-top: 2px solid var(--ink); font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--mute); display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  @page { size: A4; margin: 14mm 13mm; }
+  @media print {
+    body { font-size: 9.6pt; }
+    .wrap { max-width: none; padding: 0; }
+    h1 { font-size: 22pt; } h2 { font-size: 13.5pt; break-after: avoid; } h3 { break-after: avoid; }
+    section { padding-top: 8mm; }
+    table, .card, .callout, ol.plan > li, .schema { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Build plan · exams, accounts and outcome-based study</p>
+    <h1>The exam engine</h1>
+    <p class="standfirst">
+      What Federal Board actually sets in a paper, and how to turn PakTutor from a tutor that
+      answers questions into a system that examines a student the way the board will, marks
+      them, and tells them what to fix.
+    </p>
+    <div class="meta">
+      <span>Read from FBISE model papers, September 2026</span>
+      <span>Curriculum 2022-23</span>
+      <span>715 learning outcomes already extracted</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The paper, exactly as the board sets it</h2>
+    <p class="note">
+      Taken from the current model papers, not from memory. Every mock the app generates has to
+      match this shape or it teaches the wrong exam.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Theory paper structure</caption>
+        <thead>
+          <tr><th>Subject</th><th>Section A</th><th>Section B</th><th>Section C</th><th>Theory</th><th>Time</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Physics 9</b>, Chemistry 9, Biology 9</td>
+            <td class="num">12 MCQs<br>12 marks</td>
+            <td class="num">10 × 3<br>30 marks</td>
+            <td class="num">3 × 6<br>18 marks</td>
+            <td class="num">60</td>
+            <td class="num">20 min + 2h40</td>
+          </tr>
+          <tr>
+            <td><b>Physics 10</b></td>
+            <td class="num">12 MCQs<br>12 marks</td>
+            <td class="num">11 × 3<br>33 marks</td>
+            <td class="num">20 marks</td>
+            <td class="num">65</td>
+            <td class="num">20 min + 2h40</td>
+          </tr>
+          <tr>
+            <td><b>Mathematics 10</b></td>
+            <td class="num">15 MCQs<br>15 marks</td>
+            <td class="num">9 × 4<br>36 marks</td>
+            <td class="num">3 × 8<br>24 marks</td>
+            <td class="num">75</td>
+            <td class="num">20 min + 2h40</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="6">Science subjects add practical assessment on top of the theory paper. Mathematics has none.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <h3>Four rules that a realistic mock has to respect</h3>
+    <div class="cards">
+      <div class="card">
+        <h3>The MCQ section is a separate sitting</h3>
+        <p>
+          Twenty minutes, answered on its own sheet, collected before the rest of the paper is
+          opened. A student who has never been timed this way loses marks to the clock, not to
+          the syllabus. The app should run Section A as its own timed screen with no going back.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Every long and short question carries an OR</h3>
+        <p>
+          Section B and Section C questions come in pairs and the student picks one of each. That
+          changes revision strategy, and a mock that offers no choice is harder than the real
+          paper and teaches the wrong habit.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Marks are per part, not per question</h3>
+        <p>
+          Three marks for a short answer usually means three separate creditable points. Marking
+          has to award part marks, which is the only way feedback can say "you gave two of the
+          three points" rather than a bare right or wrong.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Outcomes, not chapters, are examined</h3>
+        <p>
+          The board sets questions from Student Learning Outcomes, each tagged Knowledge,
+          Understanding or Application, and only the outcomes marked summative can appear. A mock
+          drawn from chapters alone will over-test recall and under-test application.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The asset that makes this possible</h2>
+    <p class="note">
+      Extracted today from the board's own assessment frameworks and stored in
+      <span class="mono">backend/data/slos/</span>. No competitor has this in a machine-readable form.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Learning outcome catalogue, already built</caption>
+        <thead>
+          <tr><th>Subject</th><th>Outcomes</th><th>Examined</th><th>Knowledge</th><th>Understanding</th><th>Application</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Physics 9</td><td class="num">141</td><td class="num">126</td><td class="num">43</td><td class="num">84</td><td class="num">72</td></tr>
+          <tr><td>Physics 10</td><td class="num">215</td><td class="num">149</td><td class="num">94</td><td class="num">109</td><td class="num">73</td></tr>
+          <tr><td>Chemistry 9</td><td class="num">167</td><td class="num">137</td><td class="num">52</td><td class="num">76</td><td class="num">25</td></tr>
+          <tr><td>Biology 9</td><td class="num">83</td><td class="num">65</td><td class="num">26</td><td class="num">36</td><td class="num">26</td></tr>
+          <tr><td>Mathematics 10</td><td class="num">109</td><td class="num">60</td><td class="num">29</td><td class="num">42</td><td class="num">29</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="6">715 outcomes, each with its code, wording, cognitive level, and whether it is examined in the paper or only taught in class. The remaining three subject-grades follow the same extraction.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p>
+      Each outcome also carries a period count, which is the board's own statement of how much
+      teaching time a topic deserves. That is the honest weighting for how many marks a unit
+      should get in a mock paper, and it is printed rather than guessed.
+    </p>
+  </section>
+
+  <section>
+    <h2>How a paper gets generated and marked</h2>
+
+    <h3>Generating</h3>
+    <ol class="plan">
+      <li>
+        <h4>Choose the blueprint</h4>
+        <p>
+          Full paper, one unit, or a set of units. The blueprint fixes the counts and marks from
+          the table above, then allocates marks across units in proportion to their period counts,
+          and across cognitive levels to match the framework's own mix.
+        </p>
+      </li>
+      <li>
+        <h4>Fill Section A from the book first</h4>
+        <p>
+          The books print their own MCQs and the index already holds 997 of them, tagged by unit.
+          Real book MCQs are used before generated ones, so a student practises the questions the
+          paper setter drew from. Generated items fill only what the book cannot cover, and each
+          is tied to an outcome code.
+        </p>
+      </li>
+      <li>
+        <h4>Build Sections B and C in pairs</h4>
+        <p>
+          Each slot needs two questions on the same outcome so the OR choice is real. Short
+          questions come from the book's own short-question pages where they exist, long questions
+          from its long-question pages, and the rest are written against the outcome text with the
+          textbook passage as the source.
+        </p>
+      </li>
+      <li>
+        <h4>Store the paper, not just the questions</h4>
+        <p>
+          A generated paper is saved with its blueprint, its outcome codes, and the page each
+          question came from, so a student can be shown the source afterwards and the same paper
+          can be re-marked or re-attempted.
+        </p>
+      </li>
+    </ol>
+
+    <h3>Marking</h3>
+    <p>
+      MCQs mark themselves. Short and long answers need a rubric marker: for each question the
+      generator also writes the marking points, one per mark, and the marker checks the student's
+      answer against those points and awards part marks with a reason. This is the piece that
+      turns a quiz into an exam, and it is also where an AI marker can be unfair, so three rules
+      apply.
+    </p>
+    <div class="callout">
+      <p>
+        <b>Mark against the book, never against the model's opinion.</b> The rubric comes from the
+        textbook passage, and the marker is shown that passage when marking.
+      </p>
+      <p>
+        <b>Never penalise language.</b> A student writing in Urdu, or in imperfect English, is
+        marked on the physics, not the grammar.
+      </p>
+      <p>
+        <b>Show the working.</b> Every mark awarded or withheld is stated as a point the student
+        did or did not make, so the mark can be argued with rather than merely accepted.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the student sees afterwards</h2>
+    <p class="note">
+      Marks alone change nothing. The report has to end with something to do tomorrow morning.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>The result</h3>
+        <p>
+          Total and grade against the board's own boundaries, then marks by section, so a student
+          can see that the paper was lost in Section B rather than on the MCQs.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Where the marks went</h3>
+        <p>
+          A breakdown by unit and by cognitive level. The common finding will be that recall is
+          fine and application is not, which is invisible in a plain score.
+        </p>
+      </div>
+      <div class="card">
+        <h3>The weak outcomes</h3>
+        <p>
+          Named in the board's own words, with their codes, ranked by marks lost. Not "you are
+          weak in Unit 4" but "you cannot yet apply Newton's second law to a numerical".
+        </p>
+      </div>
+      <div class="card">
+        <h3>The plan</h3>
+        <p>
+          For each weak outcome: the pages to read, the tutor explanation, and a short retest of
+          that outcome alone. Retests are spaced, so the same outcome returns after a few days
+          rather than immediately.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Accounts, dashboard and chat</h2>
+
+    <h3>Accounts, kept light</h3>
+    <p>
+      A phone number and a one-time code, no password to forget, with the existing browser session
+      migrated into the account on first sign-in so nothing already studied is lost. A student
+      record holds the class and board; everything else hangs off it. Local storage stays as the
+      fallback so the app still works for someone who will not sign up.
+    </p>
+
+    <h3>The dashboard, in one screen</h3>
+    <p>
+      Continue where you left off, the next retest that is due, marks over time as a simple line,
+      the three weakest outcomes right now, and a start-a-paper button. Nothing else: a student
+      opening the app at nine at night needs one obvious next action.
+    </p>
+
+    <h3>Chat, which already exists, joined to the rest</h3>
+    <p>
+      The tutor becomes the explanation layer of the exam engine rather than a separate feature.
+      From any wrong answer, "explain this" opens the thread with the question, the student's
+      answer, the marking points and the page already in context. Saved sessions and progress are
+      already server-side, so this is wiring rather than new machinery.
+    </p>
+
+    <h3>The data it needs</h3>
+    <div class="schema">students(id, phone, name, class, board, created_at)
+papers(id, student_id, subject, grade, blueprint, units, generated_at)
+paper_questions(id, paper_id, section, slot, or_index, type, marks,
+                slo_code, question, marking_points, source_file, page)
+attempts(id, paper_id, student_id, started_at, submitted_at, seconds_taken)
+answers(id, attempt_id, question_id, response, awarded, max, points_hit,
+        points_missed, marker_note)
+outcome_mastery(student_id, slo_code, attempts, marks_earned, marks_possible,
+                last_seen, next_review)</div>
+    <p>
+      The last table is the whole system in one row per outcome: it drives the weakness report,
+      the revision plan and the spacing of retests, and it grows more useful the more the student
+      uses the app.
+    </p>
+  </section>
+
+  <section>
+    <h2>Order of work</h2>
+    <p class="note">
+      Each step ships something a student can use. Nothing here needs paid infrastructure beyond
+      what the project already runs on.
+    </p>
+    <ol class="plan">
+      <li>
+        <h4>Finish the outcome catalogue and tag the book to it</h4>
+        <p>
+          Three subject-grades remain to extract. Then match outcome codes to indexed passages, so
+          every outcome knows its pages. Unlocks everything below.
+        </p>
+      </li>
+      <li>
+        <h4>Unit test, marked properly</h4>
+        <p>
+          One unit, board proportions in miniature, real book MCQs plus short questions, rubric
+          marking with part marks and a per-outcome report. This alone is beyond what any
+          competitor offers.
+        </p>
+      </li>
+      <li>
+        <h4>Accounts and the dashboard</h4>
+        <p>
+          Phone sign-in, session migration, and the one-screen dashboard. Progress starts
+          following the student rather than the browser.
+        </p>
+      </li>
+      <li>
+        <h4>The full mock paper</h4>
+        <p>
+          Timed Section A on its own screen, then B and C with OR choices, submit, mark, report.
+          Save the paper so it can be retried or printed.
+        </p>
+      </li>
+      <li>
+        <h4>The improvement loop</h4>
+        <p>
+          Weak outcomes become scheduled retests, spaced out, with the tutor explanation and the
+          book pages attached to each one.
+        </p>
+      </li>
+      <li>
+        <h4>Past papers</h4>
+        <p>
+          Index the board's published model papers and past papers, and let a student attempt a
+          real one with the same marking and reporting.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The risks worth naming now</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Risk</th><th>Why it matters</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Unfair marking</b></td>
+            <td>A student who is marked wrong for a right answer will stop trusting the app, and they will be right to.</td>
+            <td>Mark against textbook-derived points, show every point awarded, and let the student challenge a mark, which also gives a record of where the marker fails.</td>
+          </tr>
+          <tr>
+            <td><b>Invented questions</b></td>
+            <td>Practising on questions the board would never ask wastes the one thing a matric student has no spare of.</td>
+            <td>Prefer the book's own questions, tie every generated question to an examined outcome, and label generated ones plainly.</td>
+          </tr>
+          <tr>
+            <td><b>Token cost per paper</b></td>
+            <td>A full mock is far more model work than a question, and the free tier has a daily ceiling.</td>
+            <td>Generate once and cache the paper, reuse book questions, and mark MCQs without the model at all.</td>
+          </tr>
+          <tr>
+            <td><b>Time on a phone</b></td>
+            <td>A three-hour paper does not fit a study session on a shared phone.</td>
+            <td>Unit tests of fifteen to twenty minutes as the default, full mocks as the exception, and every attempt resumable.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>PakTutor exam engine plan</span>
+    <span>Structure read from FBISE model papers, curriculum 2022-23</span>
+    <span>September 2026</span>
+  </footer>
+</div>

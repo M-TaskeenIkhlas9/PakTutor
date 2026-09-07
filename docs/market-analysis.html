@@ -1,0 +1,543 @@
+<title>Where PakTutor Stands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #ffffff;
+    --sunk: #f4f1ea;
+    --ink: #141a17;
+    --soft: #46534d;
+    --mute: #6d7a73;
+    --board: #0a5540;
+    --tint: #e9f1ed;
+    --line: #ddd9cd;
+    --rule: #a9a89c;
+    --pen: #b3402f;
+    --marker: #b8860b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 10.4pt;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+
+  h1, h2, h3, h4, .ui { font-family: "Schibsted Grotesk", system-ui, sans-serif; }
+
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--board);
+    margin: 0;
+  }
+
+  header.masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 48px 0 20px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin: 10px 0 0;
+    font-weight: 700;
+  }
+
+  .standfirst {
+    margin: 12px 0 0;
+    max-width: 62ch;
+    font-size: 1.12rem;
+    color: var(--soft);
+  }
+
+  .meta {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--mute);
+  }
+
+  section { padding-top: 42px; }
+
+  h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 22px 0 4px;
+  }
+
+  .note { margin: 0 0 20px; color: var(--soft); max-width: 68ch; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  .table-scroll { overflow-x: auto; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+
+  caption {
+    text-align: left;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-bottom: 8px;
+  }
+
+  th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+  thead th {
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mute);
+    border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+  }
+
+  td.num, .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .tag {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.66rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--tint);
+    color: var(--board);
+  }
+
+  .tag.gap { background: #f9e9e6; color: var(--pen); }
+  .tag.even { background: #f2efe7; color: var(--soft); }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  .card { border: 1px solid var(--line); padding: 16px 18px; }
+
+  .card h3 { margin-top: 0; }
+
+  .lede { font-size: 1.05rem; color: var(--soft); }
+
+  ol.plan { margin: 0; padding-left: 0; list-style: none; counter-reset: step; }
+
+  ol.plan > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+
+  ol.plan > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--board);
+    color: #fff;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+  }
+
+  ol.plan h4 { font-size: 0.98rem; margin: 0 0 3px; font-weight: 600; }
+
+  .callout { background: var(--sunk); border-left: 3px solid var(--board); padding: 16px 20px; }
+
+  footer {
+    margin-top: 52px;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--mute);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+
+  @page { size: A4; margin: 14mm 13mm; }
+
+  @media print {
+    body { font-size: 9.6pt; }
+    .wrap { max-width: none; padding: 0; }
+    h1 { font-size: 22pt; }
+    h2 { font-size: 13.5pt; break-after: avoid; }
+    h3 { break-after: avoid; }
+    section { padding-top: 8mm; }
+    table, .card, .callout, ol.plan > li { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Competitive analysis · Pakistani education technology</p>
+    <h1>Where PakTutor stands</h1>
+    <p class="standfirst">
+      Eleven platforms Pakistani students already use, what each of them actually does, and an
+      honest reading of where this project is ahead, where it is behind, and what it would take
+      to put it in a student's hands.
+    </p>
+    <div class="meta">
+      <span>Compiled September 2026</span>
+      <span>Sources: platform sites, Play Store, press</span>
+      <span>Subject: FBISE class 9-10</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The market splits into three kinds of product</h2>
+    <p class="note">
+      They compete for the same student but solve different problems. Only the third group is
+      chasing the same thing this project is.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Group one · video and course platforms, funded and at scale</caption>
+        <thead>
+          <tr><th>Platform</th><th>Reach</th><th>What it sells</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Nearpeer</b></td>
+            <td class="num">423k+ students<br>3M enrolments</td>
+            <td>539+ courses, video lectures, live sessions, notes, past papers, quizzes. AI chatbot and score predictor bolted on. Offline downloads, iOS and Android.</td>
+            <td class="num">Rs 2,000-15,000<br>per course</td>
+          </tr>
+          <tr>
+            <td><b>Maqsad</b></td>
+            <td class="num">4M downloads<br>16M doubts solved</td>
+            <td>Daily live classes, 15,000+ MCQs per exam, weekly mocks, photo doubt-solving, 1:1 tutoring. Punjab, Sindh and Federal boards.</td>
+            <td class="num">Paid batches<br>$2.8M raised</td>
+          </tr>
+          <tr>
+            <td><b>Sabaq.pk</b></td>
+            <td class="num">~5M users a year</td>
+            <td>17,000+ video lessons, KG to class 14, every board, taught in Urdu. Works fully offline through Sabaq Lite.</td>
+            <td class="num">Free<br>non-profit</td>
+          </tr>
+          <tr>
+            <td><b>Taleemabad</b></td>
+            <td class="num">1M+ downloads</td>
+            <td>National curriculum for primary years, animated lessons, teacher training, school programmes. Endorsed by the federal ministry.</td>
+            <td class="num">Free and B2B<br>$2.3M seed</td>
+          </tr>
+          <tr>
+            <td><b>EdKasa</b></td>
+            <td class="num">Matric and inter</td>
+            <td>Recorded lectures by subject, grown out of a YouTube channel.</td>
+            <td class="num">$320k raised</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll" style="margin-top: 26px">
+      <table>
+        <caption>Group two · global AI homework helpers</caption>
+        <thead>
+          <tr><th>Product</th><th>Approach</th><th>Where it is weak for this student</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Khanmigo</b></td>
+            <td>Socratic questioning over Khan Academy's own curriculum.</td>
+            <td>Not the Pakistani syllabus. Reporting in 2026 says engagement was so weak it had to auto-activate rather than wait to be opened.</td>
+          </tr>
+          <tr>
+            <td><b>Photomath, Gauth, Socratic</b></td>
+            <td>Photograph a question, get steps. Strong on mathematics.</td>
+            <td>Answers a question, does not teach a syllabus. No unit structure, no Urdu, no board exercises.</td>
+          </tr>
+          <tr>
+            <td><b>Chegg</b></td>
+            <td>Solutions matched to specific textbooks, the closest analogue to this project's idea.</td>
+            <td>Western textbooks only, subscription priced for the United States.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll" style="margin-top: 26px">
+      <table>
+        <caption>Group three · the direct competitors, all new</caption>
+        <thead>
+          <tr><th>Product</th><th>What it claims</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>AiSabaq</b></td>
+            <td>The closest thing to this project. Runs inside WhatsApp with no app to install, claims syllabus-aligned answers for PTBB, FBISE and Sindh, classes 5 to 10, 50+ textbooks, voice notes in Urdu or English, audio lectures after each explanation, and exam papers generated for teachers.</td>
+            <td class="num">Free in beta</td>
+          </tr>
+          <tr>
+            <td><b>StudyAI</b></td>
+            <td>Photograph a textbook question, get step-by-step answers in Urdu or English, built on Gemini. Eight boards, matric through A level.</td>
+            <td class="num">Free: 5 a day<br>Rs 299/month</td>
+          </tr>
+          <tr>
+            <td><b>TSL, Quizzera, PakEdX, Imtihan</b></td>
+            <td>Homework help, quiz generation, board-exam plans. Thin sites, early stage, no published quality claims.</td>
+            <td class="num">Free or low</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this project does that none of them do</h2>
+    <p class="note">
+      Every claim below is measured in this repository, not asserted. That is itself the point of
+      difference: none of these platforms publishes an accuracy number.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>The page, not just the answer</h3>
+        <p>
+          Answers name the pages they came from and show those scanned pages beside the text.
+          A student can open the paper book and read the same lines. AiSabaq says
+          "syllabus-aligned" and shows no citation. StudyAI reads a photo the student supplies.
+          Neither can show the page it used.
+        </p>
+      </div>
+      <div class="card">
+        <h3>The exact edition, and the exact class</h3>
+        <p>
+          The index holds eight National Book Foundation books, tagged by class, because class 9
+          and class 10 both number their units from 1. In testing, answers came from the wrong
+          book <span class="tag">0% of the time</span>, and unit requests hit the right unit
+          <span class="tag">100%</span> of the time.
+        </p>
+      </div>
+      <div class="card">
+        <h3>The exercises, as a first-class thing</h3>
+        <p>
+          MCQs, short questions and numericals are separate content types, pulled from the exact
+          pages the book prints them on, and numericals are solved step by step. The competitors
+          answer whatever question you type; they do not know your unit has seven numericals on
+          page 34.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Measured for hallucination</h3>
+        <p>
+          An audit sends a matrix of prompts through the live system and judges each answer
+          against the passages it was given, including traps designed to tempt invention. It has
+          already caught and fixed five real defects, among them a fabricated instrument reading
+          for a figure the tutor cannot see.
+        </p>
+      </div>
+    </div>
+
+    <h3>Cost structure, which decides who survives</h3>
+    <p>
+      Speech recognition runs on a free tier, speech output uses the phone's own voice, embeddings
+      run locally, and the textbook pages are rendered once and cached. The marginal cost of a
+      student is close to zero apart from language-model tokens. StudyAI charges Rs 299 a month
+      for what is largely a Gemini bill; the same price here would be mostly margin.
+    </p>
+  </section>
+
+  <section>
+    <h2>Where the competition is ahead</h2>
+    <p class="note">Read this as the actual gap list, in the order a student would notice it.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Them</th><th>This project</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Being reachable</b></td>
+            <td>Play Store apps with millions of downloads; AiSabaq runs inside WhatsApp, which every family already has.</td>
+            <td>Runs on one laptop on the home wifi.</td>
+            <td><span class="tag gap">biggest gap</span></td>
+          </tr>
+          <tr>
+            <td><b>Photograph a question</b></td>
+            <td>Every direct competitor has it. It is how a student with a book open actually asks.</td>
+            <td>Text and voice only, though the vision model needed for it is already wired in for pages.</td>
+            <td><span class="tag gap">high</span></td>
+          </tr>
+          <tr>
+            <td><b>Subject coverage</b></td>
+            <td>Sabaq covers KG to 14 in every board; Nearpeer runs to CSS and CA.</td>
+            <td>Four subjects, two classes, one board, eight books.</td>
+            <td><span class="tag gap">high</span></td>
+          </tr>
+          <tr>
+            <td><b>Past papers</b></td>
+            <td>Nearpeer and Maqsad sell solved past papers, which is what students revise from in the last month.</td>
+            <td>None yet, though the board publishes model papers openly.</td>
+            <td><span class="tag gap">high</span></td>
+          </tr>
+          <tr>
+            <td><b>Video</b></td>
+            <td>17,000 Sabaq lessons, free, in Urdu.</td>
+            <td>Text, drawings and the page image.</td>
+            <td><span class="tag even">do not compete</span></td>
+          </tr>
+          <tr>
+            <td><b>Human teachers</b></td>
+            <td>WhatsApp teacher access, live classes, 1:1 tutoring.</td>
+            <td>None.</td>
+            <td><span class="tag even">later</span></td>
+          </tr>
+          <tr>
+            <td><b>Accounts and progress</b></td>
+            <td>Logins, streaks, parent and teacher dashboards.</td>
+            <td>A session id in the browser; progress survives restarts but not a new device.</td>
+            <td><span class="tag gap">medium</span></td>
+          </tr>
+          <tr>
+            <td><b>Entry tests</b></td>
+            <td>MDCAT and ECAT, where the money is: Rs 70,000 batches.</td>
+            <td>Out of scope for now.</td>
+            <td><span class="tag even">later</span></td>
+          </tr>
+          <tr>
+            <td><b>Reliability</b></td>
+            <td>Funded infrastructure.</td>
+            <td>A free tier with a daily token ceiling that a heavy day exhausts.</td>
+            <td><span class="tag gap">medium</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is left to build</h2>
+    <p class="note">
+      Ordered by what changes the most for a real student per week of work, not by what is most
+      interesting to build.
+    </p>
+
+    <ol class="plan">
+      <li>
+        <h4>Put it somewhere she can reach</h4>
+        <p>
+          A small server with HTTPS and a domain, the frontend on free hosting, the textbook index
+          and page images shipped alongside. Until this exists, nothing else matters, because the
+          app only runs while your laptop is on.
+        </p>
+      </li>
+      <li>
+        <h4>Photograph a question</h4>
+        <p>
+          Camera into the same vision model already used to re-read exercise pages, then answer
+          against the indexed book as usual. This closes the one input gap every competitor has
+          and this project does not.
+        </p>
+      </li>
+      <li>
+        <h4>Finish the exercise pages and fix the maths titles</h4>
+        <p>
+          About a hundred pages still need the vision re-read, which is what closes the remaining
+          short-question and numericals gaps in chemistry, biology and mathematics. Maths class 10
+          still shows one readable unit title out of nine.
+        </p>
+      </li>
+      <li>
+        <h4>Cache what is deterministic</h4>
+        <p>
+          "Unit 4 MCQs" produces the same answer for every student. Caching those answers cuts the
+          token bill, removes most of the daily-limit problem, and makes the common requests
+          instant.
+        </p>
+      </li>
+      <li>
+        <h4>Past papers</h4>
+        <p>
+          The board publishes model papers and assessment frameworks openly, and this project has
+          already downloaded several. Indexing them gives a revision mode nothing else here can
+          match: past questions answered from the student's own book, with the pages shown.
+        </p>
+      </li>
+      <li>
+        <h4>Accounts, lightly</h4>
+        <p>
+          A phone number and a code, so progress follows the student to another device and a
+          parent can see what was studied. Not a full identity system.
+        </p>
+      </li>
+      <li>
+        <h4>More books</h4>
+        <p>
+          Computer Science, Pakistan Studies, Islamiyat, English and Urdu for class 9 and 10, then
+          class 11 and 12. The pipeline takes a new book in about twenty minutes of processing.
+        </p>
+      </li>
+      <li>
+        <h4>Practise by learning outcome</h4>
+        <p>
+          The board examines Student Learning Outcomes, not chapters, and the codes are printed in
+          the books. Tagging chunks with them would let a student revise exactly what the paper
+          will test, which no competitor offers.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The honest position</h2>
+    <div class="callout">
+      <p>
+        On answer quality for one board's class 9 and 10 science, this project is ahead of what is
+        publicly on offer: it is the only one that restricts answers to the student's exact book,
+        shows the page it used, treats the book's own exercises as first-class material, and
+        publishes a measured hallucination rate.
+      </p>
+      <p>
+        On everything else that makes a product, it is behind by a distance: it has no
+        distribution, no app, no photograph input, no past papers, four subjects, and it stops
+        working when the laptop closes.
+      </p>
+      <p>
+        The strategic reading is that the quality gap is the hard part and it is already built,
+        while the distribution gap is ordinary work. AiSabaq is the one to watch, because it chose
+        the cheapest possible distribution, WhatsApp, and is giving away the same promise without,
+        as far as its own site shows, being able to prove it.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span>PakTutor competitive analysis</span>
+    <span>Figures quoted from each platform's own site or press coverage</span>
+    <span>September 2026</span>
+  </footer>
+</div>

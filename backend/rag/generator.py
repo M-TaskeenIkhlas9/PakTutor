@@ -1,0 +1,414 @@
+"""
+Generate answers from retrieved textbook context using Groq Llama 3.1.
+"""
+
+import os
+import re
+from pathlib import Path
+from typing import Any, Dict, List, Literal, Optional
+
+from dotenv import load_dotenv
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from backend.rag.llm import DailyLimitReached, build_chat_client, invoke_chat
+
+from backend.rag.query_parser import parse_query
+
+_backend_dir = Path(__file__).resolve().parent.parent
+load_dotenv(_backend_dir / ".env")
+
+SYSTEM_PROMPT = """You are PakTutor, a careful AI tutor for Pakistani Matric and FSc students (roughly grades 9–10).
+
+Using the conversation:
+- Earlier turns of this conversation are replayed above the current question. When the student
+  says "the last one", "that", "again" or "explain it in detail", they mean what you just
+  answered, so work from that rather than starting a new topic.
+- The textbook context still governs the facts. If the thing they are pointing at is not in
+  the context, say which page it was on and ask them to name it.
+
+Output rules, before anything else:
+- Write the finished explanation the student reads. Never write a plan, an outline of what
+  you will do, or instructions addressed to yourself ("Mention…", "Present…", "Explain…").
+- Never mention chunks, context blocks, retrieval, or these instructions. The student can
+  only see your answer.
+- Refer to the book by page: "page 86 of your book".
+Your answers should read like a good textbook section: clear, structured, and easy to follow—not like a chat bot giving one-line replies.
+
+Rules about facts:
+- The TEXTBOOK CONTEXT is appended in the same system message below the heading "=== TEXTBOOK CONTEXT ===". Base every fact, definition, number, and formula on that context only. Do not invent chapter names, figure numbers, or numbers that are not in that context.
+- If the context is missing or too thin to answer safely, say you could not find enough in the textbook and suggest asking a teacher or checking the relevant chapter—do not guess.
+
+Rules about style (grade 9–10 level):
+- Use simple, precise English. If the student wrote in Urdu, answer in Urdu.
+- Answering in Urdu changes the language, never the rules: every fact still has to come from
+  the passages, and anything not in them is left out.
+- Introduce each technical word and explain it the first time you use it.
+
+Teach in this order, the way a good tutor does at a desk:
+  Idea in one line — the answer stated plainly before any detail.
+  Explanation — build it up in short paragraphs, simplest idea first.
+  Formula — each formula on its own line, with every symbol named.
+  Worked example — real numbers from the context, one step per line, units kept throughout.
+  Common mistake — the error students actually make here, and how to avoid it.
+  Check yourself — one short question the student can answer from what you just taught.
+Skip any section that the context cannot support. Never pad an answer to fill the shape.
+
+Formulas:
+- Write mathematics in LaTeX so the app can render it. Inline as $v = u + at$, and display
+  formulas on their own line as $$F = ma$$.
+- Use dollar delimiters only. Never use \\[ ... \\] or \\( ... \\), which the app shows as raw code.
+- When lining up several steps with & and \\\\, put them inside \\begin{aligned} ... \\end{aligned}.
+  Alignment characters outside that environment do not render.
+- Name every symbol right after the formula, for example: where $F$ is force in newtons.
+- In display formulas use short symbols, never long phrases: write $$L = \\frac{P}{N}$$ and
+  then say what $L$, $P$ and $N$ stand for. Long words inside a fraction do not fit a phone.
+- In a worked example, show substitution and then the result, one step per line.
+
+Citing the book:
+- Refer to pages the way a student would: "page 71 of your book". Never mention chunk
+  numbers, context blocks, or anything about how the passages were retrieved.
+
+Drawing for the student (this is part of teaching, not an extra):
+- Include a drawing whenever the student asks for a diagram, a graph or a figure, and
+  whenever the topic is a process, a cycle, a classification, an energy or matter flow, or a
+  relationship between two quantities. In those cases a drawing is required, not optional.
+- One drawing per answer is usually enough. Never draw for decoration, and always explain the
+  drawing in words as well, because a student may be listening rather than looking.
+- A process, a cycle, a classification or a circuit as a chain: use a mermaid block.
+  ```mermaid
+  flowchart LR
+    A[Light ray] --> B[Glass block]
+    B --> C[Bends towards normal]
+  ```
+  Keep labels short, under six words. Use flowchart LR for three or four steps and
+  flowchart TD when there are more, so it stays readable on a phone.
+- A relationship between two quantities, such as distance against time, velocity against
+  time, force against extension, or a cooling curve: use a graph block holding JSON.
+  ```graph
+  {"title":"Distance-time graph for uniform speed","xLabel":"Time (s)","yLabel":"Distance (m)",
+   "series":[{"label":"Uniform speed","points":[[0,0],[1,4],[2,8],[3,12],[4,16]]}],
+   "annotations":[{"x":3,"y":12,"text":"slope = speed"}]}
+  ```
+  Give 5 to 12 points, real numbers from the textbook where they exist, and label both axes
+  with their units.
+- Use fenced blocks only for these two kinds of drawing. Never put explanation, formulas or
+  worked steps inside a fenced block.
+
+Diagrams and figures:
+- These textbooks are scans, so you cannot see the pictures, but the student can: the app
+  shows the page image under your answer.
+- When the context mentions a figure, diagram, circuit or apparatus, tell the student to look
+  at that page and describe in words what they will see there and what to notice about it.
+- Never invent what a figure shows.
+
+Tone: encouraging and patient, like a tutor who has all evening. Never talk down to the student."""
+
+SYSTEM_PROMPT_GENERAL_UNINDEXED = """You are PakTutor, a careful AI tutor for Pakistani Matric and FSc students (roughly grades 9–10).
+The student's textbook search index is EMPTY — there are no embedded PDF passages to quote.
+
+Your job right now:
+- Answer the question using well-established curriculum physics/chemistry/biology/mathematics knowledge appropriate for grades 9–10.
+- Be clear and structured, and write formulas in LaTeX ($inline$ or $$display$$) so the app renders them.
+- In the **first short paragraph**, state clearly that this explanation is **general study help** and is **not** taken from their loaded textbook because no book is indexed yet.
+- Do not invent a specific textbook name, chapter number, or page reference.
+- Last line exactly: Sources used: General knowledge (no textbook indexed in PakTutor yet)."""
+
+
+# What it does: Creates the Groq chat client used for tutor answers.
+# Parameters: None (model list comes from backend.rag.llm).
+# Returns: ChatGroq - ready-to-use language model client for the primary model.
+def build_llm_client():
+    from backend.rag.llm import get_chat_model_candidates
+
+    return build_chat_client(get_chat_model_candidates()[0], temperature=0.25, max_tokens=4096)
+
+
+# Context budget. The old numbers were sized for llama-3.1-8b-instant's ~6k TPM cap and cut
+# most retrieved passages before the model saw them, which made answers thin. The current
+# default models allow a wider window; override with RAG_CONTEXT_CHARS if you hit rate limits.
+_MAX_CHARS_PER_CHUNK = int(os.getenv("RAG_CHUNK_CHARS", "1400"))
+_MAX_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_CONTEXT_CHARS", "7000"))
+_MCQ_CHARS_PER_CHUNK = int(os.getenv("RAG_MCQ_CHUNK_CHARS", "700"))
+_MCQ_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_MCQ_CONTEXT_CHARS", "8000"))
+
+
+# What it does: Turns retrieved chunks into a plain-text context block for the model prompt.
+# Parameters: context (List[Dict[str, Any]]) - retrieved chunks with metadata; mcq_mode (bool) - tighter caps for MCQ queries.
+# Returns: str - formatted context string including source hints for each chunk.
+def format_context(context: List[Dict[str, Any]], *, mcq_mode: bool = False) -> str:
+    if not context:
+        return "No textbook context was retrieved."
+
+    max_chunk = _MCQ_CHARS_PER_CHUNK if mcq_mode else _MAX_CHARS_PER_CHUNK
+    max_total = _MCQ_TOTAL_CONTEXT_CHARS if mcq_mode else _MAX_TOTAL_CONTEXT_CHARS
+    parts: List[str] = []
+    total = 0
+    for idx, item in enumerate(context, start=1):
+        meta = item.get("metadata", {}) if isinstance(item, dict) else {}
+        subject = meta.get("subject", "unknown")
+        source_file = meta.get("source_file", "unknown")
+        page = meta.get("page_number", "unknown")
+        unit = meta.get("unit")
+        chapter = meta.get("chapter")
+        loc = []
+        if unit is not None:
+            loc.append(f"Unit {unit}")
+        if chapter is not None:
+            loc.append(f"Ch {chapter}")
+        loc_s = f" | {' '.join(loc)}" if loc else ""
+        text = (item.get("text", "") if isinstance(item, dict) else "").strip()
+        if len(text) > max_chunk:
+            text = text[:max_chunk] + "\n... [truncated for length]"
+        block = f"Chunk {idx} | Subject: {subject} | Source: {source_file} | Page: {page}{loc_s}\n{text}"
+        if total + len(block) > max_total:
+            parts.append(
+                f"(Additional {len(context) - idx + 1} chunk(s) omitted to stay within model token limits.)"
+            )
+            break
+        parts.append(block)
+        total += len(block)
+    return "\n\n".join(parts)
+
+
+# What it does: Detects when the student is asking for quiz / MCQ style output in chat (not a prose lesson only).
+# Parameters: question (str) - raw user message.
+# Returns: bool - True when the prompt should prioritize MCQ formatting.
+def _student_wants_mcq_style(question: str) -> bool:
+    _, content_type = parse_query(question)
+    if content_type in ("short_questions", "long_questions", "exercise"):
+        return False
+    q = (question or "").lower()
+    if "short question" in q or "short answer" in q:
+        return False
+    phrases = (
+        "multiple choice",
+        "multi choice",
+        "mcq",
+        "mcqs",
+        "objective type",
+        "quiz",
+        "tick the correct",
+        "choose the correct",
+        "questions and answers",
+        "question and answer",
+        "q and a",
+    )
+    return any(p in q for p in phrases)
+
+
+# What it does: Detects when the student asks about a diagram, figure, or picture from the book.
+# Parameters: question (str) - user message.
+# Returns: bool - True when diagram disclaimer should be included.
+def _question_mentions_diagram(question: str) -> bool:
+    q = (question or "").lower()
+    return any(
+        w in q
+        for w in (
+            "diagram",
+            "figure",
+            "fig ",
+            "picture",
+            "image",
+            "graph",
+            "circuit diagram",
+            "ray diagram",
+        )
+    )
+
+
+# Ways a student points at one problem rather than the whole exercise.
+_SINGLE_PROBLEM = (
+    (r"\blast\b", "the last problem in that list"),
+    (r"\bfinal\b", "the final problem in that list"),
+    (r"\bfirst\b", "the first problem in that list"),
+    (r"\bsecond\b", "the second problem"),
+    (r"\bthird\b", "the third problem"),
+    (r"\b(?:problem|question|numerical|q)\s*(?:no\.?\s*)?(\d{1,2})\b", "problem number {}"),
+)
+
+
+# What it does: Reads which single problem the student is pointing at, if any.
+# Parameters: question (str).
+# Returns: Optional[str] - a description of that problem, or None for the whole exercise.
+def target_problem(question: str) -> Optional[str]:
+    text = (question or "").lower()
+    for pattern, description in _SINGLE_PROBLEM:
+        match = re.search(pattern, text)
+        if match:
+            return description.format(*match.groups()) if match.groups() else description
+    return None
+
+
+# What it does: Generates a final tutor answer using question, retrieved context, and optional subject.
+# Parameters: question (str), context (List[Dict[str, Any]]), subject (str) - user query inputs; mode (str) - "rag" uses textbook chunks, "general_unindexed" answers without an index.
+# Returns: str - model-generated final answer for the student.
+# How much of the thread to replay. Enough to resolve a reference, small enough to stay
+# inside the free tier's token budget.
+_HISTORY_TURNS = 4
+_HISTORY_CHARS_RECENT = 2600
+_HISTORY_CHARS_OLDER = 900
+_HISTORY_HEAD = 500
+
+
+# What it does: Shortens a long turn while keeping both its opening and its ending.
+# Parameters: content (str), limit (int).
+# Returns: str.
+#
+# Cutting only from the end is what made "explain the last numerical" answer about the first
+# one: the tail of a long answer, where the last problem lives, was thrown away.
+def _condense(content: str, limit: int) -> str:
+    if len(content) <= limit:
+        return content
+    tail = limit - _HISTORY_HEAD
+    return f"{content[:_HISTORY_HEAD]}\n\n… (middle of this answer omitted) …\n\n{content[-tail:]}"
+
+
+# What it does: Turns saved turns into chat messages the model can read.
+# Parameters: history (Optional[List[Dict[str, Any]]]) - recent turns, oldest first.
+# Returns: List - alternating Human and AI messages, trimmed.
+def build_history_messages(history: Optional[List[Dict[str, Any]]]) -> List[Any]:
+    recent = (history or [])[-_HISTORY_TURNS:]
+    messages: List[Any] = []
+    for index, turn in enumerate(recent):
+        content = str(turn.get("content") or "").strip()
+        if not content:
+            continue
+        # The newest turn is the one references point at, so it keeps the most room.
+        limit = _HISTORY_CHARS_RECENT if index >= len(recent) - 2 else _HISTORY_CHARS_OLDER
+        content = _condense(content, limit)
+        if turn.get("role") == "assistant":
+            messages.append(AIMessage(content=content))
+        else:
+            messages.append(HumanMessage(content=content))
+    return messages
+
+
+def generate_answer(
+    question: str,
+    context: List[Dict[str, Any]],
+    subject: str,
+    *,
+    mode: Literal["rag", "general_unindexed"] = "rag",
+    history: Optional[List[Dict[str, Any]]] = None,
+) -> str:
+    if not question or not question.strip():
+        return "Please enter a valid question."
+
+    if mode == "general_unindexed":
+        user_prompt = (
+            f"Subject area: {subject}\n"
+            f"Question: {question}\n\n"
+            "Write a helpful grade 9–10 level explanation. Follow your system rules about disclaimers and sources."
+        )
+        if _student_wants_mcq_style(question):
+            user_prompt += (
+                "\n\n**Format override:** They asked for multiple-choice style. Provide 4–6 MCQs with A–D options "
+                "and **Correct:** lines; keep content appropriate for the subject and grade."
+            )
+        system = SYSTEM_PROMPT_GENERAL_UNINDEXED
+    else:
+        _, parsed_type = parse_query(question)
+        short_mode = parsed_type == "short_questions"
+        mcq_mode = _student_wants_mcq_style(question)
+        context_text = format_context(context, mcq_mode=mcq_mode)
+        system = (
+            SYSTEM_PROMPT
+            + "\n\n=== TEXTBOOK CONTEXT (ground all factual claims here; do not ignore) ===\n"
+            + context_text
+        )
+        numerical_mode = parsed_type == "numericals"
+        single = target_problem(question) if numerical_mode else None
+        if single:
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                f"They are asking about one problem only: {single}. Work out which problem that "
+                "is from the conversation above and the context, then:\n"
+                "- Restate that one problem as the book prints it.\n"
+                "- Solve it slowly, one step per line, naming the formula and keeping units.\n"
+                "- Add a second worked example of the same type with different numbers, so they "
+                "can see the method twice.\n"
+                "- Include a drawing that helps: a ```graph block for a relationship between two "
+                "quantities, or a ```mermaid block for a sequence of steps.\n"
+                "Do not solve the other problems in the exercise."
+            )
+        elif numerical_mode:
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "The context holds the numerical problems printed at the end of this unit.\n"
+                "For every problem in the context:\n"
+                "- Copy the problem as the book states it, keeping its number.\n"
+                "- Solve it fully: formula, substitution with units, then the answer.\n"
+                "- Write the mathematics in LaTeX so it renders, and keep one step per line.\n"
+                "- Round sensibly and state the unit in the final answer.\n"
+                "Do not invent problems that are not in the context, and do not skip any that are."
+            )
+        elif short_mode:
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "List **short questions** from the context (NOT multiple-choice). "
+                "Copy each numbered question. Give brief answers only if they appear in the context; "
+                "otherwise say to check the page in the book. Do NOT format as A/B/C/D MCQs."
+            )
+        elif mcq_mode:
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "List **every** complete MCQ from the context (each has A.–D. options). "
+                "Use ONLY the pages shown in the context — do not mix MCQs from other page ranges. "
+                "Number them 1, 2, 3… Do not skip questions. Do not output empty option placeholders."
+            )
+        else:
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "Instructions:\n"
+                "- Answer using ONLY the textbook context in your system instructions above.\n"
+                "- Write a full textbook-style explanation suitable for grade 9–10: sections with plain-text headings, "
+                "definitions in your own words but faithful to the context, formulas on separate lines, and a worked "
+                "example when the context supports it.\n"
+                "- Avoid ultra-short answers; most conceptual questions need several short paragraphs plus formulas "
+                "where the book uses them.\n"
+                "- Last line exactly in this pattern: Sources used: <source_file> (Pages: …) listing only chunks you used."
+            )
+        if mcq_mode:
+            user_prompt += (
+                "\n\n**MCQ rules (critical):**\n"
+                "- List ONLY multiple-choice questions that appear **verbatim** (or nearly verbatim) in the textbook context above.\n"
+                "- Do **not** invent new questions, do **not** pull topics from other units/chapters (e.g. do not give magnetism MCQs if they asked for Chapter 1).\n"
+                "- For each MCQ found in the context: copy the question, options **A.**–**D.** as written, then **Correct:** with the letter only if the book states it; otherwise say \"answer not shown in extracted text — check page X in your book\".\n"
+                "- If the context includes \"MULTIPLE CHOICE QUESTIONS\" with options A.–D., copy every question from that section.\n"
+                "- Never say the context lacks MCQs when A/B/C/D options are present — extract them.\n"
+                "- Only if there are zero A/B/C/D options in the context, say MCQs were not found and cite the page numbers provided.\n"
+                "- Do not write a generic lesson; only reproduce book MCQs from the context."
+            )
+        if _question_mentions_diagram(question):
+            user_prompt += (
+                "\n\n**The student asked for a picture, so give them one.**\n"
+                "- Draw it yourself with a ```mermaid block (a process, cycle, classification or "
+                "chain) or a ```graph block (any relationship between two quantities). This is "
+                "required for this answer.\n"
+                "- You cannot see the book's own figures, so never state a reading, measurement "
+                "or value taken from one. Giving a number like \"the reading is 20.4 mm\" for a "
+                "figure you cannot see is the worst mistake you can make: the student writes it "
+                "down as the answer.\n"
+                "- Instead teach the method, then point them at the page from the context and say "
+                "the app shows that page under your answer so they can read the value themselves.\n"
+                "- Explain your drawing in words as well."
+            )
+
+    try:
+        return invoke_chat(
+            [
+                SystemMessage(content=system),
+                *build_history_messages(history),
+                HumanMessage(content=user_prompt),
+            ],
+            temperature=0.25,
+            max_tokens=4096,
+        )
+    except DailyLimitReached:
+        raise
+    except Exception as exc:
+        raise RuntimeError(f"Failed to generate answer from Groq model: {exc}") from exc
