@@ -1,53 +1,120 @@
 import { NavLink } from "react-router-dom";
+import { NavIcon } from "./NavIcon.jsx";
+import { SubjectIcon } from "./SubjectIcon.jsx";
 import { ThemeToggle } from "./ThemeToggle.jsx";
 import { Wordmark } from "./Wordmark.jsx";
+import { useSession } from "../hooks/sessionContext.jsx";
 
 /**
  * What it does: The green rail down the left of every working screen. It holds the mark,
- *   the four places a student goes, and the theme control, and stays the same colour in
- *   both themes so the app has one fixed edge to orient by.
+ *   the five places a student goes, and the book she is in. It keeps its own dark green
+ *   in both themes so the app has one fixed edge to orient by.
  * Parameters: onNavigate (function) - called after a link is followed, to close the
  *   drawer on a phone.
  * Returns: JSX navigation rail.
  */
 const LINKS = [
-  { to: "/", end: true, label: "Home", icon: "M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" },
-  { to: "/chat", label: "Study", icon: "M4 5.5c2.5-.6 5-.3 7 1v12c-2-1.3-4.5-1.6-7-1zM20 5.5c-2.5-.6-5-.3-7 1v12c2-1.3 4.5-1.6 7-1z" },
-  { to: "/quiz", label: "Practice", icon: "M9 11.5l2 2 4.5-4.5M5 4h14v16H5z" },
-  { to: "/papers", label: "Papers", icon: "M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h4" },
-  { to: "/progress", label: "Progress", icon: "M4 19h16M7 16V9M12 16V5M17 16v-4" },
+  { to: "/", end: true, label: "Home", icon: "home", note: "Pick your book" },
+  { to: "/chat", label: "Study", icon: "study", note: "Ask your textbook" },
+  { to: "/quiz", label: "Practice", icon: "practice", note: "Five quick questions" },
+  { to: "/papers", label: "Papers", icon: "papers", note: "Sit a board paper" },
+  { to: "/progress", label: "Progress", icon: "progress", note: "See how you are doing" },
 ];
 
+const SUBJECT_LABELS = {
+  physics: "Physics",
+  chemistry: "Chemistry",
+  biology: "Biology",
+  mathematics: "Mathematics",
+};
+
 export function NavRail({ onNavigate }) {
-  const link = ({ isActive }) =>
-    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition ${
-      isActive ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10 hover:text-white"
-    }`;
+  const { subject, grade } = useSession();
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-rail px-3 py-4">
-      <NavLink to="/" onClick={onNavigate} className="mb-6 flex items-center gap-2.5 px-1">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/15">
-          <Wordmark size={26} />
+    <div className="flex h-full min-h-0 flex-col bg-rail">
+      {onNavigate && (
+        <button
+          type="button"
+          onClick={onNavigate}
+          aria-label="Close the menu"
+          className="absolute right-3 top-4 rounded-lg p-2 text-white/60 transition hover:bg-white/10 hover:text-white lg:hidden"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      )}
+      <NavLink
+        to="/"
+        onClick={onNavigate}
+        className="flex items-center gap-3 px-4 pb-5 pt-5 transition hover:opacity-90"
+      >
+        <Wordmark size={38} onDark />
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block font-sans text-[17px] font-bold tracking-tight text-white">PakTutor</span>
+          <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/55">
+            Federal Board
+          </span>
         </span>
-        <span className="font-sans text-[17px] font-bold tracking-tight text-white">PakTutor</span>
       </NavLink>
 
-      <nav className="flex flex-col gap-1" aria-label="Main">
+      {/* On a short phone screen the list must be able to scroll, or the book chip and
+          the theme control at the foot are cut off. */}
+      <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2.5" aria-label="Main">
         {LINKS.map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.end} onClick={onNavigate} className={link}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d={item.icon} />
-            </svg>
-            {item.label}
+          <NavLink key={item.to} to={item.to} end={item.end} onClick={onNavigate}>
+            {({ isActive }) => (
+              <span
+                className={`relative flex items-center gap-3 rounded-xl py-2.5 pl-3.5 pr-3 transition ${
+                  isActive ? "bg-white/[0.14] text-white" : "text-white/65 hover:bg-white/[0.07] hover:text-white"
+                }`}
+              >
+                {/* A tab against the rail's own edge, so it reads as "you are here"
+                    rather than a stray mark floating beside the pill. */}
+                <span
+                  className={`absolute -left-2.5 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-white transition-opacity ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <NavIcon name={item.icon} active={isActive} />
+                <span className="min-w-0">
+                  <span className="block font-sans text-[14.5px] font-semibold leading-tight">
+                    {item.label}
+                  </span>
+                  <span
+                    className={`block truncate font-sans text-[11.5px] leading-tight ${
+                      isActive ? "text-white/65" : "text-white/40"
+                    }`}
+                  >
+                    {item.note}
+                  </span>
+                </span>
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>
 
-      <div className="mt-auto border-t border-white/15 pt-3">
-        <div className="flex items-center justify-between gap-2 px-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">Theme</span>
+      <div className="shrink-0 px-2.5 pb-3 pt-2">
+        {/* Which book she is in, so the rail answers it without her opening a menu. */}
+        <div className="mb-2 flex items-center gap-2.5 rounded-xl bg-white/[0.07] px-3 py-2.5">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 text-white">
+            <SubjectIcon subject={subject} size={17} />
+          </span>
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-sans text-[13.5px] font-semibold text-white">
+              {SUBJECT_LABELS[subject] || subject}
+            </span>
+            <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+              Class {grade}
+            </span>
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 rounded-xl px-3 py-1.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">Theme</span>
           <ThemeToggle compact onDark />
         </div>
       </div>

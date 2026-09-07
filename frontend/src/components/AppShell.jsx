@@ -21,7 +21,7 @@ export function AppShell({ title, subtitle, actions, aside, children }) {
 
       {open && (
         <div className="fixed inset-0 z-40 flex lg:hidden" onClick={() => setOpen(false)}>
-          <div className="w-[250px] max-w-[80%] shadow-lift" onClick={(event) => event.stopPropagation()}>
+          <div className="relative w-[260px] max-w-[82%] shadow-lift" onClick={(event) => event.stopPropagation()}>
             <NavRail onNavigate={() => setOpen(false)} />
           </div>
           <div className="flex-1 bg-ink/45" />

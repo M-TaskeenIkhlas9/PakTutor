@@ -1,13 +1,16 @@
 /**
  * What it does: The PakTutor mark — an open book under a crescent, the two things the
  *   product is about: the textbook, and where it comes from.
- * Parameters: size (number) - square size in pixels.
+ * Parameters: size (number) - square size in pixels; onDark (boolean) - sitting on the
+ *   green rail, where the accent colour would be far too loud at night.
  * Returns: JSX logo mark.
  */
-export function Wordmark({ size = 36 }) {
+export function Wordmark({ size = 36, onDark = false }) {
   return (
     <span
-      className="grid shrink-0 place-items-center rounded-xl bg-board text-white"
+      className={`grid shrink-0 place-items-center rounded-xl text-white ${
+        onDark ? "bg-white/[0.14]" : "bg-board"
+      }`}
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
