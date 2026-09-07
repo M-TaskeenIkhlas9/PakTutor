@@ -49,7 +49,7 @@ export function PaperTimer({ minutes, running }) {
       role="timer"
       aria-live="off"
       title={`The board allows about ${Math.round(minutes)} minutes for a paper this size.`}
-      className={`inline-flex items-baseline gap-1.5 font-mono text-[11px] ${tone}`}
+      className={`inline-flex items-baseline gap-1.5 font-mono text-[11px] print:hidden ${tone}`}
     >
       <span className="uppercase tracking-[0.12em] text-ink-mute">
         {left === 0 ? "time up" : running ? "time left" : "time"}

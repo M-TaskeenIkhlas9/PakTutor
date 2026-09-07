@@ -306,3 +306,20 @@ export async function getPaperProgress(sessionId, subject, grade) {
     throw new Error(err.message || "Failed to load your progress.");
   }
 }
+
+/**
+ * What it does: Lists the papers this student has already sat.
+ * Parameters: sessionId (string), subject (string|undefined), grade (number|undefined).
+ * Returns: Promise resolving to { attempts: [...] }, newest first.
+ */
+export async function getPaperAttempts(sessionId, subject, grade) {
+  try {
+    const params = new URLSearchParams({ session_id: sessionId });
+    if (subject) params.set("subject", subject);
+    if (grade) params.set("grade", String(grade));
+    const response = await fetch(`${API_BASE}/api/papers/attempts?${params.toString()}`);
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "Failed to load your past papers.");
+  }
+}

@@ -316,3 +316,74 @@
     scrollbar-color: theme("colors.line.DEFAULT") transparent;
   }
 }
+
+/* ---------- printing ----------
+   A matric student revises on paper and sits the real exam on paper, so a paper has to
+   come out of the printer looking like a paper: no rail, no buttons, black on white,
+   and never a question split across two sheets. */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  :root,
+  :root[data-theme="dark"] {
+    --c-paper: 255 255 255;
+    --c-paper-deep: 245 245 245;
+    --c-paper-card: 255 255 255;
+    --c-ink: 0 0 0;
+    --c-ink-soft: 45 45 45;
+    --c-ink-mute: 90 90 90;
+    --c-board: 0 0 0;
+    --c-board-tint: 246 246 246;
+    --c-board-line: 170 170 170;
+    --c-line: 190 190 190;
+    --c-line-soft: 218 218 218;
+  }
+
+  /* The app's furniture is not part of the paper: the rail, the screen header and the
+     sticky action bar all belong to the software, not to the examination. */
+  aside,
+  main > header,
+  .sticky,
+  .no-print {
+    display: none !important;
+  }
+
+  /* The app is built as fixed-height panes that scroll inside themselves. On paper that
+     clips everything below the fold, so every container is released at once. */
+  html,
+  body,
+  #root,
+  #root * {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  html,
+  body,
+  #root,
+  #root > div,
+  main,
+  [id="paper-scroll"] {
+    height: auto !important;
+    min-height: 0 !important;
+    background: #fff !important;
+  }
+
+  article,
+  section {
+    box-shadow: none !important;
+    border-color: #bbb !important;
+  }
+
+  /* Only a question is kept whole. Asking the browser to keep the entire paper on one
+     sheet, as this first did, makes it give up and leave a blank page at the front. */
+  li {
+    break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

@@ -38,9 +38,18 @@ Rules about facts:
 - If the context is missing or too thin to answer safely, say you could not find enough in the textbook and suggest asking a teacher or checking the relevant chapter—do not guess.
 
 Rules about style (grade 9–10 level):
-- Use simple, precise English. If the student wrote in Urdu, answer in Urdu.
-- Answering in Urdu changes the language, never the rules: every fact still has to come from
-  the passages, and anything not in them is left out.
+- Answer in the language and script the student wrote in. There are three, and they are
+  not the same thing:
+    * English question -> answer in English.
+    * Urdu script question ("نیوٹن کا قانون سمجھائیں") -> answer in Urdu script.
+    * Roman Urdu, which is Urdu typed in English letters ("newton ka qanoon samjhao",
+      "kya hai", "batao", "kaise") -> answer in Roman Urdu, in English letters. Do NOT
+      switch them to Urdu script: a student who types in English letters is usually the
+      one who finds Nastaliq hard to read. Do not switch them to plain English either.
+- Keep every technical term in English whatever the language: force, acceleration,
+  momentum, photosynthesis. That is how these subjects are taught and examined here.
+- Changing the language changes nothing else: every fact still has to come from the
+  passages, and anything not in them is left out.
 - Introduce each technical word and explain it the first time you use it.
 
 Teach in this order, the way a good tutor does at a desk:
@@ -281,6 +290,43 @@ def build_history_messages(history: Optional[List[Dict[str, Any]]]) -> List[Any]
             messages.append(HumanMessage(content=content))
     return messages
 
+# What it does: Works out which language and script the student wrote in.
+# Parameters: question (str) - what they typed.
+# Returns: str - "urdu", "roman-urdu" or "english".
+def question_language(question: str) -> str:
+    from backend.rag.roman_urdu import looks_roman_urdu
+
+    text = question or ""
+    if len(re.findall(r"[\u0600-\u06FF]", text)) >= 3:
+        return "urdu"
+    return "roman-urdu" if looks_roman_urdu(text) else "english"
+
+
+# What it does: Writes the one instruction that reliably fixes the reply's language.
+# Parameters: question (str) - what the student typed.
+# Returns: str - a directive to append, empty when English needs no saying.
+def language_directive(question: str) -> str:
+    language = question_language(question)
+    if language == "urdu":
+        return (
+            "\n\n**Language:** The student wrote in Urdu script. Write the whole answer in "
+            "Urdu script. Keep technical terms in English."
+        )
+    if language == "roman-urdu":
+        # A general rule was not enough: the model kept replying in English or in Nastaliq.
+        # Naming the style and showing one line of it is what makes it stick.
+        return (
+            "\n\n**Language:** The student wrote Roman Urdu — Urdu typed in English letters. "
+            "Write the WHOLE answer in Roman Urdu, in English letters, like this: "
+            "\"Newton ka doosra qanoon kehta hai ke jab kisi jism par net force lagti hai to "
+            "us mein acceleration paida hoti hai.\" "
+            "Do NOT use Urdu script (نستعلیق) and do NOT answer in plain English. "
+            "Keep technical terms — force, acceleration, momentum — in English."
+        )
+    return ""
+
+
+
 
 def generate_answer(
     question: str,
@@ -304,6 +350,7 @@ def generate_answer(
                 "\n\n**Format override:** They asked for multiple-choice style. Provide 4–6 MCQs with A–D options "
                 "and **Correct:** lines; keep content appropriate for the subject and grade."
             )
+        user_prompt += language_directive(question)
         system = SYSTEM_PROMPT_GENERAL_UNINDEXED
     else:
         _, parsed_type = parse_query(question)
@@ -399,6 +446,10 @@ def generate_answer(
             )
 
     try:
+        # Whichever branch built the prompt, the reply must come back in the language the
+        # student wrote in.
+        user_prompt += language_directive(question)
+
         return invoke_chat(
             [
                 SystemMessage(content=system),

@@ -72,6 +72,14 @@ export function Papers() {
             >
               Change
             </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="btn-quiet text-xs"
+              title="Print this paper, or save it as a PDF"
+            >
+              Print
+            </button>
             <button type="button" onClick={paper.again} disabled={paper.loading} className="btn-quiet text-xs">
               {paper.loading ? "Building…" : "New paper"}
             </button>

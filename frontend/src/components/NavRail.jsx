@@ -15,6 +15,7 @@ const LINKS = [
   { to: "/chat", label: "Study", icon: "M4 5.5c2.5-.6 5-.3 7 1v12c-2-1.3-4.5-1.6-7-1zM20 5.5c-2.5-.6-5-.3-7 1v12c2-1.3 4.5-1.6 7-1z" },
   { to: "/quiz", label: "Practice", icon: "M9 11.5l2 2 4.5-4.5M5 4h14v16H5z" },
   { to: "/papers", label: "Papers", icon: "M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h4" },
+  { to: "/progress", label: "Progress", icon: "M4 19h16M7 16V9M12 16V5M17 16v-4" },
 ];
 
 export function NavRail({ onNavigate }) {

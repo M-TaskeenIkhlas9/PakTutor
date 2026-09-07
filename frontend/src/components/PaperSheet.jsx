@@ -171,7 +171,22 @@ function ObjectiveSection({ questions, chosen, marked, onChoose }) {
 
   return (
     <div className="px-5 py-4 sm:px-8">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      {/* On paper the whole section has to be there: one question at a time is right for
+          a screen, useless for something she writes on at a desk. */}
+      <ol className="hidden print:block">
+        {questions.map((question, index) => (
+          <ObjectiveQuestion
+            key={`print-${question.id}`}
+            number={index + 1}
+            question={question}
+            chosen={chosen[question.id]}
+            result={null}
+            onChoose={() => {}}
+          />
+        ))}
+      </ol>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
         <ol className="flex flex-wrap gap-1.5" aria-label="Questions">
           {questions.map((question, index) => {
             const done = Boolean(chosen[question.id]);
@@ -202,7 +217,7 @@ function ObjectiveSection({ questions, chosen, marked, onChoose }) {
         </span>
       </div>
 
-      <ol className="mt-2">
+      <ol className="mt-2 print:hidden">
         <ObjectiveQuestion
           key={current.id}
           number={at + 1}
@@ -213,7 +228,7 @@ function ObjectiveSection({ questions, chosen, marked, onChoose }) {
         />
       </ol>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 print:hidden">
         <button
           type="button"
           onClick={() => setAt((index) => Math.max(0, index - 1))}

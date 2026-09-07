@@ -3,6 +3,7 @@ import { SessionProvider } from "./hooks/sessionContext.jsx";
 import { Home } from "./pages/Home.jsx";
 import { Chat } from "./pages/Chat.jsx";
 import { Papers } from "./pages/Papers.jsx";
+import { Progress } from "./pages/Progress.jsx";
 import { Quiz } from "./pages/Quiz.jsx";
 
 /**
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/chat" element={<Chat />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/papers" element={<Papers />} />
+          <Route path="/progress" element={<Progress />} />
         </Routes>
       </div>
     </SessionProvider>

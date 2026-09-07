@@ -13,6 +13,7 @@ const LINKS = [
   { to: "/chat", label: "Study" },
   { to: "/quiz", label: "Practice" },
   { to: "/papers", label: "Papers" },
+  { to: "/progress", label: "Progress" },
 ];
 
 export function Navbar() {
