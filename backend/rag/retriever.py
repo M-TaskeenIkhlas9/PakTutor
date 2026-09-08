@@ -57,6 +57,11 @@ _MCQ_QUERY_MARKERS = (
 )
 
 
+# The back of a maths book is an answer key: bare numbers under an exercise heading. It
+# matches a request for an exercise better than the exercise itself, and it is useless.
+from backend.ingestion.question_shape import is_answer_key as _is_answer_key
+
+
 # What it does: Fetches the chunks printed on one page of one book.
 # Parameters: subject, grade - which book; page (int) - the printed page number;
 #   top_k (int) - how many chunks to return at most.
@@ -522,6 +527,13 @@ def retrieve_relevant_chunks(
         if content_type is None and is_mcq_question(text):
             content_type = "mcq"
 
+    # A request for an exercise means the questions, never the answer key at the back.
+    def drop_answer_key(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        if content_type != "exercise":
+            return records
+        kept = [r for r in records if not _is_answer_key(r.get("text", ""))]
+        return kept or records
+
     # Listing intent: the student wants a whole block of questions from one unit.
     if chapter is not None and content_type in ("mcq", "short_questions", "long_questions", "numericals"):
         listed = _listing_query(subject, chapter, content_type, text, top_k, grade=grade)
@@ -549,10 +561,9 @@ def retrieve_relevant_chunks(
                 f"[PakTutor RAG] no hits for the exact filter; answered from '{label}'.",
                 flush=True,
             )
-        return [
-            _format_retrieved_chunk(doc, score, label, relaxed=relaxed)
-            for doc, score in fused
-        ]
+        return drop_answer_key(
+            [_format_retrieved_chunk(doc, score, label, relaxed=relaxed) for doc, score in fused]
+        )
 
     return []
 

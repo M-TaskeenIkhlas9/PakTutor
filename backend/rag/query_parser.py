@@ -9,6 +9,10 @@ _CHAPTER_PATTERNS = (
     re.compile(r"\bchapter\s+(\d+)\b", re.IGNORECASE),
     re.compile(r"\bunit\s+(\d+)\b", re.IGNORECASE),
     re.compile(r"\bch\.?\s*(\d+)\b", re.IGNORECASE),
+    # Maths and science books number an exercise by chapter and section: "Exercise 1.1"
+    # is the first exercise of chapter 1. Without this the chapter is never read at all.
+    re.compile(r"\bexercise\s*[-–]?\s*(\d{1,2})\s*[.·]\s*\d{1,2}\b", re.IGNORECASE),
+    re.compile(r"\bmashq\s*[-–]?\s*(\d{1,2})\s*[.·]\s*\d{1,2}\b", re.IGNORECASE),
     # Students write the chapter in Roman Urdu and in Urdu script too.
     re.compile(r"\bbab\s*[-\s]?(\d+)\b", re.IGNORECASE),
     re.compile(r"باب\s*(\d+)"),

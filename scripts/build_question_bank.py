@@ -28,6 +28,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from backend.ingestion.paper_parser import known_words, parse_paper, text_confidence  # noqa: E402
+from backend.ingestion.question_shape import looks_like_exercise  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPER_DIR = ROOT / "backend" / "data" / "model_papers"
@@ -565,7 +566,10 @@ def harvest_exercise_pages() -> List[Dict[str, Any]]:
         heading: Optional[str] = None
 
         for number, page in flattened:
-            if not EXERCISE_PAGE.search(page):
+            # The heading is the usual signal, but the mathematics book prints it as a
+            # graphic the scanner cannot read. A page of numbered questions is an
+            # exercise page whether or not its heading survived.
+            if not (EXERCISE_PAGE.search(page) or looks_like_exercise(page)):
                 heading = None
                 continue
 

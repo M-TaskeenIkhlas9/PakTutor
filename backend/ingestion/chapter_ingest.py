@@ -15,6 +15,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from backend.ingestion.ocr_cache import get_page_texts, load_cache_field
 from backend.ingestion.preprocessor import clean_text
+from backend.ingestion.question_shape import label_for, looks_like_exercise
 from backend.ingestion.unit_map import (
     build_page_unit_map,
     build_unit_titles,
@@ -109,6 +110,10 @@ def detect_content_type(text: str) -> str:
         return "long_questions"
     if "exercise" in text_lower or "review questions" in text_lower:
         return "exercise"
+    # The heading is often a graphic the scanner cannot read, so a block of questions is
+    # recognised by its shape when it carries no heading at all.
+    if looks_like_exercise(text or ""):
+        return label_for(text or "")
     return "theory"
 
 
