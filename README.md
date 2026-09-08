@@ -1129,6 +1129,22 @@ backend/.venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
 cd frontend && npm install && npm run build     # dist/ is a static bundle
 ```
 
+**Reading answers aloud**
+
+The browser's own voice is tried first: it is free, instant and needs nothing installed.
+It is also unreliable — Chrome on Linux lists voices it will not play, and some devices
+have none. When the browser takes the request and stays silent for two seconds, the
+server speaks instead, through the espeak-ng shared library:
+
+```bash
+sudo apt install espeak-ng          # only needed if libespeak-ng is missing
+```
+
+That path needs no API key, no network and no daily allowance, and it speaks English,
+Urdu and Hindi. It is a plain synthesiser rather than a warm voice; the trade is that it
+always works. On a phone the browser almost always handles it and the server is never
+asked.
+
 Set `VITE_API_URL` to the backend's address at build time, and add that origin to
 `CORS_ORIGINS` in `backend/.env`.
 

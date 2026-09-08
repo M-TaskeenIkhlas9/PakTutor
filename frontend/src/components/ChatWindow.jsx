@@ -16,7 +16,7 @@ import { MessageBubble } from "./MessageBubble.jsx";
  * Parameters: speaking (boolean), onStop (function).
  * Returns: JSX bar, or nothing when nothing is being read.
  */
-function SpeakingBar({ speaking, onStop }) {
+function SpeakingBar({ speaking, onStop, viaServer }) {
   if (!speaking) {
     return null;
   }
@@ -30,7 +30,7 @@ function SpeakingBar({ speaking, onStop }) {
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <rect x="6" y="6" width="12" height="12" rx="2" />
         </svg>
-        Stop reading
+        {viaServer ? "Stop reading (server voice)" : "Stop reading"}
       </button>
     </div>
   );
@@ -137,23 +137,27 @@ export function ChatWindow({
             </>
           )}
 
-          <SpeakingBar speaking={Boolean(speech?.speakingId)} onStop={speech?.stop} />
+          <SpeakingBar
+            speaking={Boolean(speech?.speakingId)}
+            onStop={speech?.stop}
+            viaServer={Boolean(speech?.usingServer)}
+          />
 
           {speech?.error && (
             <div className="mt-4 rounded-xl border border-marker bg-marker-tint px-4 py-3">
               <p className="font-sans text-[15px] font-semibold text-ink">
-                {speech.error === "not-allowed"
-                  ? "Your browser would not play the audio"
-                  : "Your browser accepted the request but played nothing"}
+                {speech.error === "no-server-voice"
+                  ? "Neither this browser nor the server can speak"
+                  : "Reading aloud is not working on this device"}
               </p>
               <p className="mt-1 font-sans text-[14px] leading-[1.55] text-ink-soft">
-                This is a browser problem, not your answer — the text is fine. Reading aloud
-                works on a phone. On a Linux desktop, Chrome often lists voices it cannot
-                actually play; Firefox usually works, or install a local voice with{" "}
+                The answer itself is fine — this is the sound, not the text. The browser
+                stayed silent and the server voice could not be reached either. On a Linux
+                server, install one with{" "}
                 <code className="rounded bg-paper px-1 py-0.5 font-mono text-[13px]">
-                  sudo apt install speech-dispatcher espeak-ng
-                </code>{" "}
-                and restart the browser.
+                  sudo apt install espeak-ng
+                </code>
+                . Reading aloud works on a phone without any of this.
               </p>
             </div>
           )}

@@ -323,3 +323,21 @@ export async function getPaperAttempts(sessionId, subject, grade) {
     throw new Error(err.message || "Failed to load your past papers.");
   }
 }
+
+/**
+ * What it does: Asks the server to speak a passage, for devices whose browser will not.
+ * Parameters: text (string), language (string) - english, urdu, roman-urdu or hindi.
+ * Returns: Promise resolving to a blob URL the page can play, or null when unavailable.
+ */
+export async function speakOnServer(text, language) {
+  const response = await fetch(`${API_BASE}/api/voice/speak`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: String(text || "").slice(0, 6000), language }),
+  });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(detail || `Server speech failed (${response.status})`);
+  }
+  return URL.createObjectURL(await response.blob());
+}

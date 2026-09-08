@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isRomanUrdu, isUrdu, toSpeech } from "../lib/text.js";
+import { speakOnServer } from "../services/api.js";
 
 /**
  * What it does: Reads an answer aloud using the voice built into the student's device.
@@ -19,6 +20,8 @@ export function useSpeech() {
   const keepAliveRef = useRef(null);
   const silenceRef = useRef(null);
   const startedRef = useRef(false);
+  const audioRef = useRef(null);
+  const [usingServer, setUsingServer] = useState(false);
 
   useEffect(() => {
     const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
@@ -63,6 +66,11 @@ export function useSpeech() {
   const stop = useCallback(() => {
     try {
       window.speechSynthesis?.cancel();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+      setUsingServer(false);
     } catch {
       // nothing to cancel
     }
@@ -96,6 +104,37 @@ export function useSpeech() {
     }
     return pieces;
   }, []);
+
+  // Chrome on Linux, and some locked-down devices, accept speak() and stay silent. The
+  // server can synthesise the same passage and hand back a sound file any device plays.
+  const fallbackToServer = useCallback(
+    async (id, content, original) => {
+      const language = isUrdu(original) ? "urdu" : isRomanUrdu(original) ? "roman-urdu" : "english";
+      try {
+        setUsingServer(true);
+        const url = await speakOnServer(content, language);
+        const audio = new Audio(url);
+        audioRef.current = audio;
+        audio.onended = () => {
+          URL.revokeObjectURL(url);
+          setSpeakingId(null);
+          setUsingServer(false);
+        };
+        audio.onerror = () => {
+          URL.revokeObjectURL(url);
+          setError("silent");
+          setSpeakingId(null);
+          setUsingServer(false);
+        };
+        await audio.play();
+      } catch (err) {
+        setError(err?.message?.includes("no speech voice") ? "no-server-voice" : "silent");
+        setSpeakingId(null);
+        setUsingServer(false);
+      }
+    },
+    [],
+  );
 
   const speak = useCallback(
     (id, text) => {
@@ -147,8 +186,10 @@ export function useSpeech() {
           window.clearTimeout(silenceRef.current);
           silenceRef.current = window.setTimeout(() => {
             if (!startedRef.current) {
-              setError("silent");
-              finish();
+              // The browser took the request and played nothing. Rather than leave the
+              // student in silence, the server speaks it instead.
+              window.speechSynthesis.cancel();
+              fallbackToServer(id, content, text);
             }
           }, 2000);
           utterance.onstart = () => {
@@ -181,8 +222,8 @@ export function useSpeech() {
       // A tick after cancel(): speaking in the same breath is what leaves Chrome silent.
       window.setTimeout(() => say(0), 60);
     },
-    [chunk, pickVoice, speakableText, speakingId, stop],
+    [chunk, fallbackToServer, pickVoice, speakableText, speakingId, stop],
   );
 
-  return { supported, speakingId, speak, stop, missingUrduVoice, error };
+  return { supported, speakingId, speak, stop, missingUrduVoice, error, usingServer };
 }
