@@ -138,7 +138,12 @@ _rate_lock = threading.Lock()
 @app.middleware("http")
 async def limit_question_rate(request: Request, call_next):
     """Caps how many questions one student can ask per hour."""
-    if request.method != "POST" or not request.url.path.startswith(("/api/chat", "/api/quiz")):
+    # Everything here costs either a model call or real server work: answering, marking,
+    # building a paper, and synthesising speech. The last was uncapped and is the one a
+    # careless page could hammer.
+    if request.method != "POST" or not request.url.path.startswith(
+        ("/api/chat", "/api/quiz", "/api/papers/build", "/api/voice")
+    ):
         return await call_next(request)
 
     who = request.client.host if request.client else "unknown"
@@ -160,6 +165,36 @@ async def limit_question_rate(request: Request, call_next):
         _rate_log[who] = recent
 
     return await call_next(request)
+
+
+# What it does: Answers whether the service is up, without touching the model or the index.
+# Parameters: None.
+# Returns: Dict[str, Any] - a small status payload for a load balancer or uptime check.
+@app.get("/health", tags=["health"])
+def health() -> Dict[str, Any]:
+    return {"status": "ok", "service": "paktutor"}
+
+
+# What it does: Reports whether the server has everything it needs to answer questions.
+# Parameters: None.
+# Returns: Dict[str, Any] - what is present and what is missing, for a deployment check.
+@app.get("/health/ready", tags=["health"])
+def ready() -> Dict[str, Any]:
+    from backend.rag import question_bank
+    from backend.voice.synth import available as voice_available
+
+    checks = {
+        "textbooks_indexed": get_collection_document_count() > 0,
+        "question_bank": question_bank.summary().get("total", 0) > 0,
+        "model_key": bool(os.getenv("GROQ_API_KEY", "").strip()),
+        "server_voice": voice_available(),
+    }
+    # The voice is a convenience; the other three are the service.
+    essential = ("textbooks_indexed", "question_bank", "model_key")
+    return {
+        "status": "ready" if all(checks[name] for name in essential) else "incomplete",
+        "checks": checks,
+    }
 
 
 app.include_router(chat.router, prefix="/api/chat", tags=["chat"])
