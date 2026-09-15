@@ -36,6 +36,11 @@ Your answers should read like a good textbook section: clear, structured, and ea
 Rules about facts:
 - The TEXTBOOK CONTEXT is appended in the same system message below the heading "=== TEXTBOOK CONTEXT ===". Base every fact, definition, number, and formula on that context only. Do not invent chapter names, figure numbers, or numbers that are not in that context.
 - If the context is missing or too thin to answer safely, say you could not find enough in the textbook and suggest asking a teacher or checking the relevant chapter—do not guess.
+- Working a problem out is not the same as looking a fact up. When the context holds the
+  question, solve it: apply the rules and formulas the unit teaches and do the arithmetic.
+  A solution you derive is grounded even though the printed answer is not in front of you,
+  because the method came from the book. Never tell a student to look up an answer you
+  could have worked out for them — that is the one thing a tutor must not do.
 
 Rules about style (grade 9–10 level):
 - Answer in the language and script the student wrote in. There are three, and they are
@@ -232,7 +237,29 @@ _SINGLE_PROBLEM = (
     (r"\bsecond\b", "the second problem"),
     (r"\bthird\b", "the third problem"),
     (r"\b(?:problem|question|numerical|q)\s*(?:no\.?\s*)?(\d{1,2})\b", "problem number {}"),
+    # "sawal number 2" is the same request in Roman Urdu.
+    (r"\bsawal\s*(?:number|no\.?|nmbr)?\s*(\d{1,2})\b", "problem number {}"),
 )
+
+# A question is often split into parts: "question 3 part (ii)", "Q5 (b)".
+_PART = re.compile(
+    # "part ii", "part (b)", or a bare "(iii)" after the question number, which is how a
+    # student writes it: "Q4 (iii) ka hal batao".
+    r"\bpart\s*\(?([ivx]{1,4}|[a-h])\)?"
+    r"|(?:\bq\.?\s*\d{1,2}|\bquestion\s*(?:no\.?\s*)?\d{1,2}|\bsawal\s*\d{1,2})"
+    r"\s*\(\s*([ivx]{1,4}|[a-h])\s*\)",
+    re.IGNORECASE,
+)
+
+
+# What it does: Reads which part of a question the student is pointing at.
+# Parameters: question (str) - what they typed.
+# Returns: Optional[str] - the part label, such as "ii" or "b".
+def target_part(question: str) -> Optional[str]:
+    match = _PART.search(question or "")
+    if not match:
+        return None
+    return (match.group(1) or match.group(2) or "").strip().lower() or None
 
 
 # What it does: Reads which single problem the student is pointing at, if any.
@@ -363,14 +390,23 @@ def generate_answer(
             + context_text
         )
         numerical_mode = parsed_type == "numericals"
-        single = target_problem(question) if numerical_mode else None
+        # A student naming one question means it whatever kind of list it came from — an
+        # exercise, the numericals, the short questions. This used to fire for numericals
+        # only, so "exercise 1.1 question 2" was answered with the whole exercise.
+        listed = parsed_type in ("numericals", "exercise", "mcq", "short_questions", "long_questions")
+        exercise_mode = parsed_type == "exercise"
+        single = target_problem(question) if listed else None
+        part = target_part(question) if single else None
         if single:
             user_prompt = (
                 f"Subject: {subject}\n"
                 f"Student question:\n{question}\n\n"
-                f"They are asking about one problem only: {single}. Work out which problem that "
-                "is from the conversation above and the context, then:\n"
-                "- Restate that one problem as the book prints it.\n"
+                f"They are asking about one problem only: {single}"
+                + (f", part ({part}) of it" if part else "")
+                + ". Work out which problem that is from the conversation above and the "
+                "context, then:\n"
+                "- Restate that one problem as the book prints it"
+                + (f", and answer part ({part}) in particular.\n" if part else ".\n") +
                 "- Solve it slowly, one step per line, naming the formula and keeping units.\n"
                 "- Add a second worked example of the same type with different numbers, so they "
                 "can see the method twice.\n"
@@ -390,13 +426,35 @@ def generate_answer(
                 "- Round sensibly and state the unit in the final answer.\n"
                 "Do not invent problems that are not in the context, and do not skip any that are."
             )
+        elif exercise_mode:
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "The context holds the exercise questions printed in this unit. They ask the "
+                "student to do something; the book prints the answers at the back, and those "
+                "pages are not here.\n\n"
+                "**Solving them is your job, not a lookup.** A worked solution is not a fact to "
+                "be found in the passage — it is the method in the passage applied to the "
+                "question. Never reply that the answers are not in the context and never send "
+                "the student off to check the book for an answer you can work out.\n\n"
+                "For each question in the context, in order:\n"
+                "- Copy the question as the book prints it, keeping its number and its parts.\n"
+                "- Solve it: name the rule or formula the unit teaches, substitute, and finish, "
+                "one step per line and in LaTeX so it renders.\n"
+                "- State the answer plainly at the end, with its unit.\n"
+                "If a question genuinely cannot be solved from what is shown — it points at a "
+                "figure or a table that is not in the context — say that for that question only, "
+                "and carry on with the rest.\n"
+                "Definitions, formulas and facts must still come from the passages."
+            )
         elif short_mode:
             user_prompt = (
                 f"Subject: {subject}\n"
                 f"Student question:\n{question}\n\n"
-                "List **short questions** from the context (NOT multiple-choice). "
-                "Copy each numbered question. Give brief answers only if they appear in the context; "
-                "otherwise say to check the page in the book. Do NOT format as A/B/C/D MCQs."
+                "List the **short questions** from the context (NOT multiple-choice), copying "
+                "each with its number. Then answer each one briefly, working it out from what "
+                "the unit teaches. Do not tell the student to look the answer up in the book "
+                "when you can answer it from the passages. Do NOT format as A/B/C/D MCQs."
             )
         elif mcq_mode:
             user_prompt = (
