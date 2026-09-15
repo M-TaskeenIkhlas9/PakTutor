@@ -58,7 +58,27 @@ _SUBJECT: Dict[str, str] = {
     "muthallas": "triangle", "daira": "circle", "zawiya": "angle",
 }
 
+# The small words that hold an Urdu sentence together. They carry nothing worth searching
+# for, so they are kept out of the glossary, but they are the surest sign of the language:
+# "mujhe ye samajh nahi aya" has no subject vocabulary at all and is unmistakably Urdu.
+_FUNCTION_WORDS = frozenset(
+    """
+    mujhe muje mujhy mai main mein mera meri mere hum humein tum tumhe aap aapko
+    ye yeh yh wo woh us is in ka ki ke ko se par pe tak
+    nahi nahin nai hai hain ho hoga hogi hota hoti thi tha the
+    raha rahi rahe gaya gayi gaye
+    samajh samaj smjh aya aaya ayi aati ata
+    ab phir bhi sab kuch koi thora zara jaldi
+    wala wali walay agla agli aglay agle pichla pichli
+    sath liye lia diya dena dijiye plz
+    """.split()
+)
+
 _GLOSSARY = {**_ASKING, **_NUMBERS, **_SUBJECT}
+
+# Roman Urdu words that are also ordinary English words. Seeing one proves nothing:
+# "how do i do number 3" is English, and counting "do" twice used to make it Urdu.
+_ALSO_ENGLISH = frozenset({"do", "hal", "main", "par", "in", "is", "us", "to", "so", "the", "he", "be", "kar"})
 
 _WORD = re.compile(r"[a-z]+")
 
@@ -70,7 +90,10 @@ def looks_roman_urdu(question: str) -> bool:
     words = _WORD.findall((question or "").lower())
     if not words:
         return False
-    hits = sum(1 for word in words if word in _GLOSSARY)
+    # Distinct words only: a word repeated in an English sentence is not two pieces of
+    # evidence, it is the same coincidence twice.
+    seen = set(words) - _ALSO_ENGLISH
+    hits = len(seen & (_GLOSSARY.keys() | _FUNCTION_WORDS))
     # One stray match is a coincidence; two mean the student is writing Urdu.
     return hits >= 2 or (hits == 1 and len(words) <= 4)
 

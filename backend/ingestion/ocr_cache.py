@@ -19,6 +19,7 @@ import pytesseract
 from PIL import Image
 
 from backend.ingestion.ocr_loader import ensure_tesseract_installed
+from backend.ingestion.vision_pages import apply_overlay
 
 _backend_dir = Path(__file__).resolve().parent.parent
 _CACHE_DIR = _backend_dir / "data" / "ocr_cache"
@@ -168,6 +169,8 @@ def get_page_texts(
     verbose: bool = True,
 ) -> List[tuple]:
     pages = build_cache(pdf_path, max_pages=max_pages, verbose=verbose)
+    # Pages we re-read with a vision model replace the Tesseract text for those pages.
+    pages = apply_overlay(pdf_path, pages)
     ordered = sorted(((int(k), v) for k, v in pages.items()), key=lambda item: item[0])
     if max_pages:
         ordered = ordered[:max_pages]

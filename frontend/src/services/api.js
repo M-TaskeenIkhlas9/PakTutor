@@ -128,6 +128,27 @@ export async function transcribeVoice(audioBlob) {
 }
 
 /**
+ * What it does: Sends a photo of a textbook page and gets back the questions printed on it.
+ * Parameters: file (File) - the photo from the camera or gallery; subject (string).
+ * Returns: Promise resolving to { transcript, marked, questions }.
+ */
+export async function readPhoto(file, subject) {
+  try {
+    const formData = new FormData();
+    formData.append("photo", file, file.name || "photo.jpg");
+    formData.append("subject", subject || "mathematics");
+
+    const response = await fetch(`${API_BASE}/api/snap/read`, {
+      method: "POST",
+      body: formData,
+    });
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "That photo could not be read.");
+  }
+}
+
+/**
  * What it does: Fetches weak topics for a learning session.
  * Parameters: sessionId (string) - client session identifier.
  * Returns: Promise resolving to weak-topics JSON payload.

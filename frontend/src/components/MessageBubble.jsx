@@ -8,6 +8,7 @@ import { DiagramBlock } from "./DiagramBlock.jsx";
 import { GraphBlock } from "./GraphBlock.jsx";
 import { PageFigures } from "./PageFigures.jsx";
 import { normalizeMath, scriptProps } from "../lib/text.js";
+import { NextSteps } from "./NextSteps.jsx";
 
 /**
  * What it does: Renders one turn of the conversation, with its textbook pages in the margin.
@@ -70,7 +71,17 @@ const markdown = {
   ),
 };
 
-export function MessageBubble({ id, role, content, sources, onSpeak, speaking, canSpeak, noVoiceFor }) {
+export function MessageBubble({
+  id,
+  role,
+  content,
+  sources,
+  onSpeak,
+  speaking,
+  canSpeak,
+  noVoiceFor,
+  onAsk,
+}) {
   const text = normalizeMath(content ?? "");
   const script = scriptProps(text);
 
@@ -118,6 +129,8 @@ export function MessageBubble({ id, role, content, sources, onSpeak, speaking, c
             {text}
           </ReactMarkdown>
         </div>
+
+        {onAsk && <NextSteps answer={text} onAsk={onAsk} />}
 
         {canSpeak && (
           <button

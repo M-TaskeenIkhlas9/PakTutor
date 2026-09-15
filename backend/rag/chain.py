@@ -13,6 +13,7 @@ from backend.ingestion.embedder import chroma_collection_has_documents
 from backend.rag.generator import generate_answer
 from backend.rag.llm import DailyLimitReached
 from backend.rag.query_parser import parse_grade, parse_query
+from backend.rag.understanding import understand
 from backend.rag.retriever import (
     available_units,
     is_mcq_question,
@@ -182,9 +183,17 @@ def last_question(history: Optional[List[Dict[str, Any]]]) -> str:
 
 
 # What it does: Builds the wording the search should run on.
-# Parameters: question (str) - what was just asked; history - the recent turns.
+# Parameters: question (str) - what was just asked; history - the recent turns;
+#             topic (str) - an English topic read out of the question, when there was one.
 # Returns: str - the question, or the previous question joined to it.
-def search_wording(question: str, history: Optional[List[Dict[str, Any]]]) -> str:
+def search_wording(
+    question: str, history: Optional[List[Dict[str, Any]]], topic: Optional[str] = None
+) -> str:
+    # A topic read out of the question - "photosynthesis" out of "photosynthesis wala" -
+    # is worth more to the search than anything the thread can offer, because the
+    # embedding model has never seen Roman Urdu but knows the English word well.
+    if topic and topic.lower() not in (question or "").lower():
+        question = f"{question} {topic}".strip()
     # "Explain photosynthesis in detail" contains a referential phrase but names its own
     # topic, so joining the previous question to it would pull the search off course.
     if names_its_own_topic(question):
@@ -196,6 +205,67 @@ def search_wording(question: str, history: Optional[List[Dict[str, Any]]]) -> st
     # spreads across the whole book, which is how pages from seven unrelated chapters
     # ended up cited. The topic is in the question before it.
     return f"{previous} {question}".strip() if previous else question
+
+
+# What kind of thing a student was after, said the way a student would say it.
+_KIND_WORDS = {
+    "numericals": "numerical problems",
+    "short_questions": "short questions",
+    "long_questions": "long questions",
+    "mcq": "multiple choice questions",
+    "exercise": "exercise questions",
+    "theory": "an explanation",
+}
+
+
+# What it does: Answers a search that found nothing with the nearest thing we do have.
+# Parameters: subject (str), grade (int), chapter (Optional[int]) - the unit asked for;
+#             content_type (Optional[str]) - what kind of material they wanted.
+# Returns: str - markdown to show instead of the answer.
+#
+# A dead end is where a struggling student stops. "No matching passages were found" tells
+# her she did something wrong and offers nothing to do next, so she closes the app. Every
+# reply from here has to hand her something to tap.
+def nothing_found_message(
+    *,
+    subject: str,
+    grade: Optional[int],
+    chapter: Optional[int],
+    content_type: Optional[str],
+) -> str:
+    wanted = _KIND_WORDS.get(content_type or "", "that")
+    lines = []
+
+    if chapter is not None:
+        lines.append(f"**I could not find {wanted} for Unit {chapter} in your Class {grade} "
+                     f"{subject} book.**")
+    else:
+        lines.append(f"**I could not find {wanted} in your Class {grade} {subject} book.**")
+
+    try:
+        units = available_units(subject, grade)
+    except Exception:
+        units = []
+
+    if units:
+        # Show the contents, so she picks a unit instead of guessing a phrasing.
+        listed = ", ".join(str(unit) for unit in units[:24])
+        if chapter is not None and chapter in units:
+            lines.append(
+                f"\nUnit {chapter} is in the book, so this is most likely a page that did not "
+                "scan well. Try asking for the topic by name instead of the unit number — "
+                "\"explain \" and whatever the unit is about."
+            )
+        else:
+            lines.append(f"\nThis book has units {listed}. Tell me which one you mean.")
+
+    lines.append(
+        "\n**Or do any of these:**\n"
+        "- Tap the camera button and photograph the question — I will read it off the page.\n"
+        "- Type the question itself, in Urdu or English, instead of its number.\n"
+        "- Open the contents list in the sidebar and tap a unit."
+    )
+    return "\n".join(lines)
 
 
 # Words long enough to be a topic but which only describe the asking.
@@ -281,9 +351,13 @@ def ask_question(
             )
             return {"answer": msg, "sources": [], "session_id": session_id}
 
-        chapter, content_type = parse_query(question)
+        # Read the question properly: patterns first, then a small model call when they
+        # come up short, then the thread for anything still blank. A keyword list only ever
+        # understood the phrasings someone wrote down in advance.
+        intent = understand(question, history)
+        chapter, content_type = intent.unit, intent.content_type
         # A class named in the question wins over the class selected in the app.
-        grade = parse_grade(question) or grade
+        grade = intent.grade or grade
 
         # "Explain the last numerical" names no unit, so without the thread's unit the search
         # spreads across every chapter and answers about a different topic entirely.
@@ -317,11 +391,11 @@ def ask_question(
             top_k = 6
         if _env_truthy("PAKTUTOR_DEBUG_RAG", "0"):
             print(
-                f"[PakTutor RAG] query parsed: chapter={chapter} content_type={content_type!r}",
+                f"[PakTutor RAG] understood: {intent.describe()}",
                 flush=True,
             )
         chunks = retrieve_relevant_chunks(
-            query=search_wording(question, history),
+            query=search_wording(question, history, topic=intent.topic),
             subject=subject,
             top_k=top_k,
             chapter=chapter,
@@ -334,33 +408,9 @@ def ask_question(
                 "Check ingest, CHROMA_DB_PATH / COLLECTION_NAME in backend/.env, and subject metadata vs selected tab.",
                 flush=True,
             )
-            if content_type == "numericals":
-                unit_hint = f"Unit {chapter}" if chapter else "that unit"
-                msg = (
-                    f"**No numerical problems were found** for **{unit_hint}** in the loaded "
-                    f"**{subject}** material.\n\n"
-                    "In these books the problems sit on a page headed **Numerical Response Questions**, "
-                    "right after the short questions. Try: `Unit 1 numericals` or ask for a specific "
-                    "problem, for example `convert 25 micrometres to kilometres`."
-                )
-            elif content_type == "short_questions":
-                unit_hint = f"Unit {chapter}" if chapter else "that unit"
-                msg = (
-                    f"**No short-question passages were found** for **{unit_hint}** in the loaded "
-                    f"**{subject}** material.\n\n"
-                    "Try: `Unit 1 exercise short question answers` or `Unit 1 short response questions`.\n\n"
-                    "Short questions usually appear on the pages **right after** the unit's MCQ page. "
-                    "If this unit's exercise pages were not OCR'd well, re-run ingestion or ask for a specific page."
-                )
-            else:
-                msg = (
-                    "**No matching textbook passages were found** for this question in the loaded material "
-                    f"for subject **{subject}**.\n\n"
-                    "For **Chapter/Unit MCQs**, try: `Unit 1 MCQ answers` or `Chapter 1 exercise MCQs` — this book is "
-                    "organized by **units** (e.g. Unit 8 = Magnetism). If you asked for Chapter 1 but meant the first unit, "
-                    "say **Unit 1** instead.\n\n"
-                    "If nothing matches, the MCQ page may not have OCR'd well, or you need to re-run ingestion after metadata fixes."
-                )
+            msg = nothing_found_message(
+                subject=subject, grade=grade, chapter=chapter, content_type=content_type
+            )
             log_question_answer(
                 session_id=session_id,
                 question=question,
@@ -382,7 +432,7 @@ def ask_question(
                 )
 
         answer = generate_answer(
-            question=question, context=chunks, subject=subject, history=history
+            question=question, context=chunks, subject=subject, history=history, intent=intent
         )
         sources = build_sources(chunks)
         relaxed = bool(chunks and chunks[0].get("relaxed"))

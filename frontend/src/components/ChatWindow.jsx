@@ -47,6 +47,7 @@ export function ChatWindow({
   speech,
   voiceMode,
   onToggleVoiceMode,
+  subject,
 }) {
   const scrollRef = useRef(null);
 
@@ -120,6 +121,7 @@ export function ChatWindow({
                   speaking={speech?.speakingId === m.id}
                   onSpeak={speech?.speak}
                   noVoiceFor={speech?.missingUrduVoice}
+                  onAsk={m.role === "assistant" && !loading ? onSend : undefined}
                 />
               ))}
               {loading && (
@@ -180,6 +182,7 @@ export function ChatWindow({
         voiceMode={voiceMode}
         onToggleVoiceMode={onToggleVoiceMode}
         speechSupported={Boolean(speech?.supported)}
+        subject={subject}
       />
     </div>
   );

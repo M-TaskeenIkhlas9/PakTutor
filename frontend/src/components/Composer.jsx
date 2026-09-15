@@ -1,13 +1,22 @@
 import { useEffect, useRef, useState } from "react";
+import { PhotoQuestion } from "./PhotoQuestion.jsx";
 import { VoiceInput } from "./VoiceInput.jsx";
 
 /**
  * What it does: The question box, pinned within thumb reach at the bottom of the chat.
  * Parameters: loading (boolean), onSend (function), sessionId (string), voiceMode (boolean),
- *   onToggleVoiceMode (function), speechSupported (boolean).
+ *   onToggleVoiceMode (function), speechSupported (boolean), subject (string).
  * Returns: JSX composer with a growing textarea, voice button, and send button.
  */
-export function Composer({ loading, onSend, sessionId, voiceMode, onToggleVoiceMode, speechSupported }) {
+export function Composer({
+  loading,
+  onSend,
+  sessionId,
+  voiceMode,
+  onToggleVoiceMode,
+  speechSupported,
+  subject,
+}) {
   const [value, setValue] = useState("");
   const areaRef = useRef(null);
 
@@ -44,7 +53,7 @@ export function Composer({ loading, onSend, sessionId, voiceMode, onToggleVoiceM
       className="border-t border-line bg-paper/92 px-5 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:px-8"
     >
       <div className="mx-auto w-full max-w-[1040px]">
-        <div className="flex items-end gap-2 rounded-2xl border border-line bg-paper-card p-2 shadow-page transition focus-within:border-board-line">
+        <div className="relative flex items-end gap-2 rounded-2xl border border-line bg-paper-card p-2 shadow-page transition focus-within:border-board-line">
           <textarea
             ref={areaRef}
             rows={1}
@@ -56,6 +65,11 @@ export function Composer({ loading, onSend, sessionId, voiceMode, onToggleVoiceM
             placeholder="Ask anything from your book, in Urdu or English"
             className="max-h-40 flex-1 resize-none bg-transparent px-2.5 py-2 font-read text-[1.02rem] leading-relaxed outline-none placeholder:font-sans placeholder:text-[0.95rem] placeholder:text-ink-mute disabled:opacity-60"
             aria-label="Your question"
+          />
+          <PhotoQuestion
+            subject={subject}
+            disabled={loading}
+            onPick={(text) => onSend(text)}
           />
           <VoiceInput
             sessionId={sessionId}

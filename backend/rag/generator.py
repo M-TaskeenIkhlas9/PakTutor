@@ -355,6 +355,64 @@ def language_directive(question: str) -> str:
 
 
 
+
+# How to work a problem for someone who finds maths hard. The failure mode of every tutor,
+# human or otherwise, is skipping the step the student is actually stuck on: a strong
+# student fills that gap silently and never notices, a weak one stops dead. So the rule is
+# one move per line with the reason attached, and no word that papers over a missing step.
+# What it does: True when the answer is going to contain mathematics worth slowing down for.
+# Parameters: subject (str) - the tab the student is on; context (List[Dict]) - the passages.
+# Returns: bool.
+def _is_maths(subject: str, context: List[Dict[str, Any]]) -> bool:
+    if "math" in (subject or "").lower():
+        return True
+    for chunk in context or []:
+        if "math" in str((chunk.get("metadata") or {}).get("subject", "")).lower():
+            return True
+    return False
+
+
+MATHS_TEACHING = (
+    "\n\n**This student finds maths hard. Work it the way a patient teacher would.**\n"
+    "- One move per line. Never do two things in the same line.\n"
+    "- After each line, say in a few words which rule let you make that move, like this:\n"
+    "  $16^{1/2} \\cdot 16^{1/4} = 16^{1/2 + 1/4}$ — same base, so add the powers "
+    "($a^m \\cdot a^n = a^{m+n}$)\n"
+    "- Write a rule in its general form the first time you use it, then use it.\n"
+    "- Do the arithmetic in the open. Write $\\frac12 + \\frac14 = \\frac24 + \\frac14 = "
+    "\\frac34$, not just the result.\n"
+    "- Start by copying the question exactly as the book prints it, so she knows she is on "
+    "the right one.\n"
+    "- Finish with the answer alone on its own line, labelled **Answer:**.\n"
+    "- Where a step is one students usually get wrong, add one short sentence saying so.\n"
+    "- Never write \"clearly\", \"obviously\", \"it follows that\", \"simplifying we get\" or "
+    "\"after simplification\". Every one of those hides the step she needed to see.\n"
+    "- Keep the mathematics in LaTeX so it renders: $ for inline, $$ for a line of its own."
+)
+
+# Asked for something to try herself. Handing over another worked solution is the one thing
+# that does not help here: watching is not practising.
+PRACTICE_MODE = (
+    "\n\n**They asked for practice, not a solution.**\n"
+    "- Give ONE new question of the same type as the one in the context, with different "
+    "numbers, at the same difficulty. Base it on the method the unit teaches.\n"
+    "- Do not solve it. Do not show any working.\n"
+    "- Under a heading **Answer (check after you try):**, give the final answer only, so she "
+    "can mark herself once she has attempted it.\n"
+    "- Add one short hint under **Stuck? Start with:** naming the first move, nothing more."
+)
+
+# Asked whether their own answer is right.
+CHECK_MODE = (
+    "\n\n**They are asking you to check their answer, not to solve from scratch.**\n"
+    "- Say plainly first whether it is right or wrong.\n"
+    "- If it is wrong, find the exact line where it went wrong and name that one mistake. Do "
+    "not list everything they could have done better.\n"
+    "- Then show the correct working from that line onward, one move per line.\n"
+    "- If they did not show their working, ask for it rather than guessing what they did."
+)
+
+
 def generate_answer(
     question: str,
     context: List[Dict[str, Any]],
@@ -362,6 +420,7 @@ def generate_answer(
     *,
     mode: Literal["rag", "general_unindexed"] = "rag",
     history: Optional[List[Dict[str, Any]]] = None,
+    intent: Optional[Any] = None,
 ) -> str:
     if not question or not question.strip():
         return "Please enter a valid question."
@@ -380,7 +439,7 @@ def generate_answer(
         user_prompt += language_directive(question)
         system = SYSTEM_PROMPT_GENERAL_UNINDEXED
     else:
-        _, parsed_type = parse_query(question)
+        parsed_type = intent.content_type if intent is not None else parse_query(question)[1]
         short_mode = parsed_type == "short_questions"
         mcq_mode = _student_wants_mcq_style(question)
         context_text = format_context(context, mcq_mode=mcq_mode)
@@ -395,8 +454,12 @@ def generate_answer(
         # only, so "exercise 1.1 question 2" was answered with the whole exercise.
         listed = parsed_type in ("numericals", "exercise", "mcq", "short_questions", "long_questions")
         exercise_mode = parsed_type == "exercise"
-        single = target_problem(question) if listed else None
-        part = target_part(question) if single else None
+        if intent is not None and intent.question is not None:
+            single = f"problem number {intent.question}"
+            part = intent.part
+        else:
+            single = target_problem(question) if listed else None
+            part = target_part(question) if single else None
         if single:
             user_prompt = (
                 f"Subject: {subject}\n"
@@ -477,6 +540,17 @@ def generate_answer(
                 "where the book uses them.\n"
                 "- Last line exactly in this pattern: Sources used: <source_file> (Pages: …) listing only chunks you used."
             )
+        # Maths is the subject the pipeline reads worst and the one students fail most, so
+        # it gets the patient treatment whenever there is working to show.
+        wants = getattr(intent, "intent", None) if intent is not None else None
+        working_out = single is not None or parsed_type in ("exercise", "numericals") or wants == "solve"
+        if _is_maths(subject, context) and working_out and not mcq_mode:
+            user_prompt += MATHS_TEACHING
+        if wants == "practice":
+            user_prompt += PRACTICE_MODE
+        elif wants == "check":
+            user_prompt += CHECK_MODE
+
         if mcq_mode:
             user_prompt += (
                 "\n\n**MCQ rules (critical):**\n"

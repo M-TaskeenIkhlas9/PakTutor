@@ -24,7 +24,17 @@ from backend.ingestion.embedder import (
     get_collection_document_count,
     get_index_summary,
 )
-from backend.routers import chat, conversations, pages, papers, quiz, tracker, units, voice
+from backend.routers import (
+    chat,
+    conversations,
+    pages,
+    papers,
+    quiz,
+    snap,
+    tracker,
+    units,
+    voice,
+)
 
 _backend_dir = Path(__file__).resolve().parent
 load_dotenv(_backend_dir / ".env")
@@ -142,7 +152,7 @@ async def limit_question_rate(request: Request, call_next):
     # building a paper, and synthesising speech. The last was uncapped and is the one a
     # careless page could hammer.
     if request.method != "POST" or not request.url.path.startswith(
-        ("/api/chat", "/api/quiz", "/api/papers/build", "/api/voice")
+        ("/api/chat", "/api/quiz", "/api/papers/build", "/api/voice", "/api/snap")
     ):
         return await call_next(request)
 
@@ -201,6 +211,7 @@ app.include_router(chat.router, prefix="/api/chat", tags=["chat"])
 app.include_router(quiz.router, prefix="/api/quiz", tags=["quiz"])
 app.include_router(papers.router, prefix="/api/papers", tags=["papers"])
 app.include_router(voice.router, prefix="/api/voice", tags=["voice"])
+app.include_router(snap.router, prefix="/api/snap", tags=["snap"])
 app.include_router(tracker.router, prefix="/api/tracker", tags=["tracker"])
 app.include_router(units.router, prefix="/api/units", tags=["units"])
 app.include_router(pages.router, prefix="/api/page-image", tags=["pages"])
