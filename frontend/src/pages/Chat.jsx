@@ -76,14 +76,24 @@ export function Chat() {
     }
   }, [conversationId]);
 
+  // What she is offered before she has typed anything. A maths book has exercises, not
+  // "numericals", and a student who finds maths hard needs the first tap to be the easy
+  // one — a single question worked slowly, not a whole unit explained.
   const starters = useMemo(() => {
-    const first = units[0];
+    const unit = units[0]?.unit ?? 1;
+    if (subject === "mathematics") {
+      return [
+        `Solve exercise ${unit}.1 question 1, step by step`,
+        `Explain unit ${unit} in simple words`,
+        `Give me a question from unit ${unit} to practise`,
+      ];
+    }
     return [
-      first ? `Explain unit ${first.unit} in simple words` : "Explain unit 1 in simple words",
-      first ? `Unit ${first.unit} MCQs with answers` : "Unit 1 MCQs with answers",
-      first ? `Unit ${first.unit} numericals solved` : "Unit 1 numericals solved",
+      `Explain unit ${unit} in simple words`,
+      `Unit ${unit} MCQs with answers`,
+      `Unit ${unit} numericals solved`,
     ];
-  }, [units]);
+  }, [units, subject]);
 
   const startQuiz = (topic) => {
     clearError();
