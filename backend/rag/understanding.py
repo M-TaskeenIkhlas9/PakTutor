@@ -91,6 +91,8 @@ class Intent:
     topic: Optional[str] = None
     language: str = "english"
     follow_up: bool = False
+    # "and the next one?" means the question after the last one, not the last one again.
+    wants_next: bool = False
     # How we got here, for the debug log and for deciding how much to trust it.
     read_by: str = "patterns"
     missing: List[str] = field(default_factory=list)
@@ -311,8 +313,11 @@ def carry_from_thread(found: Intent, history: Optional[List[Dict[str, Any]]]) ->
     if not history:
         return found
 
+    # The thread is fetched before the current question is saved, so every user message
+    # here is an earlier one. Walk them newest first: the nearest question is the one
+    # "and the next one?" is asking about.
     earlier = [m for m in history if (m.get("role") or "") == "user"]
-    for message in reversed(earlier[:-1] if earlier and earlier[-1].get("content") else earlier):
+    for message in reversed(earlier):
         previous = read_with_patterns(str(message.get("content") or ""))
         if found.exercise is None:
             found.exercise = previous.exercise
@@ -324,20 +329,13 @@ def carry_from_thread(found: Intent, history: Optional[List[Dict[str, Any]]]) ->
             found.grade = previous.grade
         # "and the next one?" means the next question of the same exercise.
         if found.question is None and found.follow_up and previous.question is not None:
-            found.question = previous.question + 1 if _asks_for_the_next(found) else previous.question
+            found.question = previous.question + 1 if found.wants_next else previous.question
         if found.exercise is not None and found.unit is not None and found.content_type is not None:
             break
     return found
 
 
-_NEXT = re.compile(r"(?i)\b(?:next|agla|aglay|agle|another|aur ek|following)\b")
-
-
-# What it does: True when a follow-up asks for the one after, not the same one again.
-# Parameters: found (Intent).
-# Returns: bool.
-def _asks_for_the_next(found: Intent) -> bool:
-    return found.intent == "practice"
+_NEXT = re.compile(r"(?i)\b(?:next|agla|aglay|agle|another|aur ek|aur aik|following)\b")
 
 
 # What it does: Reads a student's question as well as we can, in the cheapest way that works.
@@ -357,4 +355,5 @@ def understand(
             found = merge(found, parsed)
     if _NEXT.search(question or ""):
         found.follow_up = True
+        found.wants_next = True
     return carry_from_thread(found, history)

@@ -546,10 +546,25 @@ def generate_answer(
         working_out = single is not None or parsed_type in ("exercise", "numericals") or wants == "solve"
         if _is_maths(subject, context) and working_out and not mcq_mode:
             user_prompt += MATHS_TEACHING
+        # These two replace the prompt rather than adding to it. Appended, they lost every
+        # time to the instruction above them: a block that says "solve every question in the
+        # context" and one that says "do not solve it" cannot both be obeyed, and the model
+        # followed the longer, more insistent one.
         if wants == "practice":
-            user_prompt += PRACTICE_MODE
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "The context holds questions from their textbook and the method the unit "
+                "teaches. Use it as a model for the kind of question to set."
+                + PRACTICE_MODE
+            )
         elif wants == "check":
-            user_prompt += CHECK_MODE
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "The context holds the relevant method from their textbook."
+                + CHECK_MODE
+            )
 
         if mcq_mode:
             user_prompt += (
