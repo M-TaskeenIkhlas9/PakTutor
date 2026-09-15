@@ -221,18 +221,44 @@ def read_with_patterns(question: str) -> Intent:
     return found
 
 
+# Words that describe the asking rather than the subject, so finding one of these tells the
+# search nothing about what to look for.
+_JUST_ASKING = frozenset({
+    "explain", "describe", "question", "questions", "answer", "answers", "textbook",
+    "chapter", "understand", "example", "examples", "summarise", "summarize", "simpler",
+    "practise", "practice", "solution", "solutions", "exercise", "problem", "problems",
+})
+
+
+# What it does: True when the question carries an English word the search can work with.
+# Parameters: question (str).
+# Returns: bool.
+def _has_a_searchable_word(question: str) -> bool:
+    words = re.findall(r"[a-z]{6,}", (question or "").lower())
+    return any(word not in _JUST_ASKING for word in words)
+
+
 # What it does: True when the patterns found too little to route the question.
 # Parameters: found (Intent), question (str).
 # Returns: bool.
+#
+# This gate decides whether a question costs an extra model call, so it has to stay shut
+# most of the time. The call earns its keep in exactly two situations: when we have nothing
+# to search on at all, and when the question is in Urdu, where pulling an English topic out
+# of it is worth far more than anything the patterns can do - the embedding model has never
+# seen Roman Urdu but knows "photosynthesis" perfectly well.
 def needs_a_closer_read(found: Intent, question: str) -> bool:
-    # Anything that names a page, an exercise or a question is already addressed well enough.
+    # Anything naming a page, an exercise or a question number is addressed well enough.
     if found.page is not None or found.names_a_question():
         return False
-    # A unit plus a kind of content is a complete instruction.
+    # A unit plus a kind of content is already a complete instruction, in any language.
     if found.unit is not None and found.content_type is not None:
         return False
-    # Otherwise, if we learned nothing about what kind of thing they want, look again.
-    return found.content_type is None or found.unit is None
+    if found.language in ("roman_urdu", "urdu"):
+        return True
+    # An English question that names its own subject needs no help: the search reads it
+    # directly, and a unit number it never gave us is not ours to invent.
+    return not _has_a_searchable_word(question)
 
 
 # What it does: Asks a small model to read the question when the patterns came up short.
