@@ -150,6 +150,11 @@ def real_word(token: str) -> bool:
 # Parameters: text (str) - a stem or option as harvested.
 # Returns: str - the same wording without the litter.
 def tidy_text(text: str) -> str:
+    # Mathematics arrives as LaTeX now, and the cleaning below was written for scanner
+    # debris: it strips backslashes and braces, which is most of a formula, and strips a
+    # leading minus, which turns the option "-2" into "2". So the formulas are lifted out
+    # first and put back untouched at the end.
+    text, formulas = _lift_maths(text)
     text = RUN_ON.sub("", text)
     text = MARKDOWN.sub(" ", text)
     text = STRAY_MARKS.sub(" ", text)
@@ -169,7 +174,43 @@ def tidy_text(text: str) -> str:
         if any(not real_word(token) for token in tail):
             tokens = tokens[: len(tokens) - run]
     text = " ".join(tokens)
-    return text.strip(" ,;*-").strip()
+    # A trailing dash is litter; a leading one is a minus sign, so only the end is trimmed.
+    text = text.strip(" ,;*").rstrip("-").strip()
+    return _drop_maths_back_in(text, formulas)
+
+
+# A run of mathematics, written the way the vision model writes it.
+MATHS_SPAN = re.compile(r"\$[^$]{1,400}\$|\\[a-zA-Z]+(?:\[[^\]]*\])?(?:\{[^{}]*\})*")
+_MATHS_MARK = "\uE900"
+
+
+# What it does: Takes the formulas out of a passage so the text cleaning cannot damage them.
+# Parameters: text (str) - the passage as transcribed.
+# Returns: Tuple[str, List[str]] - the passage with each formula replaced by a private-use
+#          marker, and the formulas in the order they were found.
+def _lift_maths(text: str) -> Tuple[str, List[str]]:
+    formulas: List[str] = []
+
+    def take(match: "re.Match") -> str:
+        formulas.append(match.group(0))
+        return f" {_MATHS_MARK}{len(formulas) - 1}{_MATHS_MARK} "
+
+    return MATHS_SPAN.sub(take, text or ""), formulas
+
+
+# What it does: Puts the formulas back where their markers ended up.
+# Parameters: text (str) - the cleaned passage; formulas (List[str]).
+# Returns: str.
+def _drop_maths_back_in(text: str, formulas: List[str]) -> str:
+    if not formulas:
+        return text
+
+    def give_back(match: "re.Match") -> str:
+        index = int(match.group(1))
+        return formulas[index] if 0 <= index < len(formulas) else ""
+
+    restored = re.sub(f"{_MATHS_MARK}(\\d+){_MATHS_MARK}", give_back, text)
+    return " ".join(restored.split()).strip()
 
 
 # What it does: Spots a short option the scan mangled, such as "Il" for "II".
