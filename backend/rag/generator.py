@@ -402,6 +402,25 @@ PRACTICE_MODE = (
     "- Add one short hint under **Stuck? Start with:** naming the first move, nothing more."
 )
 
+# Asked again, because the first explanation did not land. Repeating it louder is what a
+# bad teacher does; the second attempt has to be a different explanation, not the same one.
+SIMPLER_MODE = (
+    "\n\n**They did not understand your last explanation. This is the second attempt, so it "
+    "must not be the first one repeated.**\n"
+    "- Change the explanation, not the volume. Use a different way in: a concrete everyday "
+    "comparison, a picture in words, or smaller numbers.\n"
+    "- If there is arithmetic, redo it with the easiest numbers that still show the method - "
+    "whole numbers, small ones - and only then return to the numbers in the question.\n"
+    "- Short sentences. One idea each. No paragraph longer than three lines.\n"
+    "- Define every word that is not everyday English the moment you use it.\n"
+    "- Cut everything that is not needed to understand this one thing. No extra context, no "
+    "background, no second example.\n"
+    "- Finish by asking her one small question to check it landed, about the step that is "
+    "most likely the one she is stuck on.\n"
+    "- Never say 'as I explained above' or 'as mentioned'. She read that and it did not work."
+)
+
+
 # Asked whether their own answer is right.
 CHECK_MODE = (
     "\n\n**They are asking you to check their answer, not to solve from scratch.**\n"
@@ -557,6 +576,14 @@ def generate_answer(
                 "The context holds questions from their textbook and the method the unit "
                 "teaches. Use it as a model for the kind of question to set."
                 + PRACTICE_MODE
+            )
+        elif wants == "simpler" and history:
+            user_prompt = (
+                f"Subject: {subject}\n"
+                f"Student question:\n{question}\n\n"
+                "Look back at what you told them in the conversation above. That explanation "
+                "did not land."
+                + SIMPLER_MODE
             )
         elif wants == "check":
             user_prompt = (

@@ -25,7 +25,10 @@ CASES = [
     ("sawal no 2", {"question": 2}),
     ("how do i do number 3 part iii", {"question": 3, "part": "iii", "intent": "solve"}),
     ("exercise 1.1 ke mcqs do", {"unit": 1, "exercise": "1.1", "content_type": "mcq", "intent": "list"}),
-    ("mujhe ye samajh nahi aya", {"language": "roman_urdu", "intent": "explain"}),
+    # "I didn't understand this" is a second attempt, not a first question.
+    ("mujhe ye samajh nahi aya", {"language": "roman_urdu", "intent": "simpler"}),
+    ("i still dont get it", {"intent": "simpler"}),
+    ("dobara asan tarike se batao", {"intent": "simpler", "language": "roman_urdu"}),
     ("yeh kaise hota hai", {"language": "roman_urdu"}),
     ("i don't understand negative exponents", {"intent": "explain"}),
     ("16^1/2 x 16^1/4 kaise solve karein", {"intent": "solve"}),

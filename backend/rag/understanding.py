@@ -31,7 +31,7 @@ from backend.rag.query_parser import parse_grade, parse_page, parse_query
 
 # What a question can be asking us to do. The old parser only had "which kind of content",
 # which cannot tell "solve question 2 for me" from "give me questions like question 2".
-INTENTS = ("solve", "explain", "practice", "list", "check")
+INTENTS = ("solve", "explain", "practice", "list", "check", "simpler")
 
 CONTENT_TYPES = ("exercise", "mcq", "numericals", "short_questions", "long_questions", "theory")
 
@@ -55,12 +55,13 @@ not say. Never guess a number they did not give.
   "grade": 9 or 10, only if they said which class.
   "content_type": one of "exercise", "mcq", "numericals", "short_questions",
       "long_questions", "theory". What kind of material they are pointing at.
-  "intent": one of "solve", "explain", "practice", "list", "check".
+  "intent": one of "solve", "explain", "practice", "list", "check", "simpler".
       "solve" - work this problem out for me.
       "explain" - teach me this idea, or tell me why.
       "practice" - give me questions to try.
       "list" - show me what is there.
       "check" - is my answer right.
+      "simpler" - I did not understand your last explanation, say it again more simply.
   "topic": a short English phrase naming the subject matter, for searching. Translate Roman
       Urdu and Urdu into English here. Null if they named no topic.
   "language": "english", "roman_urdu" or "urdu" - what they typed in.
@@ -131,6 +132,12 @@ _PART_LABEL = re.compile(r"(?i)\bpart\s*\(?([ivx]{1,4}|[a-h])\)?\b|\(\s*([ivx]{1
 
 # Words that say what the student wants done, in all three languages they write in.
 _WANTS = (
+    # First, because "I still don't understand, explain it again" contains the markers for
+    # explain as well, and the second time of asking is a different request from the first.
+    ("simpler", ("still don't", "still dont", "still not", "didn't understand", "dont get it",
+                 "don't get it", "not clear", "confusing", "simpler", "simplest", "easier",
+                 "go slower", "one more time", "samajh nahi", "samaj nahi", "samjh nahi",
+                 "phir se", "dobara", "asan", "aasan", "asaan")),
     ("practice", ("practice", "more like this", "one more", "aur do", "jaisa aur", "aur sawal",
                   "give me questions", "aur ek", "mashq karao", "aur practice")),
     ("check", ("is my answer", "am i right", "mera jawab", "sahi hai", "check karo", "correct hai")),
