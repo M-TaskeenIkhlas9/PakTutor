@@ -19,6 +19,10 @@ from backend.ingestion.embedder import get_chroma_db_path, get_collection_name
 
 # Unicode-aware tokenizer so Urdu queries tokenize as well as English ones.
 _TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
+# LaTeX command names are notation, not vocabulary. Left in, "\times" becomes the word
+# "times" on every maths page, so a student asking "how many times" matches all of them,
+# and "\frac" and "\leq" join the dictionary the spelling corrector works from.
+_LATEX_COMMAND = re.compile(r"\\[a-zA-Z]+")
 
 _K1 = 1.5
 _B = 0.75
@@ -31,7 +35,7 @@ _INDEX: Optional["Bm25Index"] = None
 # Parameters: text (str).
 # Returns: List[str] - tokens.
 def tokenize(text: str) -> List[str]:
-    return [t.lower() for t in _TOKEN_RE.findall(text or "")]
+    return [t.lower() for t in _TOKEN_RE.findall(_LATEX_COMMAND.sub(" ", text or ""))]
 
 
 class Bm25Index:
