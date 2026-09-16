@@ -381,7 +381,11 @@ def ask_question(
                 return {"answer": msg, "sources": [], "session_id": session_id}
         from backend.rag.retriever import _query_wants_exercise_block_only
 
-        if content_type == "numericals":
+        if intent.exercise and intent.question is None:
+            # A whole exercise runs over several pages. Six chunks held about two questions,
+            # which is exactly what a student got when she asked for all of them.
+            top_k = 30
+        elif content_type == "numericals":
             top_k = 15
         elif content_type == "short_questions":
             top_k = 15
@@ -401,6 +405,7 @@ def ask_question(
             chapter=chapter,
             content_type=content_type,
             grade=grade,
+            exercise=intent.exercise,
         )
         if not chunks:
             print(

@@ -223,6 +223,9 @@ def build_page_unit_map(pages: Sequence[Tuple[int, str]]) -> Dict[int, int]:
     candidates: List[Tuple[str, Dict[int, int]]] = []
     if len(openers) >= 2:
         candidates.append(("openers", _opener_map(ordered_pages, openers)))
+    exercises = _exercise_map(ordered_pages)
+    if len({unit for unit in exercises.values() if unit > 0}) >= 3:
+        candidates.append(("exercises", exercises))
     candidates.append(("sections", _fallback_monotonic_map(ordered_pages)))
 
     best_name, best_map, best_score = "", {}, (-1.0, -1.0)
@@ -236,6 +239,39 @@ def build_page_unit_map(pages: Sequence[Tuple[int, str]]) -> Dict[int, int]:
         flush=True,
     )
     return best_map
+
+
+# "EXERCISE 8.1" printed above a set of questions. The most reliable unit marker a maths
+# book has: it states the unit outright and cannot be confused with a section number or a
+# figure reference. These headings are set as graphics and the scanner loses most of them,
+# so this strategy only wins once the pages have been re-read by a vision model - which is
+# exactly when it should win.
+_EXERCISE_HEADING_RE = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*(\d{1,2})\.\d{1,2}\b")
+# The list of every exercise at the back of the book. It names them all on one page and so
+# says nothing about where any of them is.
+_INDEX_PAGE_LABELS = 3
+
+
+# What it does: Assigns units from the exercise headings printed through the book.
+# Parameters: pages (Sequence[Tuple[int, str]]).
+# Returns: Dict[int, int] - page number to unit, 0 before the first heading.
+def _exercise_map(pages: Sequence[Tuple[int, str]]) -> Dict[int, int]:
+    page_units: Dict[int, int] = {}
+    current = 0
+    for page, text in pages:
+        found = _EXERCISE_HEADING_RE.findall(text or "")
+        distinct = {int(u) for u in found if 1 <= int(u) <= MAX_UNITS}
+        if len(distinct) >= _INDEX_PAGE_LABELS:
+            # The back-of-book list: keep whatever unit was in force rather than jumping.
+            page_units[page] = current
+            continue
+        if distinct:
+            found_unit = max(distinct) if len(distinct) > 1 else next(iter(distinct))
+            # An exercise number never goes backwards inside a book.
+            if found_unit >= current:
+                current = found_unit
+        page_units[page] = current
+    return page_units
 
 
 # What it does: Assigns units by monotonic majority when a book has no opener pages.

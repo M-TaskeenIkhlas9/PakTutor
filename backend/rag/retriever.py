@@ -335,6 +335,51 @@ def _fetch_unit_chunks(
     return docs
 
 
+# What it does: Fetches every chunk belonging to one named exercise, in page order.
+# Parameters: subject (Optional[str]), exercise (str) - the label as printed, "8.1";
+#             grade (Optional[int]), limit (int).
+# Returns: List[Document] - the exercise from its heading to its end, or empty.
+#
+# "Exercise 8.1" is an address, not a topic. Searching for it by meaning lands on whichever
+# page of unit 8 reads most like the question, which is how asking for 8.1 returned 8.2 and
+# 8.3. The label is stamped on each chunk at ingest and carried across the pages an exercise
+# runs over, so it can simply be looked up.
+def _fetch_exercise_chunks(
+    subject: Optional[str],
+    exercise: str,
+    grade: Optional[int] = None,
+    limit: int = 400,
+) -> List[Document]:
+    clauses: List[Dict[str, Any]] = [{"exercise": {"$eq": str(exercise)}}]
+    if subject:
+        clauses.append({"subject": {"$eq": subject.lower()}})
+    if grade is not None:
+        clauses.append({"grade": {"$eq": int(grade)}})
+    where = clauses[0] if len(clauses) == 1 else {"$and": clauses}
+
+    try:
+        client = chromadb.PersistentClient(path=str(get_chroma_db_path()))
+        coll = client.get_collection(name=get_collection_name())
+        result = coll.get(where=where, include=["documents", "metadatas"], limit=limit)
+    except Exception:
+        return []
+
+    docs: List[Document] = []
+    for text, meta in zip(result.get("documents") or [], result.get("metadatas") or []):
+        if not text or len(text.strip()) < 20:
+            continue
+        if meta.get("answer_key"):
+            continue
+        docs.append(Document(page_content=text, metadata=dict(meta)))
+    docs.sort(
+        key=lambda d: (
+            int(d.metadata.get("page_number") or d.metadata.get("page_start") or 0),
+            int(d.metadata.get("chunk_index") or 0),
+        )
+    )
+    return docs
+
+
 # What it does: Groups page numbers into contiguous blocks so one unit's exercise MCQs stay together.
 # Parameters: pages (List[int]), max_gap (int).
 # Returns: List[List[int]].
@@ -485,6 +530,7 @@ def retrieve_relevant_chunks(
     chapter: Optional[int] = None,
     content_type: Optional[str] = None,
     grade: Optional[int] = None,
+    exercise: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     if not query or not query.strip():
         return []
@@ -531,8 +577,27 @@ def retrieve_relevant_chunks(
     def drop_answer_key(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         if content_type != "exercise":
             return records
-        kept = [r for r in records if not _is_answer_key(r.get("text", ""))]
+        # The back of the book names every exercise on one page, which is why it used to
+        # win a search for any of them. It is now marked at ingest, so it can be dropped
+        # on the label rather than by reading the text back.
+        kept = [
+            r
+            for r in records
+            if not (r.get("metadata") or {}).get("answer_key")
+            and not _is_answer_key(r.get("text", ""))
+        ]
         return kept or records
+
+    # A named exercise is an address. Answer it from the exercise itself, in the order the
+    # book prints it, rather than from whatever in the unit reads most like the question.
+    if exercise:
+        named = _fetch_exercise_chunks(subject, exercise, grade=grade)
+        if named:
+            label = f"exercise {exercise}"
+            return [
+                _format_retrieved_chunk(doc, 1.0 - idx * 0.001, label, relaxed=False)
+                for idx, doc in enumerate(named[:top_k])
+            ]
 
     # Listing intent: the student wants a whole block of questions from one unit.
     if chapter is not None and content_type in ("mcq", "short_questions", "long_questions", "numericals"):

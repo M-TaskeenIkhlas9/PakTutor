@@ -141,19 +141,31 @@ def build_llm_client():
 # default models allow a wider window; override with RAG_CONTEXT_CHARS if you hit rate limits.
 _MAX_CHARS_PER_CHUNK = int(os.getenv("RAG_CHUNK_CHARS", "1400"))
 _MAX_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_CONTEXT_CHARS", "7000"))
+# A whole exercise runs over several pages and all of it has to be in front of the model,
+# or it answers the questions it can see and silently drops the rest.
+_EXERCISE_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_EXERCISE_CONTEXT_CHARS", "18000"))
 _MCQ_CHARS_PER_CHUNK = int(os.getenv("RAG_MCQ_CHUNK_CHARS", "700"))
 _MCQ_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_MCQ_CONTEXT_CHARS", "8000"))
 
 
 # What it does: Turns retrieved chunks into a plain-text context block for the model prompt.
-# Parameters: context (List[Dict[str, Any]]) - retrieved chunks with metadata; mcq_mode (bool) - tighter caps for MCQ queries.
+# Parameters: context (List[Dict[str, Any]]) - retrieved chunks with metadata; mcq_mode
+#             (bool) - tighter caps for MCQ queries; whole_exercise (bool) - a wider budget,
+#             because an exercise has to arrive complete or its last questions vanish.
 # Returns: str - formatted context string including source hints for each chunk.
-def format_context(context: List[Dict[str, Any]], *, mcq_mode: bool = False) -> str:
+def format_context(
+    context: List[Dict[str, Any]], *, mcq_mode: bool = False, whole_exercise: bool = False
+) -> str:
     if not context:
         return "No textbook context was retrieved."
 
     max_chunk = _MCQ_CHARS_PER_CHUNK if mcq_mode else _MAX_CHARS_PER_CHUNK
-    max_total = _MCQ_TOTAL_CONTEXT_CHARS if mcq_mode else _MAX_TOTAL_CONTEXT_CHARS
+    if mcq_mode:
+        max_total = _MCQ_TOTAL_CONTEXT_CHARS
+    elif whole_exercise:
+        max_total = _EXERCISE_TOTAL_CONTEXT_CHARS
+    else:
+        max_total = _MAX_TOTAL_CONTEXT_CHARS
     parts: List[str] = []
     total = 0
     for idx, item in enumerate(context, start=1):
@@ -461,7 +473,14 @@ def generate_answer(
         parsed_type = intent.content_type if intent is not None else parse_query(question)[1]
         short_mode = parsed_type == "short_questions"
         mcq_mode = _student_wants_mcq_style(question)
-        context_text = format_context(context, mcq_mode=mcq_mode)
+        whole_exercise = bool(
+            intent is not None
+            and getattr(intent, "exercise", None)
+            and getattr(intent, "question", None) is None
+        )
+        context_text = format_context(
+            context, mcq_mode=mcq_mode, whole_exercise=whole_exercise
+        )
         system = (
             SYSTEM_PROMPT
             + "\n\n=== TEXTBOOK CONTEXT (ground all factual claims here; do not ignore) ===\n"
@@ -565,6 +584,17 @@ def generate_answer(
         working_out = single is not None or parsed_type in ("exercise", "numericals") or wants == "solve"
         if _is_maths(subject, context) and working_out and not mcq_mode:
             user_prompt += MATHS_TEACHING
+        if whole_exercise:
+            user_prompt += (
+                "\n\n**They asked for a whole exercise, so work through it in the printed "
+                "order, starting at question 1.**\n"
+                "- Do not reorder, and do not skip a question because it looks similar to "
+                "the one before.\n"
+                "- If you are running out of room, finish the question you are on properly "
+                "rather than starting another, then end with one line: "
+                "'Solved up to question N. Ask for the rest and I will carry on.'\n"
+                "- Never stop without that line, and never pretend the exercise ended early."
+            )
         # These two replace the prompt rather than adding to it. Appended, they lost every
         # time to the instruction above them: a block that says "solve every question in the
         # context" and one that says "do not solve it" cannot both be obeyed, and the model

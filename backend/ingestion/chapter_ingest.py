@@ -256,6 +256,29 @@ def split_short_questions_individually(text: str) -> List[str]:
     return out if out else ([text] if len(text) >= 40 else [])
 
 
+# "EXERCISE 8.1" as the book prints it above a set of questions. Until the maths pages were
+# re-read by a vision model these headings were mostly lost - they are set as styled
+# graphics, and the scanner found 3 of 13 in the class 9 book - which is why asking for
+# exercise 8.1 could only ever land on whatever page of unit 8 happened to look similar.
+EXERCISE_LABEL = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*(\d{1,2}\.\d{1,2})\b")
+
+# The list at the back of the book naming every exercise at once. It is the one place these
+# headings always survived the scan, so it used to win every search for one.
+_INDEX_PAGE_LABELS = 3
+
+
+# What it does: Reads the exercise headings printed on one page.
+# Parameters: text (str) - the page.
+# Returns: Tuple[List[str], bool] - the labels in the order printed, and whether this page
+#          is the back-of-book list rather than an exercise itself.
+def exercise_labels_on(text: str):
+    labels = []
+    for label in EXERCISE_LABEL.findall(text or ""):
+        if label not in labels:
+            labels.append(label)
+    return labels, len(labels) >= _INDEX_PAGE_LABELS
+
+
 # What it does: Builds metadata for a chunk from one PDF page.
 # Parameters: chapter, page_num, subject, source_file, content_type, total_pages.
 # Returns: Dict.
@@ -520,6 +543,10 @@ def ingest_pdf_chapter_aware(
     total_pages = max(page_units) if page_units else len(pages)
     source_file = pdf_path.name
     previous_was_mcq = False
+    # An exercise runs over several pages and only the first carries the heading, so the
+    # label in force is carried forward until another heading replaces it.
+    exercise_in_force: Optional[str] = None
+    unit_of_exercise: Optional[int] = None
 
     for page_number, raw_text in pages:
         text = clean_text(raw_text)
@@ -528,6 +555,28 @@ def ingest_pdf_chapter_aware(
             continue
 
         unit = page_units.get(page_number, 0)
+
+        labels, is_index_page = exercise_labels_on(text)
+        if is_index_page:
+            # The answers at the back name every exercise on one page. It is not any of them.
+            exercise_in_force = None
+            unit_of_exercise = None
+        elif labels:
+            exercise_in_force = labels[-1]
+            try:
+                unit_of_exercise = int(exercise_in_force.split(".")[0])
+            except ValueError:
+                unit_of_exercise = None
+        elif unit_of_exercise is not None and unit not in (0, unit_of_exercise):
+            # A new unit began without a heading; the old exercise does not reach into it.
+            exercise_in_force = None
+            unit_of_exercise = None
+
+        # "EXERCISE 8.1" says which unit this is more reliably than any heuristic reading of
+        # the page. Where the two disagree the printed heading wins.
+        if unit_of_exercise is not None:
+            unit = unit_of_exercise
+
         before = len(all_documents)
 
         # An MCQ block often runs onto the next page without repeating its heading.
@@ -556,6 +605,10 @@ def ingest_pdf_chapter_aware(
         for doc in added:
             if title:
                 doc.metadata["unit_title"] = title
+            if exercise_in_force:
+                doc.metadata["exercise"] = exercise_in_force
+            if is_index_page:
+                doc.metadata["answer_key"] = True
             doc.metadata["chunk_index"] = len(all_documents) - len(added) + added.index(doc)
 
         page_is_mcq = any(d.metadata.get("content_type") == "mcq" for d in added)
