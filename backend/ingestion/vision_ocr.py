@@ -29,7 +29,7 @@ load_dotenv(_backend_dir / ".env")
 # Groq says exactly how long to wait: "Please try again in 3.36s", and sets Retry-After.
 # Guessing instead - 20s, then 40s, then 60s - wastes most of a run waiting for a window
 # that reopened seconds after the refusal, and then gives up while the key is still good.
-_RETRY_IN = re.compile(r"try again in ([\d.]+)\s*s", re.IGNORECASE)
+_RETRY_IN = re.compile(r"try again in (?:(\d+)m)?([\d.]+)?s", re.IGNORECASE)
 
 
 class _Refusal:
@@ -53,7 +53,12 @@ def _wait_for(exc) -> float:
         body = ""
     match = _RETRY_IN.search(body)
     if match:
-        return min(120.0, max(1.0, float(match.group(1)) + 0.75))
+        minutes = float(match.group(1) or 0)
+        seconds = float(match.group(2) or 0)
+        # Two minutes is plenty for a per-minute limit. A daily one is reported in minutes
+        # and the caller decides whether to sit it out, so it is passed through whole.
+        total = minutes * 60 + seconds + 0.75
+        return total if minutes else min(120.0, max(1.0, total))
     header = (exc.headers or {}).get("retry-after") if getattr(exc, "headers", None) else None
     try:
         return min(120.0, max(1.0, float(header)))
@@ -62,7 +67,16 @@ def _wait_for(exc) -> float:
 
 
 class DailyBudgetSpent(Exception):
-    """The free tier's tokens-per-day allowance is gone; nothing to do but come back."""
+    """The free tier's tokens-per-day allowance is gone for now.
+
+    The allowance is a rolling window rather than a midnight reset, so it refills at the
+    rate it was spent and the message says when there will be room again. A run that can
+    afford to wait should; a person watching one should be told instead.
+    """
+
+    def __init__(self, body: str, wait_seconds: float = 0.0) -> None:
+        super().__init__(body)
+        self.wait_seconds = wait_seconds
 
 
 # Groq distinguishes the two in the message, and they call for opposite responses: a
@@ -280,7 +294,7 @@ def transcribe_page(
                 if exc.code == 429:
                     body = exc.read().decode(errors="replace")
                     if _DAILY_LIMIT.search(body):
-                        raise DailyBudgetSpent(body) from exc
+                        raise DailyBudgetSpent(body, _wait_for(_Refusal(body, exc.headers))) from exc
                     exc = _Refusal(body, exc.headers)
                     # A rate limit is a wait, not a fault, so it does not spend an attempt.
                     # The tier reserves the whole output budget up front, which holds this

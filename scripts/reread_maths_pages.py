@@ -91,9 +91,12 @@ def pages_to_read(pdf_name: str, scope: str) -> list:
 
 # What it does: Re-reads one book and stores each page as it arrives.
 # Parameters: pdf_name (str), scope (str), limit (Optional[int]), pause (float) - seconds
-#             between pages, to stay inside the free tier's rate limit.
+#             between pages, to stay inside the free tier's rate limit; patient (bool) -
+#             wait out the daily allowance rather than stopping when it runs out.
 # Returns: Tuple[int, int] - pages read, pages that failed.
-def reread_book(pdf_name: str, *, scope: str, limit=None, pause: float = 20.0):
+def reread_book(
+    pdf_name: str, *, scope: str, limit=None, pause: float = 20.0, patient: bool = False
+):
     pdf_path = TEXTBOOKS / pdf_name
     if not pdf_path.exists():
         print(f"  {pdf_name}: not on the shelf, skipping")
@@ -111,13 +114,24 @@ def reread_book(pdf_name: str, *, scope: str, limit=None, pause: float = 20.0):
     for index, number in enumerate(targets, start=1):
         try:
             text = transcribe_page(pdf_path, number, attempts=5, prompt=MATHS_PROMPT)
-        except DailyBudgetSpent:
+        except DailyBudgetSpent as spent:
+            if not patient:
+                print(
+                    f"\n  The day's token allowance is spent after {read} page(s). "
+                    "Everything read so far is saved; run this again later to carry on.",
+                    flush=True,
+                )
+                raise
+            # The allowance refills as it ages out, so an unattended run waits rather than
+            # stopping: the pages left are worth more than the hours.
+            wait = max(60.0, min(spent.wait_seconds or 1800.0, 3600.0))
             print(
-                f"\n  The day's token allowance is spent after {read} page(s). "
-                "Everything read so far is saved; run this again tomorrow to carry on.",
+                f"  allowance spent after {read} page(s); waiting {wait / 60:.0f}m for it "
+                "to refill",
                 flush=True,
             )
-            raise
+            time.sleep(wait)
+            continue
         if text:
             save_page(pdf_path, number, text, prompt_kind="maths")
             read += 1
@@ -144,6 +158,11 @@ def main() -> None:
     parser.add_argument("--scope", choices=("exercises", "all"), default="exercises")
     parser.add_argument("--limit", type=int, help="stop after this many pages per book")
     parser.add_argument("--pause", type=float, default=20.0, help="seconds between pages")
+    parser.add_argument(
+        "--patient",
+        action="store_true",
+        help="wait for the daily allowance to refill instead of stopping",
+    )
     args = parser.parse_args()
 
     books = args.book or list(MATHS_BOOKS)
@@ -151,7 +170,11 @@ def main() -> None:
     for pdf_name in books:
         try:
             read, failed = reread_book(
-                pdf_name, scope=args.scope, limit=args.limit, pause=args.pause
+                pdf_name,
+                scope=args.scope,
+                limit=args.limit,
+                pause=args.pause,
+                patient=args.patient,
             )
         except DailyBudgetSpent:
             break

@@ -1,0 +1,9 @@
+{
+ "source_file": "mathematics_10.pdf",
+ "pages": {
+  "25": "I have Learnt\n\n*   Recognizing complex numbers, and conjugate and modulus of a complex numbers.\n*   Applying basic operations on complex numbers.\n*   Defining commutative laws, associative laws and distributive laws for complex numbers.\n*   Recognizing additive and multiplicative identity and finding additive and multiplicative inverse of complex numbers.\n*   Finding real and imaginary parts of $\\left(\\frac{x_1+iy_1}{x_2+iy_2}\\right)^n$ for $n = \\pm 1, \\pm 2, ...$\n*   Finding solution of equations having complex values.\n*   Applying the geometric interpretation of a complex numbers.\n*   Solving daily life problems involving complex numbers.\n\nMISCELLANEOUS EXERCISE-1\n\n1.  Tick the correct option.\n\ni.  $\\sqrt{-1}$ is equal to:\na.  $1$\nb.  $-1$\nc.  $i$\nd.  $-i$\n\nii. If $x < 0$, then $\\sqrt{x}$ is :\na.  Real\nb.  Complex\nc.  Irrational\nd.  Rational\n\niii. Conjugate of $\\sqrt{x} - i\\sqrt{y}$ is:\na.  $\\sqrt{x} + i\\sqrt{y}$\nb.  $x - iy$\nc.  $x - y$\nd.  $x + iy$\n\niv. If $z = x + iy$, then $z\\bar{z}$ is :\na.  Imaginary\nb.  Complex\nc.  Non-negative number\nd.  Negative number\n\nv.  $\\sqrt{-25} + \\sqrt[3]{8}$ is equal to:\na.  $-5 + \\sqrt{8}$\nb.  $2 + 5i$\nc.  $-5 + 2i$\nd.  $2\\sqrt{2} + 5i$\n\nvi. $1 + (-i)^9 = ?$\na.  $1 + i$\nb.  $1 + \\sqrt{-1}$\nc.  $1 - i$\nd.  $1 - i$\n\nvii. $\\frac{2}{1-i} = ?$\na.  $\\frac{1+i}{2}$\nb.  $\\frac{(1+i)^2}{2}$\nc.  $1 - i$\nd.  $1 + i$\n\nviii. $(-xi)^{19} = ?$\na.  $-x^{19}i$\nb.  $x^{19}i$\nc.  $-i^{19}$\nd.  $-x^{19}$\n\nUnit-01: Complex Numbers\n25\nNational Book Foundation"
+ },
+ "prompt_kind": {
+  "25": "maths"
+ }
+}
