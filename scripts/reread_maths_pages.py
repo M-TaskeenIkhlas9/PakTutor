@@ -52,12 +52,44 @@ _MCQ_MARKER = re.compile(r"(?i)(?:encircle|tick|choose|multiple\s+choice|\(\s*[a
 _OPENS_QUESTIONS = re.compile(
     r"(?im)^\s*(?:1\s*[.)]\s+\S|exercise\b|review\s+exercise\b|miscellaneous\b)"
 )
+# The heading a student's request has to match, as the scanner managed to read it.
+_HEADING_SURVIVED = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*\d{1,2}\.\d(?!\d)")
+
+
+# What it does: Counts the lines a scan left unreadable.
+# Parameters: text (str) - the page as the scanner read it.
+# Returns: int.
+def damaged_lines(text: str) -> int:
+    count = 0
+    for line in (text or "").splitlines():
+        words = line.split()
+        if not words:
+            continue
+        short = sum(1 for word in words if len(word) <= 2 and not word.isdigit())
+        if len(words) >= 4 and short / len(words) > 0.5:
+            count += 1
+    return count
+
+
+# What it does: Says whether a page is worth spending a call on.
+# Parameters: text (str) - the page as the scanner read it.
+# Returns: bool.
+#
+# An image costs the same whatever its size - measured at 1807 tokens for widths of 1200,
+# 800 and 600 alike - so the only way to spend less is to send fewer pages. A page whose
+# text is sound and whose heading survived has nothing left to recover, and skipping those
+# takes the remaining work from two and a half days to about one.
+def worth_a_call(text: str) -> bool:
+    if damaged_lines(text) >= 2:
+        return True
+    return bool(_OPENS_QUESTIONS.search(text or "") and not _HEADING_SURVIVED.search(text or ""))
 
 
 # What it does: Finds the pages of a book that carry questions.
-# Parameters: pdf_name (str), scope (str) - "exercises" or "all".
+# Parameters: pdf_name (str), scope (str) - "exercises" or "all"; only_if_needed (bool) -
+#             leave out pages the scanner already read cleanly.
 # Returns: List[int] - page numbers in order.
-def pages_to_read(pdf_name: str, scope: str) -> list:
+def pages_to_read(pdf_name: str, scope: str, only_if_needed: bool = True) -> list:
     pages = load_cache(TEXTBOOKS / pdf_name) or {}
     numbers = sorted(int(n) for n in pages)
     if scope == "all":
@@ -80,6 +112,10 @@ def pages_to_read(pdf_name: str, scope: str) -> list:
     # a student can ask for by name. But a heading with nothing readable under it is no use,
     # so each opening page brings the pages its questions run onto with it, and the exercises
     # are completed one at a time rather than all of them left half-read.
+    if only_if_needed:
+        wanted = {page for page in wanted if worth_a_call(pages.get(str(page), ""))}
+        opens &= wanted
+
     ordered = []
     for opener in sorted(opens):
         for page in range(opener, opener + 3):
@@ -95,7 +131,13 @@ def pages_to_read(pdf_name: str, scope: str) -> list:
 #             wait out the daily allowance rather than stopping when it runs out.
 # Returns: Tuple[int, int] - pages read, pages that failed.
 def reread_book(
-    pdf_name: str, *, scope: str, limit=None, pause: float = 20.0, patient: bool = False
+    pdf_name: str,
+    *,
+    scope: str,
+    limit=None,
+    pause: float = 20.0,
+    patient: bool = False,
+    only_if_needed: bool = True,
 ):
     pdf_path = TEXTBOOKS / pdf_name
     if not pdf_path.exists():
@@ -103,7 +145,9 @@ def reread_book(
         return 0, 0
 
     already = pages_done(pdf_path)
-    targets = [p for p in pages_to_read(pdf_name, scope) if p not in already]
+    targets = [
+        p for p in pages_to_read(pdf_name, scope, only_if_needed) if p not in already
+    ]
     if limit:
         targets = targets[:limit]
 
@@ -159,6 +203,11 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="stop after this many pages per book")
     parser.add_argument("--pause", type=float, default=20.0, help="seconds between pages")
     parser.add_argument(
+        "--everything",
+        action="store_true",
+        help="read every exercise page, not only the ones the scanner made a mess of",
+    )
+    parser.add_argument(
         "--patient",
         action="store_true",
         help="wait for the daily allowance to refill instead of stopping",
@@ -175,6 +224,7 @@ def main() -> None:
                 limit=args.limit,
                 pause=args.pause,
                 patient=args.patient,
+                only_if_needed=not args.everything,
             )
         except DailyBudgetSpent:
             break
