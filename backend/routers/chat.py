@@ -55,6 +55,26 @@ class ChatResponse(BaseModel):
     conversation_id: int | None = None
 
 
+# Words that say which kind of trouble it is, read off the failure rather than guessed.
+_OUT_OF_ALLOWANCE = ("allowance", "tokens per day", "tpd", "quota")
+_CANNOT_REACH = ("connection", "timed out", "timeout", "temporarily unavailable", "502", "503")
+
+
+# What it does: Turns a failure into something a student can act on.
+# Parameters: exc (Exception) - whatever went wrong.
+# Returns: str - one or two sentences, in the app's voice.
+def _trouble_message(exc: Exception) -> str:
+    text = str(exc).lower()
+    if any(marker in text for marker in _OUT_OF_ALLOWANCE):
+        return (
+            "The free daily allowance for answering questions is used up. It refills "
+            "through the day, so try again in a little while — your progress is saved."
+        )
+    if any(marker in text for marker in _CANNOT_REACH):
+        return "I could not reach the tutor just now. Ask again in a moment."
+    return "Something went wrong answering that. Ask again, or word it differently."
+
+
 # What it does: Handles POST /api/chat to answer a student question with textbook-grounded context.
 # Parameters: payload (ChatRequest) - question, subject, and session id sent by frontend.
 # Returns: ChatResponse - answer text, sources with page and subject only, and session id.
@@ -119,5 +139,12 @@ def post_chat(payload: ChatRequest) -> ChatResponse:
             session_id=str(result.get("session_id", payload.session_id)),
             conversation_id=conversation_id,
         )
+    except HTTPException:
+        raise
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Failed to process chat request: {exc}") from exc
+        # What went wrong is for the log; what to do about it is for the student. She was
+        # being shown "Set GROQ_CHAT_MODEL in backend/.env to a live model id" when the
+        # network dropped, which tells her nothing she can act on and looks like she broke
+        # something.
+        print(f"[PakTutor chat] {type(exc).__name__}: {exc}", flush=True)
+        raise HTTPException(status_code=503, detail=_trouble_message(exc)) from exc
