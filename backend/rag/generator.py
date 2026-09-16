@@ -712,7 +712,7 @@ def generate_answer(
                     if resume_from is not None
                     else "order, starting at the first question shown.**\n"
                 )
-                "- Do not reorder, and do not skip a question because it looks similar to "
+                + "- Do not reorder, and do not skip a question because it looks similar to "
                 "the one before.\n"
                 "- **Answer at most four questions in this reply.** There is not room for a "
                 "long exercise in one go, and four worked properly is worth more than eight "
