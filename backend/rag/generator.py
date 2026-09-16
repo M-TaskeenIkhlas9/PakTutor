@@ -9,7 +9,12 @@ from typing import Any, Dict, List, Literal, Optional
 
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from backend.rag.llm import DailyLimitReached, build_chat_client, invoke_chat
+from backend.rag.llm import (
+    DailyLimitReached,
+    RequestTooLarge,
+    build_chat_client,
+    invoke_chat,
+)
 
 from backend.rag.query_parser import parse_query
 
@@ -143,7 +148,11 @@ _MAX_CHARS_PER_CHUNK = int(os.getenv("RAG_CHUNK_CHARS", "1400"))
 _MAX_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_CONTEXT_CHARS", "7000"))
 # A whole exercise runs over several pages and all of it has to be in front of the model,
 # or it answers the questions it can see and silently drops the rest.
-_EXERCISE_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_EXERCISE_CONTEXT_CHARS", "18000"))
+# The free tier allows 8000 tokens for a whole request - prompt plus the room reserved for
+# the reply - and rejects anything larger outright. A wider budget than this got a 500 back
+# instead of an answer. It is why a long exercise genuinely cannot be finished in one reply
+# here, and why saying where it stopped matters.
+_EXERCISE_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_EXERCISE_CONTEXT_CHARS", "9000"))
 _MCQ_CHARS_PER_CHUNK = int(os.getenv("RAG_MCQ_CHUNK_CHARS", "700"))
 _MCQ_TOTAL_CONTEXT_CHARS = int(os.getenv("RAG_MCQ_CONTEXT_CHARS", "8000"))
 
@@ -372,6 +381,65 @@ def language_directive(question: str) -> str:
 # human or otherwise, is skipping the step the student is actually stuck on: a strong
 # student fills that gap silently and never notices, a weak one stops dead. So the rule is
 # one move per line with the reason attached, and no word that papers over a missing step.
+
+
+
+# What it does: Asks the model, shrinking the passages and trying again when the request is
+#               refused for size rather than answered.
+# Parameters: system (str) - instructions and context; user_prompt (str); history; context
+#             (List[Dict]) - the passages, to rebuild smaller; mcq_mode, whole_exercise
+#             (bool) - which budget the context was built on; reply_room (int) - max tokens.
+# Returns: str - the answer.
+#
+# The cap counts the prompt and the room reserved for the reply together, and a request over
+# it is rejected outright rather than truncated. Without this the student saw a server error
+# instead of an answer - the one outcome worse than a short one.
+def _answer_within_the_cap(
+    system: str,
+    user_prompt: str,
+    history,
+    context: List[Dict[str, Any]],
+    mcq_mode: bool,
+    whole_exercise: bool,
+    reply_room: int,
+) -> str:
+    heading = "\n\n=== TEXTBOOK CONTEXT (ground all factual claims here; do not ignore) ===\n"
+    base_system = system.split(heading)[0]
+    passages = list(context or [])
+
+    last_error: Optional[Exception] = None
+    for attempt in range(3):
+        try:
+            return invoke_chat(
+                [
+                    SystemMessage(content=system),
+                    *build_history_messages(history),
+                    HumanMessage(content=user_prompt),
+                ],
+                temperature=0.25,
+                max_tokens=reply_room,
+            )
+        except DailyLimitReached:
+            raise
+        except RequestTooLarge as exc:
+            last_error = exc
+            # Cut the passages hard - they are in relevance order, so the tail goes first -
+            # and leave the reply room alone. These models spend part of their budget
+            # thinking before they answer, so trimming it produced a two-line reply where
+            # a shorter context would have produced a whole one.
+            passages = passages[: max(3, len(passages) // 2)]
+            system = base_system + heading + format_context(
+                passages, mcq_mode=mcq_mode, whole_exercise=whole_exercise
+            )
+            print(
+                f"[PakTutor LLM] request over the tier cap; retrying with "
+                f"{len(passages)} passage(s) and {reply_room} reply tokens.",
+                flush=True,
+            )
+
+    raise RuntimeError(f"Failed to generate answer from Groq model: {last_error}")
+
+
 # What it does: True when the answer is going to contain mathematics worth slowing down for.
 # Parameters: subject (str) - the tab the student is on; context (List[Dict]) - the passages.
 # Returns: bool.
@@ -587,13 +655,18 @@ def generate_answer(
         if whole_exercise:
             user_prompt += (
                 "\n\n**They asked for a whole exercise, so work through it in the printed "
-                "order, starting at question 1.**\n"
+                "order, starting at the first question shown.**\n"
                 "- Do not reorder, and do not skip a question because it looks similar to "
                 "the one before.\n"
-                "- If you are running out of room, finish the question you are on properly "
-                "rather than starting another, then end with one line: "
-                "'Solved up to question N. Ask for the rest and I will carry on.'\n"
-                "- Never stop without that line, and never pretend the exercise ended early."
+                "- **Answer at most four questions in this reply.** There is not room for a "
+                "long exercise in one go, and four worked properly is worth more than eight "
+                "cut off half way. Better still, stop sooner if the ones you have done are "
+                "long.\n"
+                "- Then end with exactly this line and nothing after it: "
+                "'**Solved up to question N.** Say \"next\" and I will carry on from "
+                "question N+1.'\n"
+                "- Never stop without that line, and never pretend the exercise ended where "
+                "you stopped."
             )
         # These two replace the prompt rather than adding to it. Appended, they lost every
         # time to the instruction above them: a block that says "solve every question in the
@@ -654,14 +727,11 @@ def generate_answer(
         # student wrote in.
         user_prompt += language_directive(question)
 
-        return invoke_chat(
-            [
-                SystemMessage(content=system),
-                *build_history_messages(history),
-                HumanMessage(content=user_prompt),
-            ],
-            temperature=0.25,
-            max_tokens=4096,
+        # A whole exercise is the one request that can outgrow the tier's per-request cap.
+        # Reserving less room for the reply leaves more for the questions themselves.
+        reply_room = 3000 if whole_exercise else 4096
+        return _answer_within_the_cap(
+            system, user_prompt, history, context, mcq_mode, whole_exercise, reply_room
         )
     except DailyLimitReached:
         raise

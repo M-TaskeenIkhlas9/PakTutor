@@ -260,7 +260,11 @@ def split_short_questions_individually(text: str) -> List[str]:
 # re-read by a vision model these headings were mostly lost - they are set as styled
 # graphics, and the scanner found 3 of 13 in the class 9 book - which is why asking for
 # exercise 8.1 could only ever land on whatever page of unit 8 happened to look similar.
-EXERCISE_LABEL = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*(\d{1,2}\.\d{1,2})\b")
+# Every exercise in these books is numbered with a single digit after the dot - 8.1 to 8.6,
+# never 8.25. A scan that reads "Exercise 4.25" has bled a page number or a figure label into
+# the heading, and a wrong label carried across the rest of a unit is worse than none, so a
+# following digit rejects the match outright.
+EXERCISE_LABEL = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*(\d{1,2}\.\d)(?!\d)")
 
 # The list at the back of the book naming every exercise at once. It is the one place these
 # headings always survived the scan, so it used to win every search for one.

@@ -32,6 +32,17 @@ load_dotenv(_backend_dir / ".env")
 _RETRY_IN = re.compile(r"try again in ([\d.]+)\s*s", re.IGNORECASE)
 
 
+class _Refusal:
+    """A 429 whose body has already been read, so _wait_for can still see it."""
+
+    def __init__(self, body: str, headers) -> None:
+        self._body = body
+        self.headers = headers
+
+    def read(self) -> bytes:
+        return self._body.encode()
+
+
 # What it does: Reads how long to wait out of a rate-limit refusal.
 # Parameters: exc (urllib.error.HTTPError) - the 429.
 # Returns: float - seconds to sleep, at least one and never more than two minutes.
@@ -50,6 +61,15 @@ def _wait_for(exc) -> float:
         return 20.0
 
 
+class DailyBudgetSpent(Exception):
+    """The free tier's tokens-per-day allowance is gone; nothing to do but come back."""
+
+
+# Groq distinguishes the two in the message, and they call for opposite responses: a
+# per-minute limit reopens in seconds, the daily one not until tomorrow.
+_DAILY_LIMIT = re.compile(r"tokens per day|\bTPD\b", re.IGNORECASE)
+
+
 class _Truncated(Exception):
     """The model ran out of output budget part way through a page."""
 
@@ -59,8 +79,10 @@ class _Truncated(Exception):
 
 
 _ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
-# Only these accept images; the list is checked against /v1/models when it changes.
-VISION_MODELS = ("qwen/qwen3.8-27b", "qwen/qwen3.6-27b")
+# Only these accept images; the list is checked against /v1/models when it changes. As of
+# now Qwen is the only one Groq offers, and it is also the app's chat model, so reading
+# pages and answering questions draw on the same daily allowance.
+VISION_MODELS = ("qwen/qwen3.8-27b",)
 _RENDER_WIDTH = 1200
 # Groq's free tier enforces 1000 output tokens per minute and refuses a request that asks
 # for more before running it — waiting does not help, the request has to be smaller. A
@@ -256,6 +278,10 @@ def transcribe_page(
                 continue
             except urllib.error.HTTPError as exc:
                 if exc.code == 429:
+                    body = exc.read().decode(errors="replace")
+                    if _DAILY_LIMIT.search(body):
+                        raise DailyBudgetSpent(body) from exc
+                    exc = _Refusal(body, exc.headers)
                     # A rate limit is a wait, not a fault, so it does not spend an attempt.
                     # The tier reserves the whole output budget up front, which holds this
                     # to about one page a minute however quickly the model replies.

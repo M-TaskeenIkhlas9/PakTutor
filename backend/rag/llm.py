@@ -20,19 +20,36 @@ load_dotenv(_backend_dir / ".env")
 
 # Ordered preference list. First entry is the default; later entries are used only
 # when an earlier one is retired or refuses the request.
+# Qwen is the only model on this tier that accepts images, so it is the only one that can
+# read a textbook page - and its daily allowance is separate from everything else's. Having
+# it answer questions as well meant normal use ate the budget the page reader needed, and
+# in practice most answers were already falling through to gpt-oss-120b. So answering leads
+# with gpt-oss and Qwen keeps its allowance for the pages only it can read.
 DEFAULT_CHAT_MODELS = (
-    "qwen/qwen3.8-27b",
-    "qwen/qwen3.6-27b",
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
 )
 
 class DailyLimitReached(RuntimeError):
     """The free tier's token allowance is spent for today, on every candidate model."""
 
 
+class RequestTooLarge(RuntimeError):
+    """The request exceeds what this tier allows in one call, prompt and reply together.
+
+    This is not a fault in the model and trying a different one does not help - every model
+    on the tier refuses the same request, and the weaker ones refuse it with less room to
+    spare. The caller has to send less.
+    """
+
+
 # Groq errors that mean "wait", not "this is broken".
 _RATE_LIMIT_MARKERS = ("rate limit", "429", "tokens per day", "tpd", "quota")
+# Refused for size, not for load. The distinction matters: moving to the next model sends
+# the same oversized request to a model with a smaller allowance, which is how a question
+# that needed a shorter context got answered by the weakest model instead.
+_TOO_LARGE_MARKERS = ("413", "request too large", "tokens per minute")
 
 # Groq errors that mean "this model id is dead" rather than "this request was bad".
 _MODEL_DEAD_MARKERS = (
@@ -151,6 +168,9 @@ def invoke_chat(
                 return content
             errors.append(f"{model}: empty response")
         except Exception as exc:
+            text = str(exc).lower()
+            if any(marker in text for marker in _TOO_LARGE_MARKERS):
+                raise RequestTooLarge(str(exc)) from exc
             errors.append(f"{model}: {exc}")
             if any(marker in str(exc).lower() for marker in _RATE_LIMIT_MARKERS):
                 rate_limited += 1

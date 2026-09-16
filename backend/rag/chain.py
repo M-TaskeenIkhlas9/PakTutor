@@ -382,9 +382,11 @@ def ask_question(
         from backend.rag.retriever import _query_wants_exercise_block_only
 
         if intent.exercise and intent.question is None:
-            # A whole exercise runs over several pages. Six chunks held about two questions,
-            # which is exactly what a student got when she asked for all of them.
-            top_k = 30
+            # A whole exercise runs over several pages, and six chunks held about two
+            # questions - which is exactly what a student got when she asked for all of
+            # them. The tier's per-request cap limits how far this can go; the generator
+            # trims further if even this does not fit.
+            top_k = 14
         elif content_type == "numericals":
             top_k = 15
         elif content_type == "short_questions":

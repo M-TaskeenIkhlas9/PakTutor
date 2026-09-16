@@ -371,13 +371,21 @@ def _fetch_exercise_chunks(
         if meta.get("answer_key"):
             continue
         docs.append(Document(page_content=text, metadata=dict(meta)))
-    docs.sort(
-        key=lambda d: (
-            int(d.metadata.get("page_number") or d.metadata.get("page_start") or 0),
-            int(d.metadata.get("chunk_index") or 0),
+    # The label runs from its heading to the next one, so it also covers the teaching that
+    # follows the last question. That text is worth having - it holds the method - but it
+    # must not crowd out the questions when the list is trimmed to fit, so the questions
+    # come first and the rest follows, each in printed order.
+    def in_printed_order(doc: Document):
+        return (
+            int(doc.metadata.get("page_number") or doc.metadata.get("page_start") or 0),
+            int(doc.metadata.get("chunk_index") or 0),
         )
-    )
-    return docs
+
+    questions = [d for d in docs if d.metadata.get("content_type") in ("exercise", "mcq")]
+    rest = [d for d in docs if d.metadata.get("content_type") not in ("exercise", "mcq")]
+    questions.sort(key=in_printed_order)
+    rest.sort(key=in_printed_order)
+    return questions + rest
 
 
 # What it does: Groups page numbers into contiguous blocks so one unit's exercise MCQs stay together.

@@ -28,11 +28,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from backend.ingestion.ocr_cache import load_cache  # noqa: E402
-from backend.ingestion.vision_ocr import MATHS_PROMPT, transcribe_page  # noqa: E402
+from backend.ingestion.vision_ocr import (  # noqa: E402
+    MATHS_PROMPT,
+    DailyBudgetSpent,
+    transcribe_page,
+)
 from backend.ingestion.vision_pages import pages_done, save_page  # noqa: E402
 
 TEXTBOOKS = Path(__file__).resolve().parent.parent / "backend" / "data" / "textbooks"
-MATHS_BOOKS = ("mathematics_9.pdf", "mathematics_10.pdf")
+# Class 10 first: its unit map scores 29% agreement against 97% for class 9, and the
+# exercise headings this recovers are what fixes it.
+MATHS_BOOKS = ("mathematics_10.pdf", "mathematics_9.pdf")
 
 # How a page announces that questions follow. Kept loose because the OCR of these very pages
 # is the thing we do not trust: "EXERCISE" survives more often than the questions under it.
@@ -40,6 +46,12 @@ _EXERCISE_HEADING = re.compile(
     r"(?i)\b(?:exercise|excercise|exercse|review\s+exercise|miscellaneous)\b"
 )
 _MCQ_MARKER = re.compile(r"(?i)(?:encircle|tick|choose|multiple\s+choice|\(\s*[abcd]\s*\))")
+# A page that opens a set of questions is where the "EXERCISE 8.1" heading sits, and that
+# heading is the thing a student's request has to match. The free tier allows roughly 66
+# pages a day, so which pages go first decides what works tomorrow rather than next week.
+_OPENS_QUESTIONS = re.compile(
+    r"(?im)^\s*(?:1\s*[.)]\s+\S|exercise\b|review\s+exercise\b|miscellaneous\b)"
+)
 
 
 # What it does: Finds the pages of a book that carry questions.
@@ -52,15 +64,29 @@ def pages_to_read(pdf_name: str, scope: str) -> list:
         return numbers
 
     wanted = set()
+    opens = set()
     for number in numbers:
         text = pages[str(number)] or ""
         if _EXERCISE_HEADING.search(text) or len(_MCQ_MARKER.findall(text)) >= 4:
             wanted.add(number)
+            if _OPENS_QUESTIONS.search(text):
+                opens.add(number)
             # An exercise rarely ends where it starts. Take the page after it too, unless
             # that page opens a fresh section of its own.
             if number + 1 in numbers:
                 wanted.add(number + 1)
-    return sorted(wanted)
+
+    # Pages that start an exercise go first, because a recovered heading is a whole exercise
+    # a student can ask for by name. But a heading with nothing readable under it is no use,
+    # so each opening page brings the pages its questions run onto with it, and the exercises
+    # are completed one at a time rather than all of them left half-read.
+    ordered = []
+    for opener in sorted(opens):
+        for page in range(opener, opener + 3):
+            if page in wanted and page not in ordered:
+                ordered.append(page)
+    ordered.extend(page for page in sorted(wanted) if page not in ordered)
+    return ordered
 
 
 # What it does: Re-reads one book and stores each page as it arrives.
@@ -83,7 +109,15 @@ def reread_book(pdf_name: str, *, scope: str, limit=None, pause: float = 20.0):
     started = time.time()
 
     for index, number in enumerate(targets, start=1):
-        text = transcribe_page(pdf_path, number, attempts=5, prompt=MATHS_PROMPT)
+        try:
+            text = transcribe_page(pdf_path, number, attempts=5, prompt=MATHS_PROMPT)
+        except DailyBudgetSpent:
+            print(
+                f"\n  The day's token allowance is spent after {read} page(s). "
+                "Everything read so far is saved; run this again tomorrow to carry on.",
+                flush=True,
+            )
+            raise
         if text:
             save_page(pdf_path, number, text, prompt_kind="maths")
             read += 1
@@ -115,9 +149,12 @@ def main() -> None:
     books = args.book or list(MATHS_BOOKS)
     total_read = total_failed = 0
     for pdf_name in books:
-        read, failed = reread_book(
-            pdf_name, scope=args.scope, limit=args.limit, pause=args.pause
-        )
+        try:
+            read, failed = reread_book(
+                pdf_name, scope=args.scope, limit=args.limit, pause=args.pause
+            )
+        except DailyBudgetSpent:
+            break
         total_read += read
         total_failed += failed
 

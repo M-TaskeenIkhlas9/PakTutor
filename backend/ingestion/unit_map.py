@@ -246,7 +246,7 @@ def build_page_unit_map(pages: Sequence[Tuple[int, str]]) -> Dict[int, int]:
 # figure reference. These headings are set as graphics and the scanner loses most of them,
 # so this strategy only wins once the pages have been re-read by a vision model - which is
 # exactly when it should win.
-_EXERCISE_HEADING_RE = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*(\d{1,2})\.\d{1,2}\b")
+_EXERCISE_HEADING_RE = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*(\d{1,2})\.\d(?!\d)")
 # The list of every exercise at the back of the book. It names them all on one page and so
 # says nothing about where any of them is.
 _INDEX_PAGE_LABELS = 3
