@@ -256,30 +256,45 @@ function MarkSheet({ marked, paper, onRevise }) {
     .filter((section) => section.pairs)
     .reduce((total, section) => total + section.marks, 0);
   const chapters = byChapter(marked.results || []);
+  // Sections B and C carry about 48 of a paper's 60 marks, so a score that leaves them out
+  // is not her score. Objective marks count one each; the written ones carry their own.
+  const writtenAwarded = marked.written_awarded ?? null;
+  const writtenOutOf = marked.written_out_of ?? 0;
+  const wholeAwarded = marked.correct + (writtenAwarded ?? 0);
+  const wholeOutOf = marked.scored + writtenOutOf;
+  const wholePercent = wholeOutOf ? Math.round((1000 * wholeAwarded) / wholeOutOf) / 10 : 0;
+  const hasWritten = writtenAwarded !== null && writtenOutOf > 0;
 
   return (
     <section className="overflow-hidden rounded-2xl border border-line bg-paper-card shadow-page">
       <div className="flex flex-wrap items-center gap-6 border-b border-line px-5 py-6 sm:px-7">
-        {marked.scored > 0 && <ScoreRing correct={marked.correct} scored={marked.scored} />}
+        {wholeOutOf > 0 && <ScoreRing correct={wholeAwarded} scored={wholeOutOf} />}
         <div className="min-w-0 flex-1">
           <p className="eyebrow">Marked</p>
           <p className="mt-1.5 font-sans text-xl font-bold tracking-tight text-ink">
-            {marked.scored === 0
+            {wholeOutOf === 0
               ? "Not marked yet"
-              : marked.percentage >= 60
+              : wholePercent >= 60
                 ? "Good work."
                 : "Worth another look."}
           </p>
           <p className="mt-1 font-sans text-[15px] text-ink-soft">
-            {paper.unit ? `Chapter ${paper.unit} test` : "Full paper"} · objective section
-            {marked.scored > 0 ? ` · ${marked.percentage}%` : ""}
+            {paper.unit ? `Chapter ${paper.unit} test` : "Full paper"}
+            {hasWritten ? " · whole paper" : " · objective section"}
+            {wholeOutOf > 0 ? ` · ${wholePercent}%` : ""}
           </p>
 
           <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
             {[
               ["Objective", `${marked.correct}/${marked.scored}`],
-              ["Written", `—/${written}`],
-              ["Not marked", String(marked.unmarked.length)],
+              [
+                "Written",
+                hasWritten ? `${writtenAwarded}/${writtenOutOf}` : `—/${written}`,
+              ],
+              [
+                "Not marked",
+                String(marked.unmarked.length + (marked.written_unmarked?.length || 0)),
+              ],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="eyebrow">{label}</dt>

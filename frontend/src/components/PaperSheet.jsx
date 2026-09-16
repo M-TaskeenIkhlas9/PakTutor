@@ -48,6 +48,15 @@ function resultFor(marked, id) {
   return marked?.results?.find((item) => item.id === id) || null;
 }
 
+/**
+ * What it does: Finds the marking for one written answer.
+ * Parameters: marked (object|null) - the server's reply; id (string) - the question id.
+ * Returns: object|null.
+ */
+function writtenResultFor(marked, id) {
+  return marked?.written_results?.find((item) => item.id === id) || null;
+}
+
 export function PaperSheet({ paper, chosen, picks, written, marked, onChoose, onPick, onWrite }) {
   if (!paper) {
     return null;
@@ -112,6 +121,7 @@ export function PaperSheet({ paper, chosen, picks, written, marked, onChoose, on
                   written={written}
                   onPick={(side) => onPick(pair.question.id, side)}
                   onWrite={onWrite}
+                  marked={marked}
                 />
               ))}
             </ol>
@@ -353,7 +363,7 @@ function MarkingNote({ questions }) {
  * Parameters: label (string), pair (object), picked (string), written (object), onPick/onWrite (functions).
  * Returns: JSX list item.
  */
-function ChoiceQuestion({ label, pair, picked, written, onPick, onWrite }) {
+function ChoiceQuestion({ label, pair, picked, written, onPick, onWrite, marked }) {
   const sides = [
     { key: "question", question: pair.question },
     { key: "alternative", question: pair.alternative },
@@ -400,14 +410,85 @@ function ChoiceQuestion({ label, pair, picked, written, onPick, onWrite }) {
             id={`answer-${active.question.id}`}
             rows={active.question.marks >= 5 ? 7 : 4}
             dir="auto"
+            readOnly={Boolean(marked)}
             value={written[active.question.id] || ""}
             onChange={(event) => onWrite(active.question.id, event.target.value)}
             placeholder="Write your answer here."
-            className="mt-1.5 w-full rounded-xl border border-line bg-paper px-3.5 py-3 font-sans text-base leading-[1.6] text-ink outline-none transition focus:border-board-line"
+            className={`mt-1.5 w-full rounded-xl border border-line px-3.5 py-3 font-sans text-base leading-[1.6] text-ink outline-none transition focus:border-board-line ${
+              marked ? "bg-paper-card" : "bg-paper"
+            }`}
           />
+          <WrittenMark result={writtenResultFor(marked, active.question.id)} />
         </div>
       )}
     </li>
+  );
+}
+
+/**
+ * What it does: Shows what a written answer scored and what it cost her.
+ * Parameters: result (object|null) - the marking for this one answer.
+ * Returns: JSX marking panel, or nothing before the paper is marked.
+ *
+ * The mark alone tells her she lost two marks; it does not tell her why, which is the only
+ * part she can act on. So what she got, what she missed and the full-marks answer are all
+ * laid out — the missing points first, because that is what she is here for.
+ */
+function WrittenMark({ result }) {
+  if (!result) {
+    return null;
+  }
+  if (!result.marked) {
+    return (
+      <p className="mt-2 rounded-lg bg-paper-card px-3 py-2 font-sans text-[13px] text-ink-mute">
+        {result.note || "This answer could not be marked just now."}
+      </p>
+    );
+  }
+
+  const full = result.awarded >= result.out_of;
+  const half = result.awarded >= result.out_of / 2;
+  const tone = full ? "text-board" : half ? "text-ink" : "text-marker";
+
+  return (
+    <div className="mt-2.5 rounded-xl border border-line bg-paper-card px-3.5 py-3">
+      <p className={`font-display text-[1.02rem] ${tone}`}>
+        {result.awarded} out of {result.out_of}
+      </p>
+      {result.note && (
+        <p className="mt-1 font-sans text-[13px] leading-[1.5] text-ink" dir="auto">
+          {result.note}
+        </p>
+      )}
+      {result.missing?.length > 0 && (
+        <>
+          <p className="eyebrow mt-3">What lost the marks</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-4 font-sans text-[13px] text-ink">
+            {result.missing.map((point, index) => (
+              <li key={index}>{point}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {result.right?.length > 0 && (
+        <>
+          <p className="eyebrow mt-3">What earned marks</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-4 font-sans text-[13px] text-ink-mute">
+            {result.right.map((point, index) => (
+              <li key={index}>{point}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {result.model_answer && (
+        <>
+          <p className="eyebrow mt-3">Full marks would look like</p>
+          <p className="mt-1 font-read text-[13px] leading-[1.6] text-ink" dir="auto">
+            {result.model_answer}
+          </p>
+        </>
+      )}
+    </div>
   );
 }
 

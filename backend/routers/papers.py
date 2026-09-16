@@ -25,6 +25,9 @@ class MarkRequest(BaseModel):
     session_id: Optional[str] = Field(default=None, min_length=1, max_length=200)
     unit: Optional[int] = Field(default=None, ge=1, le=30)
     written_marks: int = Field(default=0, ge=0, le=200)
+    # What she wrote for sections B and C, keyed by question id. Marking these is most of
+    # the paper: a board paper is 60 marks and only about 12 of them are multiple choice.
+    written: Dict[str, str] = Field(default_factory=dict)
 
 
 class PaperRequest(BaseModel):
@@ -95,13 +98,67 @@ def post_build(payload: PaperRequest) -> Dict[str, Any]:
 # What it does: Marks the objective section of an attempt.
 # Parameters: payload (MarkRequest) - the book and the option chosen for each question.
 # Returns: Dict[str, Any] - the result for each question, the score, and anything left unmarked.
+# What it does: Marks the answers a student wrote out for sections B and C.
+# Parameters: payload (MarkRequest) - carries the written answers and which paper they are on.
+# Returns: Dict[str, Any] - the written results and the totals, ready to merge into the mark.
+def _mark_the_written_half(payload: "MarkRequest") -> Dict[str, Any]:
+    from backend.rag.marker import mark_written
+
+    items = []
+    for question_id, answer in payload.written.items():
+        question = question_bank.get_by_id(payload.subject, payload.grade, question_id)
+        if question is None:
+            continue
+        items.append(
+            {
+                "id": question_id,
+                "question": question.get("text") or "",
+                "marks": question.get("marks") or 0,
+                "answer": answer,
+                "unit": question.get("unit"),
+                "unit_title": question.get("unit_title"),
+            }
+        )
+    if not items:
+        return {}
+
+    try:
+        written = mark_written(items, payload.subject, payload.grade)
+    except Exception as exc:
+        print(f"[PakTutor marking] written marking failed: {exc}", flush=True)
+        return {"written_results": [], "written_awarded": 0, "written_out_of": 0}
+
+    # A unit she lost written marks in is weak the same way a missed MCQ makes it weak.
+    by_id = {item["id"]: item for item in items}
+    weak = sorted(
+        {
+            str(by_id[r["id"]].get("unit_title"))
+            for r in written["results"]
+            if r.get("marked")
+            and r.get("out_of")
+            and (r.get("awarded") or 0) < r["out_of"] * 0.5
+            and by_id.get(r["id"], {}).get("unit_title")
+        }
+    )
+    return {
+        "written_results": written["results"],
+        "written_awarded": written["written_awarded"],
+        "written_out_of": written["written_out_of"],
+        "written_unmarked": written["unmarked"],
+        "weak_written_chapters": weak,
+    }
+
+
 @router.post("/mark")
 def post_mark(payload: MarkRequest) -> Dict[str, Any]:
     marked = question_bank.mark_answers(
         payload.subject, payload.grade, payload.answers, payload.seed
     )
-    if not marked["results"]:
+    if not marked["results"] and not payload.written:
         raise HTTPException(status_code=404, detail="None of those questions are in the bank.")
+
+    if payload.written:
+        marked.update(_mark_the_written_half(payload))
 
     if payload.session_id:
         try:

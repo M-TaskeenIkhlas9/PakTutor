@@ -64,6 +64,17 @@ def _connect() -> sqlite3.Connection:
 # Parameters: session_id (str); subject (str); grade (int); unit (int|None);
 #   marked (Dict) - the marking result; seed (int|None); written_marks (int).
 # Returns: int - the new attempt's id.
+# What it does: The score for the whole paper, objective and written together.
+# Parameters: marked (Dict[str, Any]) - the marking as returned to the student.
+# Returns: float - a percentage, 0 when nothing could be marked.
+def _whole_paper_percentage(marked: Dict[str, Any]) -> float:
+    out_of = int(marked.get("scored", 0)) + float(marked.get("written_out_of", 0) or 0)
+    if not out_of:
+        return 0.0
+    got = float(marked.get("correct", 0)) + float(marked.get("written_awarded", 0) or 0)
+    return round(100 * got / out_of, 1)
+
+
 def save_attempt(
     session_id: str,
     subject: str,
@@ -89,12 +100,23 @@ def save_attempt(
                 unit,
                 "chapter" if unit is not None else "full paper",
                 seed,
-                int(marked.get("scored", 0)),
-                int(marked.get("correct", 0)),
-                float(marked.get("percentage", 0.0)),
+                # Sections B and C carry about 48 of a paper's 60 marks. Filing only the
+                # objective score records a fifth of the paper as the whole of it, and the
+                # progress view then shows a trend that is not her trend.
+                int(marked.get("scored", 0)) + int(marked.get("written_out_of", 0) or 0),
+                round(
+                    float(marked.get("correct", 0))
+                    + float(marked.get("written_awarded", 0) or 0)
+                ),
+                _whole_paper_percentage(marked),
                 len(marked.get("unmarked", []) or []),
                 int(written_marks),
-                json.dumps(marked.get("weak_chapters", []) or []),
+                json.dumps(
+                    sorted(
+                        set(marked.get("weak_chapters", []) or [])
+                        | set(marked.get("weak_written_chapters", []) or [])
+                    )
+                ),
                 # Only what the progress view needs, not the questions themselves.
                 json.dumps(
                     [

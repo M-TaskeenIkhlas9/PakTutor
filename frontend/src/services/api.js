@@ -305,6 +305,7 @@ export async function markPaper(subject, grade, answers, seed, attempt = {}) {
         session_id: attempt.sessionId ?? null,
         unit: attempt.unit ?? null,
         written_marks: attempt.writtenMarks ?? 0,
+        written: attempt.written ?? {},
       }),
     });
     return await parseJsonResponse(response);

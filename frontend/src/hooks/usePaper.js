@@ -119,16 +119,33 @@ export function usePaper(subject, grade, sessionId) {
             submitted[question.id] = chosen[question.id] || "";
           });
         });
-      // Sections B and C are written by hand and not marked yet, but the paper still
-      // records how many marks were on the table.
+      // Sections B and C carry most of the paper - about 48 of its 60 marks - so what she
+      // wrote goes up to be marked alongside the options she ticked. Only the part of each
+      // pair she actually chose: the other one was never hers to answer.
       const writtenMarks = paper.sections
         .filter((section) => section.pairs)
         .reduce((total, section) => total + section.marks, 0);
+      // Each pair is keyed by its first question's id, and the pick names which side of
+      // the "or" she took. Only that side is hers to answer.
+      const answersWritten = {};
+      paper.sections
+        .filter((section) => section.pairs)
+        .forEach((section) => {
+          section.pairs.forEach((pair) => {
+            const side = picks[pair.question.id] || "question";
+            const question = side === "alternative" ? pair.alternative : pair.question;
+            const text = (written[question?.id] || "").trim();
+            if (question?.id && text) {
+              answersWritten[question.id] = text;
+            }
+          });
+        });
       setMarked(
         await markPaper(subject, grade, submitted, paper.seed, {
           sessionId,
           unit: paper.unit ?? null,
           writtenMarks,
+          written: answersWritten,
         }),
       );
     } catch (err) {
@@ -136,7 +153,7 @@ export function usePaper(subject, grade, sessionId) {
     } finally {
       setMarking(false);
     }
-  }, [paper, chosen, subject, grade, sessionId]);
+  }, [paper, chosen, picks, written, subject, grade, sessionId]);
 
   const reset = useCallback(() => {
     setPaper(null);
