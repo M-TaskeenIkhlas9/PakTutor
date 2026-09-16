@@ -447,7 +447,7 @@ _ANSWER_LINE = re.compile(r"(?im)^\s*\**\s*answer\b[^\n]*$")
 # or a bare "3." opening the line. Requiring the full stop missed every bold heading.
 _QUESTION_HEADING = re.compile(
     r"(?im)^(?:[^\n]{0,60}?\bquestion\s*(\d{1,2})\b"
-    r"|\s*(?:#{1,4}\s*)?\**\s*(\d{1,2})[.)]\s)"
+    r"|\s*(?:#{1,4}\s*)?\**\s*(\d{1,2})[.)]\**\s)"
 )
 # A reply that stopped because it ran out of room rather than because it finished.
 _ENDS_PROPERLY = re.compile(r"[.!?)\]}$]\s*\**\s*$")
@@ -469,22 +469,34 @@ def finish_cleanly(answer: str) -> str:
         return text
 
     endings = list(_ANSWER_LINE.finditer(text))
-    if not endings:
-        return text
+    if endings:
+        kept = text[: endings[-1].end()].rstrip()
+    else:
+        # Cut before it finished even one question. Keeping a half-written formula would
+        # leave her unable to tell working from an answer, so the part-done question goes
+        # and she is told plainly that it stopped.
+        kept = text.rsplit("\n\n", 1)[0].rstrip() if "\n\n" in text else ""
 
-    kept = text[: endings[-1].end()].rstrip()
     numbers = [
         int(m.group(1) or m.group(2))
         for m in _QUESTION_HEADING.finditer(kept)
         if (m.group(1) or m.group(2))
     ]
-    if not numbers:
+    if endings and numbers:
+        last = max(numbers)
+        return (
+            f"{kept}\n\n---\n\n**Solved up to question {last}.** "
+            f'Say "next" and I will carry on from question {last + 1}.'
+        )
+    if endings:
         return kept
-    last = max(numbers)
-    return (
-        f"{kept}\n\n---\n\n**Solved up to question {last}.** "
-        f'Say "next" and I will carry on from question {last + 1}.'
+
+    start = min(numbers) if numbers else 1
+    trailer = (
+        f"\n\n---\n\n**That ran out of room before question {start} was finished.** "
+        f'Say "next" and I will work question {start} on its own, with more space for it.'
     )
+    return (kept + trailer) if kept else trailer.lstrip()
 
 
 # What it does: True when the answer is going to contain mathematics worth slowing down for.

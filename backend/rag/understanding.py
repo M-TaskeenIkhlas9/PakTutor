@@ -359,9 +359,15 @@ def carry_from_thread(found: Intent, history: Optional[List[Dict[str, Any]]]) ->
         for message in reversed(history):
             if (message.get("role") or "") != "assistant":
                 continue
-            stopped = _SOLVED_UP_TO.search(str(message.get("content") or ""))
+            said = str(message.get("content") or "")
+            stopped = _SOLVED_UP_TO.search(said)
+            unfinished = _RAN_OUT_BEFORE.search(said)
             if stopped:
                 found.resume_from = int(stopped.group(1)) + 1
+                found.intent = "solve"
+            elif unfinished:
+                # It never finished that one, so it is still the question to do.
+                found.resume_from = int(unfinished.group(1))
                 found.intent = "solve"
             break
 
@@ -384,8 +390,10 @@ def carry_from_thread(found: Intent, history: Optional[List[Dict[str, Any]]]) ->
     return found
 
 
-# The line an unfinished exercise ends on, written by finish_cleanly.
+# The lines an unfinished exercise ends on, written by finish_cleanly. The first says how
+# far it got; the second says it did not finish the one it was on, so that one comes again.
 _SOLVED_UP_TO = re.compile(r"(?i)solved up to question\s*(\d{1,2})")
+_RAN_OUT_BEFORE = re.compile(r"(?i)ran out of room before question\s*(\d{1,2})")
 
 _NEXT = re.compile(
     r"(?i)\b(?:next|agla|aglay|agle|another|aur ek|aur aik|following|carry on|continue|"
