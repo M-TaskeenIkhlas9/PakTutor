@@ -62,6 +62,33 @@ def _load_metadata(subject: str, grade: Optional[int]) -> List[Dict[str, Any]]:
 # What it does: Repairs a unit title whose words the scan broke apart.
 # Parameters: title (str) - the title as stored.
 # Returns: str - the title with split words rejoined where the join is a real word.
+# The publisher's name is printed in the footer of every page, and a unit heading read off
+# the top of one often carries it along.
+_FOOTER = re.compile(
+    r"(?i)\s*(?:national\s+book\s+foundation|federal\s+board|unit[-\s]*\d+).*$"
+)
+
+
+# What it does: Says whether a scanned heading is worth showing as a unit title.
+# Parameters: title (str) - the heading as read off the page.
+# Returns: bool - False for scanner debris such as "Abcdef".
+#
+# A wrong title is worse than none: the sidebar falls back to "Unit 5", which tells her
+# nothing but does not tell her anything false either.
+def plausible_title(title: str) -> bool:
+    from backend.ingestion.paper_parser import known_words
+
+    tokens = [t for t in re.findall(r"[A-Za-z]+", title or "") if len(t) > 1]
+    if not tokens:
+        return False
+    words = known_words()
+    if not words:
+        return len(tokens) >= 2
+    real = sum(1 for token in tokens if token.lower() in words)
+    # One word has to be a real one; several have to be mostly real.
+    return real >= 1 if len(tokens) == 1 else real >= max(1, len(tokens) // 2)
+
+
 def tidy_title(title: str) -> str:
     from backend.ingestion.paper_parser import known_words
 
@@ -114,7 +141,9 @@ def get_units(
         )
         entry["passages"] += 1
         if meta.get("unit_title") and not entry["title"]:
-            entry["title"] = tidy_title(str(meta["unit_title"]))
+            cleaned = _FOOTER.sub("", tidy_title(str(meta["unit_title"]))).strip(" -\u2013")
+            if plausible_title(cleaned):
+                entry["title"] = cleaned
         page = meta.get("page_number") or meta.get("page_start")
         if page:
             entry["pages"].append(int(page))

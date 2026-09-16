@@ -270,6 +270,30 @@ EXERCISE_LABEL = re.compile(r"(?i)\bexercise\s*[-\u2013]?\s*(\d{1,2}\.\d)(?!\d)"
 # headings always survived the scan, so it used to win every search for one.
 _INDEX_PAGE_LABELS = 3
 
+# A page of the answers printed at the back opens with an exercise heading and then gives
+# nothing but results: "Exercise 8.4  1. 4x + 5y = 40, 5 dozen  2. (i) Rs.12150". It looks
+# like the start of an exercise and is the opposite of one, and because the scanner read
+# these headings when it could not read the real ones, they used to be the only exercises
+# the app could find.
+_ANNOUNCES_EXERCISE = re.compile(r"(?i)^\s*(?:miscellaneous\s+)?exercise\s*[\d.]+")
+# A real multiple-choice page carries four options per question; an answer page carries the
+# letters alone if anything.
+_ENOUGH_OPTIONS_FOR_A_REAL_PAGE = 8
+
+
+# What it does: True when a page is part of the answers printed at the back of the book.
+# Parameters: text (str) - the page.
+# Returns: bool.
+def is_answer_page(text: str) -> bool:
+    body = " ".join((text or "").split())
+    if not _ANNOUNCES_EXERCISE.match(body):
+        return False
+    # A real exercise page announces itself too, so what separates them is whether anything
+    # on it asks. Questions ask, or offer options; answers do neither.
+    if looks_like_exercise(text):
+        return False
+    return _count_mcq_options(text) < _ENOUGH_OPTIONS_FOR_A_REAL_PAGE
+
 
 # What it does: Reads the exercise headings printed on one page.
 # Parameters: text (str) - the page.
@@ -551,6 +575,7 @@ def ingest_pdf_chapter_aware(
     # label in force is carried forward until another heading replaces it.
     exercise_in_force: Optional[str] = None
     unit_of_exercise: Optional[int] = None
+    in_the_answers = False
 
     for page_number, raw_text in pages:
         text = clean_text(raw_text)
@@ -560,7 +585,14 @@ def ingest_pdf_chapter_aware(
 
         unit = page_units.get(page_number, 0)
 
-        labels, is_index_page = exercise_labels_on(text)
+        labels, many_labels = exercise_labels_on(text)
+        # Once the answers begin they run to the end of the book, and their middle pages
+        # carry no heading of their own to recognise them by.
+        if is_answer_page(text):
+            in_the_answers = True
+        elif labels and looks_like_exercise(text):
+            in_the_answers = False
+        is_index_page = many_labels or in_the_answers
         if is_index_page:
             # The answers at the back name every exercise on one page. It is not any of them.
             exercise_in_force = None

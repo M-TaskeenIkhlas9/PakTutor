@@ -38,7 +38,13 @@ ASKS_LATE = re.compile(
 # A page of worked examples is a lesson, however many numbers it carries.
 WORKED = re.compile(r"\bexample\s*\d|\bsolution\s*[:.]", re.IGNORECASE)
 
-# The answer key at the back: bare numbers under an exercise heading.
+# A page opening with an exercise heading. This used to be taken as proof of the answer key
+# at the back, because the headings above the real exercises are printed as graphics and the
+# scanner lost nearly all of them - so a heading that survived was almost always one of the
+# plain-text ones in the answers. Re-reading the maths pages with a vision model recovered
+# the real headings and took that assumption with it: every genuine exercise page now opens
+# with one too. What separates them is whether anything on the page asks, not whether it
+# announces.
 ANSWER_KEY = re.compile(r"^\s*(?:miscellaneous\s+)?exercise\s*\d", re.IGNORECASE)
 
 # Lettered options mean multiple choice rather than written work.
@@ -50,7 +56,7 @@ OPTIONS = re.compile(r"\(?[a-d]\)\s*\S", re.IGNORECASE)
 # Returns: bool - True when it asks rather than explains.
 def looks_like_exercise(text: str) -> bool:
     body = " ".join((text or "").split())
-    if len(body) < 80 or ANSWER_KEY.match(body):
+    if len(body) < 80:
         return False
 
     marks = list(NUMBERED.finditer(body))
