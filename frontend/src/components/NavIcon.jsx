@@ -30,6 +30,15 @@ const MARKS = {
     </>
   ),
   // A sheet with its corner turned, and ruled lines: an examination paper.
+  // A bound notebook with its ribbon marking the page she left off at.
+  notebook: (
+    <>
+      <path d="M6.4 4h11.2v16H6.4z" />
+      <path d="M9.4 4v16" />
+      <path d="M12.4 7.6h3.4M12.4 11h3.4" />
+      <path d="M14.2 20v-4.4l1.6 1.2 1.6-1.2V20" />
+    </>
+  ),
   papers: (
     <>
       <path d="M6 3.6h7.6L18.4 8v12.4H6z" />

@@ -148,6 +148,7 @@ export function Chat() {
           voiceMode={voiceMode}
           onToggleVoiceMode={() => setVoiceMode((v) => !v)}
           subject={subject}
+          grade={grade}
         />
         </div>
       </AppShell>

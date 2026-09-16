@@ -1,12 +1,14 @@
 /**
  * What it does: Offers the follow-ups a stuck student would not think to type.
- * Parameters: answer (string) - the answer just given; onAsk (function) - sends a follow-up.
+ * Parameters: answer (string) - the answer just given; onAsk (function) - sends a follow-up;
+ *   notebook (object) - session and book, so she can keep the answer in her own words.
  * Returns: JSX row of chips, or nothing when the answer does not call for any.
  *
  * Someone who finds a subject hard cannot usually name what confused her. "I still don't get
  * it" is the whole of what she can say, and she will not type even that if she has to invent
  * the wording. So the wording is already here, and the chips change with what the answer was.
  */
+import { AddToNotebook } from "./AddToNotebook.jsx";
 
 const SIMPLER = { label: "I still don't get it", ask: "I still don't understand. Explain that again in a simpler way, with easier numbers, and go slower." };
 const IN_URDU = { label: "Roman Urdu mein", ask: "Yehi cheez Roman Urdu mein samjhao, maths ke symbols English mein hi rakhna." };
@@ -22,7 +24,7 @@ const hasWorking = (text) =>
 const looksLikeAList = (text) =>
   ((text || "").match(/^\s*\d{1,2}[.)]\s/gm) || []).length >= 3;
 
-export function NextSteps({ answer, onAsk }) {
+export function NextSteps({ answer, onAsk, notebook }) {
   const text = answer || "";
   if (text.length < 120) {
     return null;
@@ -38,7 +40,7 @@ export function NextSteps({ answer, onAsk }) {
   chips.push(IN_URDU, WHERE);
 
   return (
-    <div className="mt-5 flex flex-wrap gap-1.5">
+    <div className="mt-5 flex flex-wrap items-start gap-1.5">
       {chips.slice(0, 5).map((chip) => (
         <button
           key={chip.label}
@@ -49,6 +51,18 @@ export function NextSteps({ answer, onAsk }) {
           {chip.label}
         </button>
       ))}
+      {notebook?.sessionId && (
+        <AddToNotebook
+          sessionId={notebook.sessionId}
+          subject={notebook.subject}
+          grade={notebook.grade}
+          kind="note"
+          fix={text.slice(0, 6000)}
+          source="chat"
+          label="Keep this in my notebook"
+          compact
+        />
+      )}
     </div>
   );
 }

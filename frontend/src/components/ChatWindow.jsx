@@ -48,6 +48,7 @@ export function ChatWindow({
   voiceMode,
   onToggleVoiceMode,
   subject,
+  grade,
 }) {
   const scrollRef = useRef(null);
 
@@ -122,6 +123,7 @@ export function ChatWindow({
                   onSpeak={speech?.speak}
                   noVoiceFor={speech?.missingUrduVoice}
                   onAsk={m.role === "assistant" && !loading ? onSend : undefined}
+                  notebook={{ sessionId, subject, grade }}
                 />
               ))}
               {loading && (

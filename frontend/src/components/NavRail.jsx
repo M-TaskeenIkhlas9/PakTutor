@@ -18,6 +18,7 @@ const LINKS = [
   { to: "/chat", label: "Study", icon: "study", note: "Ask your textbook" },
   { to: "/quiz", label: "Practice", icon: "practice", note: "Five quick questions" },
   { to: "/papers", label: "Papers", icon: "papers", note: "Sit a board paper" },
+  { to: "/notes", label: "Notebook", icon: "notebook", note: "Your mistakes and notes" },
   { to: "/progress", label: "Progress", icon: "progress", note: "See how you are doing" },
 ];
 

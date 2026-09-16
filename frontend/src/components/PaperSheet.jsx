@@ -2,12 +2,14 @@ import { useState } from "react";
 
 import { PaperTimer, allowanceFor } from "./PaperTimer.jsx";
 import { scriptProps } from "../lib/text.js";
+import { AddToNotebook } from "./AddToNotebook.jsx";
 
 /**
  * What it does: Renders an assembled paper the way the board prints one: a masthead, a
  *   banded section heading, marks in the right margin, and the two alternatives of a
  *   choice separated by OR.
  * Parameters: paper (object), chosen/picks/written (objects) - the student's answers,
+ *   sessionId (string) - so a wrong answer can be kept in her notebook,
  *   marked (object|null) - server marking, and the handlers that record an answer.
  * Returns: JSX examination paper.
  */
@@ -57,7 +59,17 @@ function writtenResultFor(marked, id) {
   return marked?.written_results?.find((item) => item.id === id) || null;
 }
 
-export function PaperSheet({ paper, chosen, picks, written, marked, onChoose, onPick, onWrite }) {
+export function PaperSheet({
+  paper,
+  chosen,
+  picks,
+  written,
+  marked,
+  onChoose,
+  onPick,
+  onWrite,
+  sessionId,
+}) {
   if (!paper) {
     return null;
   }
@@ -107,6 +119,7 @@ export function PaperSheet({ paper, chosen, picks, written, marked, onChoose, on
               chosen={chosen}
               marked={marked}
               onChoose={onChoose}
+              notebook={{ sessionId, subject: paper.subject, grade: paper.grade }}
             />
           )}
 
@@ -122,6 +135,7 @@ export function PaperSheet({ paper, chosen, picks, written, marked, onChoose, on
                   onPick={(side) => onPick(pair.question.id, side)}
                   onWrite={onWrite}
                   marked={marked}
+                  notebook={{ sessionId, subject: paper.subject, grade: paper.grade }}
                 />
               ))}
             </ol>
@@ -154,7 +168,7 @@ export function PaperSheet({ paper, chosen, picks, written, marked, onChoose, on
  * Parameters: questions (Array); chosen (object); marked (object|null); onChoose (function).
  * Returns: JSX section body.
  */
-function ObjectiveSection({ questions, chosen, marked, onChoose }) {
+function ObjectiveSection({ questions, chosen, marked, onChoose, notebook }) {
   const [at, setAt] = useState(0);
 
   // Once a paper is marked the student is reviewing, not answering, so the whole
@@ -170,6 +184,7 @@ function ObjectiveSection({ questions, chosen, marked, onChoose }) {
             chosen={chosen[question.id]}
             result={resultFor(marked, question.id)}
             onChoose={onChoose}
+            notebook={notebook}
           />
         ))}
       </ol>
@@ -266,7 +281,7 @@ function ObjectiveSection({ questions, chosen, marked, onChoose }) {
  * Parameters: number (number), question (object), chosen (string), result (object|null), onChoose (function).
  * Returns: JSX list item.
  */
-function ObjectiveQuestion({ number, question, chosen, result, onChoose }) {
+function ObjectiveQuestion({ number, question, chosen, result, onChoose, notebook }) {
   const locked = Boolean(result);
 
   return (
@@ -333,6 +348,24 @@ function ObjectiveQuestion({ number, question, chosen, result, onChoose }) {
         </p>
       )}
 
+      {/* A wrong answer is the most useful thing on a marked paper, and the moment she is
+          looking at it is the only moment she will write anything about it. */}
+      {result?.marked && !result.correct && notebook?.sessionId && (
+        <div className="pl-9 print:hidden">
+          <AddToNotebook
+            sessionId={notebook.sessionId}
+            subject={notebook.subject}
+            grade={notebook.grade}
+            unit={question.unit ?? result.unit ?? null}
+            kind="mistake"
+            question={question.text}
+            wrongTurn={`You chose ${result.chosen}. The answer is ${result.answer}.`}
+            fix={result.explanation || ""}
+            source="paper"
+            label="Keep this mistake"
+          />
+        </div>
+      )}
     </li>
   );
 }
@@ -363,7 +396,7 @@ function MarkingNote({ questions }) {
  * Parameters: label (string), pair (object), picked (string), written (object), onPick/onWrite (functions).
  * Returns: JSX list item.
  */
-function ChoiceQuestion({ label, pair, picked, written, onPick, onWrite, marked }) {
+function ChoiceQuestion({ label, pair, picked, written, onPick, onWrite, marked, notebook }) {
   const sides = [
     { key: "question", question: pair.question },
     { key: "alternative", question: pair.alternative },
@@ -419,6 +452,28 @@ function ChoiceQuestion({ label, pair, picked, written, onPick, onWrite, marked 
             }`}
           />
           <WrittenMark result={writtenResultFor(marked, active.question.id)} />
+          {(() => {
+            const scored = writtenResultFor(marked, active.question.id);
+            if (!scored?.marked || scored.awarded >= scored.out_of || !notebook?.sessionId) {
+              return null;
+            }
+            return (
+              <div className="print:hidden">
+                <AddToNotebook
+                  sessionId={notebook.sessionId}
+                  subject={notebook.subject}
+                  grade={notebook.grade}
+                  unit={active.question.unit ?? null}
+                  kind="mistake"
+                  question={active.question.text}
+                  wrongTurn={(scored.missing || []).join("; ")}
+                  fix={scored.model_answer || ""}
+                  source="paper"
+                  label="Keep this mistake"
+                />
+              </div>
+            );
+          })()}
         </div>
       )}
     </li>

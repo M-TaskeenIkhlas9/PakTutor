@@ -81,6 +81,7 @@ export function MessageBubble({
   canSpeak,
   noVoiceFor,
   onAsk,
+  notebook,
 }) {
   const text = normalizeMath(content ?? "");
   const script = scriptProps(text);
@@ -130,7 +131,7 @@ export function MessageBubble({
           </ReactMarkdown>
         </div>
 
-        {onAsk && <NextSteps answer={text} onAsk={onAsk} />}
+        {onAsk && <NextSteps answer={text} onAsk={onAsk} notebook={notebook} />}
 
         {canSpeak && (
           <button

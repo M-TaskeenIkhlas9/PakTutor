@@ -128,6 +128,117 @@ export async function transcribeVoice(audioBlob) {
 }
 
 /**
+ * What it does: Saves a note, or a mistake she wants to come back to.
+ * Parameters: note (object) - the note's fields, including session_id and kind.
+ * Returns: Promise resolving to the saved note.
+ */
+export async function saveNote(note) {
+  try {
+    const response = await fetch(`${API_BASE}/api/notes`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(note),
+    });
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "That note could not be saved.");
+  }
+}
+
+/**
+ * What it does: Reads what is in her notebook.
+ * Parameters: sessionId (string); filters (object) - subject, grade, unit, kind, search.
+ * Returns: Promise resolving to { notes, summary }.
+ */
+export async function getNotes(sessionId, filters = {}) {
+  try {
+    const params = new URLSearchParams({ session_id: sessionId });
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value !== null && value !== undefined && value !== "") {
+        params.set(key, String(value));
+      }
+    });
+    const response = await fetch(`${API_BASE}/api/notes?${params.toString()}`);
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "Your notebook could not be opened.");
+  }
+}
+
+/**
+ * What it does: Changes a note she already wrote.
+ * Parameters: noteId (number); changes (object) - including session_id.
+ * Returns: Promise resolving to the saved note.
+ */
+export async function updateNote(noteId, changes) {
+  try {
+    const response = await fetch(`${API_BASE}/api/notes/${noteId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(changes),
+    });
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "That change could not be saved.");
+  }
+}
+
+/**
+ * What it does: Removes a note from the book.
+ * Parameters: noteId (number); sessionId (string).
+ * Returns: Promise resolving when it is gone.
+ */
+export async function deleteNote(noteId, sessionId) {
+  try {
+    const params = new URLSearchParams({ session_id: sessionId });
+    const response = await fetch(`${API_BASE}/api/notes/${noteId}?${params.toString()}`, {
+      method: "DELETE",
+    });
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "That note could not be deleted.");
+  }
+}
+
+/**
+ * What it does: The notes it is time to be asked about again.
+ * Parameters: sessionId (string); filters (object) - subject, grade.
+ * Returns: Promise resolving to { due }.
+ */
+export async function getNotesDue(sessionId, filters = {}) {
+  try {
+    const params = new URLSearchParams({ session_id: sessionId });
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value !== null && value !== undefined && value !== "") {
+        params.set(key, String(value));
+      }
+    });
+    const response = await fetch(`${API_BASE}/api/notes/review?${params.toString()}`);
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "Your review could not be loaded.");
+  }
+}
+
+/**
+ * What it does: Records that she has been asked about a note again.
+ * Parameters: noteId (number); sessionId (string); recalled (boolean) - did she get it.
+ * Returns: Promise resolving to the note with its next date set.
+ */
+export async function markNoteReviewed(noteId, sessionId, recalled) {
+  try {
+    const response = await fetch(`${API_BASE}/api/notes/${noteId}/reviewed`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, recalled }),
+    });
+    return await parseJsonResponse(response);
+  } catch (err) {
+    throw new Error(err.message || "That review could not be recorded.");
+  }
+}
+
+/**
  * What it does: Sends a photo of a textbook page and gets back the questions printed on it.
  * Parameters: file (File) - the photo from the camera or gallery; subject (string).
  * Returns: Promise resolving to { transcript, marked, questions }.

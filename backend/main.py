@@ -27,6 +27,7 @@ from backend.ingestion.embedder import (
 from backend.routers import (
     chat,
     conversations,
+    notes,
     pages,
     papers,
     quiz,
@@ -212,6 +213,7 @@ app.include_router(quiz.router, prefix="/api/quiz", tags=["quiz"])
 app.include_router(papers.router, prefix="/api/papers", tags=["papers"])
 app.include_router(voice.router, prefix="/api/voice", tags=["voice"])
 app.include_router(snap.router, prefix="/api/snap", tags=["snap"])
+app.include_router(notes.router, prefix="/api/notes", tags=["notes"])
 app.include_router(tracker.router, prefix="/api/tracker", tags=["tracker"])
 app.include_router(units.router, prefix="/api/units", tags=["units"])
 app.include_router(pages.router, prefix="/api/page-image", tags=["pages"])

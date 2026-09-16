@@ -125,6 +125,7 @@ export function Papers() {
                 onChoose={paper.choose}
                 onPick={paper.pickAlternative}
                 onWrite={paper.write}
+                sessionId={sessionId}
               />
 
               {!paper.marked && (
