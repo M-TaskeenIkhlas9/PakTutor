@@ -131,9 +131,11 @@ export function Papers() {
                 <div className="sticky bottom-0 -mx-4 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
                   <div className="flex items-center justify-between gap-3">
                     <p className="font-sans text-[15px] text-ink-mute">
-                      {answered === total
-                        ? "Every question answered."
-                        : `${total - answered} question${total - answered === 1 ? "" : "s"} still blank.`}
+                      {paper.marking
+                        ? "Reading your written answers and marking them against your textbook. This takes about a minute."
+                        : answered === total
+                          ? "Every question answered."
+                          : `${total - answered} question${total - answered === 1 ? "" : "s"} still blank.`}
                     </p>
                     <button
                       type="button"
@@ -142,6 +144,9 @@ export function Papers() {
                       className="btn-primary"
                     >
                       {paper.marking ? "Marking…" : "Mark my paper"}
+                      {paper.marking && (
+                        <span className="ml-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white align-[-1px]" />
+                      )}
                     </button>
                   </div>
                 </div>
