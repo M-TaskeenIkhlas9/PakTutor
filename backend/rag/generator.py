@@ -440,6 +440,53 @@ def _answer_within_the_cap(
     raise RuntimeError(f"Failed to generate answer from Groq model: {last_error}")
 
 
+# Where a worked solution finishes: the line that states the answer.
+_ANSWER_LINE = re.compile(r"(?im)^\s*\**\s*answer\b[^\n]*$")
+# The question a piece of working belongs to, however the model chose to head it.
+# Two shapes, because the model heads a question either way: "**Question 3**" spelled out,
+# or a bare "3." opening the line. Requiring the full stop missed every bold heading.
+_QUESTION_HEADING = re.compile(
+    r"(?im)^(?:[^\n]{0,60}?\bquestion\s*(\d{1,2})\b"
+    r"|\s*(?:#{1,4}\s*)?\**\s*(\d{1,2})[.)]\s)"
+)
+# A reply that stopped because it ran out of room rather than because it finished.
+_ENDS_PROPERLY = re.compile(r"[.!?)\]}$]\s*\**\s*$")
+
+
+# What it does: Trims a cut-off exercise answer back to its last finished question and says
+#               where it stopped.
+# Parameters: answer (str) - the reply as generated.
+# Returns: str - the answer ending on a complete solution, with a line inviting the rest.
+#
+# A long exercise cannot fit in one reply on this tier, and asking the model to stop early
+# does not reliably work - it keeps going through sub-parts until the budget runs out and
+# the reply ends mid-formula. Cutting it back to the last stated answer is something we can
+# simply do, and a student who is told where it stopped can ask for the rest; one left
+# staring at a half-written equation cannot tell whether that is the answer.
+def finish_cleanly(answer: str) -> str:
+    text = (answer or "").rstrip()
+    if not text or _ENDS_PROPERLY.search(text):
+        return text
+
+    endings = list(_ANSWER_LINE.finditer(text))
+    if not endings:
+        return text
+
+    kept = text[: endings[-1].end()].rstrip()
+    numbers = [
+        int(m.group(1) or m.group(2))
+        for m in _QUESTION_HEADING.finditer(kept)
+        if (m.group(1) or m.group(2))
+    ]
+    if not numbers:
+        return kept
+    last = max(numbers)
+    return (
+        f"{kept}\n\n---\n\n**Solved up to question {last}.** "
+        f'Say "next" and I will carry on from question {last + 1}.'
+    )
+
+
 # What it does: True when the answer is going to contain mathematics worth slowing down for.
 # Parameters: subject (str) - the tab the student is on; context (List[Dict]) - the passages.
 # Returns: bool.
@@ -541,10 +588,11 @@ def generate_answer(
         parsed_type = intent.content_type if intent is not None else parse_query(question)[1]
         short_mode = parsed_type == "short_questions"
         mcq_mode = _student_wants_mcq_style(question)
+        resume_from = getattr(intent, "resume_from", None) if intent is not None else None
         whole_exercise = bool(
             intent is not None
             and getattr(intent, "exercise", None)
-            and getattr(intent, "question", None) is None
+            and (getattr(intent, "question", None) is None or resume_from is not None)
         )
         context_text = format_context(
             context, mcq_mode=mcq_mode, whole_exercise=whole_exercise
@@ -560,7 +608,10 @@ def generate_answer(
         # only, so "exercise 1.1 question 2" was answered with the whole exercise.
         listed = parsed_type in ("numericals", "exercise", "mcq", "short_questions", "long_questions")
         exercise_mode = parsed_type == "exercise"
-        if intent is not None and intent.question is not None:
+        if resume_from is not None:
+            single = None
+            part = None
+        elif intent is not None and intent.question is not None:
             single = f"problem number {intent.question}"
             part = intent.part
         else:
@@ -655,7 +706,12 @@ def generate_answer(
         if whole_exercise:
             user_prompt += (
                 "\n\n**They asked for a whole exercise, so work through it in the printed "
-                "order, starting at the first question shown.**\n"
+                + (
+                    f"order, starting at question {resume_from}. Everything before that is "
+                    "already answered above, so do not repeat it.**\n"
+                    if resume_from is not None
+                    else "order, starting at the first question shown.**\n"
+                )
                 "- Do not reorder, and do not skip a question because it looks similar to "
                 "the one before.\n"
                 "- **Answer at most four questions in this reply.** There is not room for a "
@@ -730,9 +786,10 @@ def generate_answer(
         # A whole exercise is the one request that can outgrow the tier's per-request cap.
         # Reserving less room for the reply leaves more for the questions themselves.
         reply_room = 3000 if whole_exercise else 4096
-        return _answer_within_the_cap(
+        answer = _answer_within_the_cap(
             system, user_prompt, history, context, mcq_mode, whole_exercise, reply_room
         )
+        return finish_cleanly(answer) if whole_exercise else answer
     except DailyLimitReached:
         raise
     except Exception as exc:

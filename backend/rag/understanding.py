@@ -94,6 +94,9 @@ class Intent:
     follow_up: bool = False
     # "and the next one?" means the question after the last one, not the last one again.
     wants_next: bool = False
+    # Where to pick a part-finished exercise up from. A long exercise does not fit in one
+    # reply, so the reply says where it stopped and this is how "next" knows what that meant.
+    resume_from: Optional[int] = None
     # How we got here, for the debug log and for deciding how much to trust it.
     read_by: str = "patterns"
     missing: List[str] = field(default_factory=list)
@@ -111,6 +114,7 @@ class Intent:
         bits = [f"{k}={v}" for k, v in (
             ("unit", self.unit), ("ex", self.exercise), ("q", self.question),
             ("part", self.part), ("page", self.page), ("type", self.content_type),
+            ("resume", self.resume_from),
             ("intent", self.intent), ("lang", self.language),
         ) if v is not None]
         return f"{' '.join(bits)} via {self.read_by}"
@@ -349,6 +353,18 @@ def carry_from_thread(found: Intent, history: Optional[List[Dict[str, Any]]]) ->
     # The thread is fetched before the current question is saved, so every user message
     # here is an earlier one. Walk them newest first: the nearest question is the one
     # "and the next one?" is asking about.
+    # Where the last answer stopped. This is stated in the reply, not in anything the
+    # student typed, so it is the one thing worth reading out of the assistant's own words.
+    if found.follow_up or found.wants_next:
+        for message in reversed(history):
+            if (message.get("role") or "") != "assistant":
+                continue
+            stopped = _SOLVED_UP_TO.search(str(message.get("content") or ""))
+            if stopped:
+                found.resume_from = int(stopped.group(1)) + 1
+                found.intent = "solve"
+            break
+
     earlier = [m for m in history if (m.get("role") or "") == "user"]
     for message in reversed(earlier):
         previous = read_with_patterns(str(message.get("content") or ""))
@@ -368,7 +384,13 @@ def carry_from_thread(found: Intent, history: Optional[List[Dict[str, Any]]]) ->
     return found
 
 
-_NEXT = re.compile(r"(?i)\b(?:next|agla|aglay|agle|another|aur ek|aur aik|following)\b")
+# The line an unfinished exercise ends on, written by finish_cleanly.
+_SOLVED_UP_TO = re.compile(r"(?i)solved up to question\s*(\d{1,2})")
+
+_NEXT = re.compile(
+    r"(?i)\b(?:next|agla|aglay|agle|another|aur ek|aur aik|following|carry on|continue|"
+    r"aage|baqi|baaki)\b"
+)
 
 
 # What it does: Reads a student's question as well as we can, in the cheapest way that works.
