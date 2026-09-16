@@ -97,6 +97,10 @@ class Intent:
     # Where to pick a part-finished exercise up from. A long exercise does not fit in one
     # reply, so the reply says where it stopped and this is how "next" knows what that meant.
     resume_from: Optional[int] = None
+    # True when the student said outright what she wanted - "practise", "next", "is my
+    # answer right" - rather than the intent being inferred from what else was in the line.
+    # A model reading the same words is guessing where this is not.
+    intent_was_stated: bool = False
     # How we got here, for the debug log and for deciding how much to trust it.
     read_by: str = "patterns"
     missing: List[str] = field(default_factory=list)
@@ -191,10 +195,21 @@ def read_with_patterns(question: str) -> Intent:
     if match:
         found.part = (match.group(1) or match.group(2) or "").lower() or None
 
+    if _NEXT.search(text):
+        # "next" is not a request for something new, whatever else is in the line.
+        found.follow_up = True
+        found.wants_next = True
+        found.intent = "solve"
+        found.intent_was_stated = True
     for name, markers in _WANTS:
+        if found.intent_was_stated:
+            break
         if any(marker in lowered for marker in markers):
             found.intent = name
+            found.intent_was_stated = True
             break
+    if found.intent_was_stated:
+        pass
     else:
         # Pointing at one question means solve it; pointing at an exercise or a kind of
         # content without singling one out means show me what is in there.
@@ -326,7 +341,10 @@ def merge(found: Intent, parsed: Dict[str, Any]) -> Intent:
         merged.content_type = kind
 
     wanted = words(parsed.get("intent"))
-    if wanted in INTENTS:
+    # Only where the student did not say outright. Asked to read "next", the model answers
+    # "practice" - a fair guess with no thread in front of it, and wrong: she was told to
+    # say "next" to carry on, and got a fresh question instead of the rest of her exercise.
+    if wanted in INTENTS and not found.intent_was_stated:
         merged.intent = wanted
 
     merged.topic = found.topic or words(parsed.get("topic"))
@@ -416,7 +434,4 @@ def understand(
         parsed = read_with_model(question)
         if parsed:
             found = merge(found, parsed)
-    if _NEXT.search(question or ""):
-        found.follow_up = True
-        found.wants_next = True
     return carry_from_thread(found, history)

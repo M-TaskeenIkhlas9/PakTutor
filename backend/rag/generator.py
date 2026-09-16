@@ -246,6 +246,17 @@ def _question_mentions_diagram(question: str) -> bool:
             "graph",
             "circuit diagram",
             "ray diagram",
+            # The plainest way to ask for one. Without it "draw the human digestive system"
+            # came back as three paragraphs of prose and no drawing at all.
+            "draw ",
+            "draw the",
+            "sketch",
+            "label the",
+            "labelled",
+            "labeled",
+            "banao",
+            "bana kar",
+            "naqsha",
         )
     )
 
@@ -465,6 +476,11 @@ _ENDS_PROPERLY = re.compile(r"[.!?)\]}$]\s*\**\s*$")
 # staring at a half-written equation cannot tell whether that is the answer.
 def finish_cleanly(answer: str) -> str:
     text = (answer or "").rstrip()
+    # "Solved up to question 0" is what the instruction produces when nothing was solved.
+    # It reads as a fault in the app rather than an answer, so it goes.
+    text = re.sub(
+        r'(?im)^\s*\**solved up to question\s*0\**\.?[^\n]*$\n?', "", text
+    ).rstrip()
     if not text or _ENDS_PROPERLY.search(text):
         return text
 
