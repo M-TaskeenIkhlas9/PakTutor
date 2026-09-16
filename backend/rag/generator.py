@@ -640,8 +640,17 @@ def generate_answer(
                 "- Restate that one problem as the book prints it"
                 + (f", and answer part ({part}) in particular.\n" if part else ".\n") +
                 "- Solve it slowly, one step per line, naming the formula and keeping units.\n"
-                "- Add a second worked example of the same type with different numbers, so they "
-                "can see the method twice.\n"
+                + (
+                    ""
+                    if part
+                    else "- If that problem is set in parts - (i) (ii) (iii) or (a) (b) (c) - "
+                    "work through **every** part of it. She asked for the question, and one "
+                    "part of it is not the question. If there are more parts than will fit, "
+                    "finish the ones you can and end with: '**Solved parts (i) to (n).** Say "
+                    "\"next\" for the rest.'\n"
+                )
+                + "- Add a second worked example of the same type with different numbers, so "
+                "they can see the method twice.\n"
                 "- Include a drawing that helps: a ```graph block for a relationship between two "
                 "quantities, or a ```mermaid block for a sequence of steps.\n"
                 "Do not solve the other problems in the exercise."
