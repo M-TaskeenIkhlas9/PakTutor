@@ -352,7 +352,9 @@ function MarkSheet({ marked, paper, onRevise }) {
         </div>
       )}
 
-      {(marked.unmarked.length > 0 || written > 0) && (
+      {(marked.unmarked.length > 0
+        || (written > 0 && !hasWritten)
+        || marked.written_unmarked?.length > 0) && (
         <div className="px-5 py-4 sm:px-7">
           {marked.unmarked.length > 0 && (
             <p className="font-sans text-[14px] leading-[1.55] text-ink-mute">
@@ -361,10 +363,17 @@ function MarkSheet({ marked, paper, onRevise }) {
                 : `${marked.unmarked.length} question${marked.unmarked.length === 1 ? "" : "s"} could not be marked automatically and ${marked.unmarked.length === 1 ? "was" : "were"} left out of the score.`}
             </p>
           )}
-          {written > 0 && (
+          {written > 0 && !hasWritten && (
             <p className="mt-2 font-sans text-[14px] leading-[1.55] text-ink-mute">
-              The {written} marks of written work in Sections B and C are not marked yet. Take your
-              answer to the tutor and ask it to mark you against the textbook.
+              You left Sections B and C blank, so the {written} marks there are not in your
+              score. They are most of the paper — worth writing out, even roughly.
+            </p>
+          )}
+          {marked.written_unmarked?.length > 0 && (
+            <p className="mt-2 font-sans text-[14px] leading-[1.55] text-ink-mute">
+              {marked.written_unmarked.length} written answer
+              {marked.written_unmarked.length === 1 ? "" : "s"} could not be marked just now.
+              Mark the paper again in a moment and they will be picked up.
             </p>
           )}
         </div>
